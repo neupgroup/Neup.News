@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Post {
+  id          String    @id @default(cuid())
+  title       String
+  description String    @default("")
+  post        String
+  category    String    @default("General")
+  draftedBy   String    @default("user-1")
+  ownedBy     String    @default("vendor-1")
+  publishedOn DateTime?
+  createdOn   DateTime  @default(now())
+  updatedOn   DateTime  @updatedAt
+  coverImage  String?
+  imageHint   String?
+  views       Int       @default(0)
+  media       Media[]
+  postTags    PostTag[]
+
+  @@index([createdOn])
+  @@index([category, createdOn])
+  @@index([draftedBy, createdOn])
+  @@index([ownedBy, createdOn])
+  @@index([publishedOn, views])
+}
+
+model Tag {
+  id       String    @id @default(cuid())
+  name     String
+  slug     String    @unique
+  postTags PostTag[]
+
+  @@unique([name])
+}
+
+model PostTag {
+  postId   String
+  tagId    String
+  position Int       @default(0)
+  post     Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag      Tag       @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@index([tagId])
+  @@unique([postId, position])
+}
+
+model User {
+  id        String   @id
+  name      String?
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Source {
+  id        String   @id @default(cuid())
+  name      String
+  url       String   @unique
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model AppError {
+  id        String   @id @default(cuid())
+  message   String
+  stack     String?
+  context   String   @default("unknown")
+  createdAt DateTime @default(now())
+  resolved  Boolean  @default(false)
+
+  @@index([createdAt])
+}
+
+model Media {
+  id         String   @id @default(cuid())
+  url        String
+  alt        String
+  articleId  String
+  uploadedOn DateTime @default(now())
+  article    Post     @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@index([articleId])
+  @@index([uploadedOn])
+}
