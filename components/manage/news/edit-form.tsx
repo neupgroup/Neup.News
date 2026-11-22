@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@neup/core/hooks/useToast';
 import type { Post } from '@/types';
 import { updateArticle } from '@/lib/actions/manage/news/update';
 import { CalendarIcon, Upload } from 'lucide-react';
@@ -67,6 +67,8 @@ export function EditNewsForm({ article }: { article: Post }) {
 
       if (result.success) {
         toast({
+          name: 'news-edit',
+          state: 'success',
           title: `Article ${publish ? 'Published' : 'Updated'}!`,
           description: 'Your changes have been saved successfully.',
         });
@@ -79,9 +81,10 @@ export function EditNewsForm({ article }: { article: Post }) {
       console.error(error);
       const errorMessage = error instanceof Error ? error.message : 'Failed to save the article. Please try again.';
       toast({
+        name: 'news-edit',
+        state: 'error',
         title: 'Error Updating Article',
         description: errorMessage,
-        variant: 'destructive',
       });
     } finally {
       setIsSubmitting(false);

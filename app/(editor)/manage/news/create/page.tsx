@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createArticle } from '@/lib/actions/manage/news/create';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@neup/core/hooks/useToast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Upload } from 'lucide-react';
 
@@ -59,6 +59,8 @@ export default function CreateNewsPage() {
 
       if (result.success && result.articleId) {
         toast({
+          name: 'news-create',
+          state: 'success',
           title: `Article ${publish ? 'Published' : 'Saved'}!`,
           description: 'Your new article has been created successfully.',
         });
@@ -70,9 +72,10 @@ export default function CreateNewsPage() {
       console.error(error);
       const errorMessage = error instanceof Error ? error.message : 'Failed to save the article. Please try again.';
       toast({
+        name: 'news-create',
+        state: 'error',
         title: 'Error Saving Article',
         description: errorMessage,
-        variant: 'destructive',
       });
     } finally {
       setIsSubmitting(false);

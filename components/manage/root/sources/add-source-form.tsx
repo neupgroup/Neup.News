@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@neup/core/hooks/useToast";
 import { createSource } from "@/lib/actions/manage/root/sources/create";
 import { logError } from "@/lib/actions/log-error";
 
@@ -37,6 +37,8 @@ export function AddSourceForm() {
         const result = await createSource(values);
         if (result.success) {
             toast({
+                name: "source-actions",
+                state: "success",
                 title: "Source Added!",
                 description: `The source "${values.name}" has been added successfully.`,
             });
@@ -53,9 +55,10 @@ export function AddSourceForm() {
             context: 'add-source-form'
         });
         toast({
+            name: "source-actions",
+            state: "error",
             title: "Error",
             description: e.message,
-            variant: "destructive"
         });
     } finally {
         setIsSubmitting(false);

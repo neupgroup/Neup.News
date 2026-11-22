@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@neup/core/hooks/useToast';
 import { deleteError, markAsResolved } from '@/lib/actions/manage/root/site/errors';
 
 export function ErrorDetailsActions({ id, resolved }: { id: string; resolved: boolean }) {
@@ -17,11 +17,11 @@ export function ErrorDetailsActions({ id, resolved }: { id: string; resolved: bo
 
     try {
       await deleteError(id);
-      toast({ title: 'Error deleted successfully.' });
+      toast({ name: 'site-error-actions', state: 'success', title: 'Error deleted successfully.' });
       router.push('/manage/root/site/errors');
       router.refresh();
     } catch (error) {
-      toast({ title: 'Failed to delete error.', variant: 'destructive' });
+      toast({ name: 'site-error-actions', state: 'error', title: 'Failed to delete error.' });
     } finally {
       setIsDeleting(false);
     }
@@ -32,10 +32,10 @@ export function ErrorDetailsActions({ id, resolved }: { id: string; resolved: bo
 
     try {
       await markAsResolved(id);
-      toast({ title: 'Error marked as resolved.' });
+      toast({ name: 'site-error-actions', state: 'success', title: 'Error marked as resolved.' });
       router.refresh();
     } catch (error) {
-      toast({ title: 'Failed to mark as resolved.', variant: 'destructive' });
+      toast({ name: 'site-error-actions', state: 'error', title: 'Failed to mark as resolved.' });
     } finally {
       setIsResolving(false);
     }
