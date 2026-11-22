@@ -1,6 +1,7 @@
 'use server';
 import {NextResponse} from 'next/server';
 import { createPost } from '@/lib/db';
+import { logError } from '@/lib/actions/log-error';
 
 export async function POST(request: Request) {
   try {
@@ -37,7 +38,8 @@ export async function POST(request: Request) {
 
     return NextResponse.json({message: 'Article created', id}, {status: 201});
   } catch (error) {
-    console.error('Error creating news article:', error);
+    const caughtError = error instanceof Error ? error : new Error(String(error));
+    await logError({ message: caughtError.message, stack: caughtError.stack, context: 'POST /bridge/api/v1/news' });
     return NextResponse.json(
       {message: 'Internal Server Error'},
       {status: 500}

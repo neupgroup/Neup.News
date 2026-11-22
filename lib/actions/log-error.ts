@@ -1,11 +1,22 @@
 'use server';
 
-import { createErrorLog } from '@/lib/db';
+import { logger } from '@neup/logica/logger';
 
-export async function logError(error: { message: string; stack?: string; context?: string }) {
+type ErrorLog = {
+    message: string;
+    stack?: string;
+    context?: string;
+};
+
+// Send application errors to the configured external Logica logger.
+export async function logError(error: ErrorLog) {
     try {
-        await createErrorLog(error);
-    } catch (e) {
-        console.error('Failed to log error:', e);
+        await logger().data({
+            message: error.message,
+            stack: error.stack,
+            context: error.context || 'unknown',
+        }).error();
+    } catch {
+        // Keep reporting failures from interrupting the original operation.
     }
 }

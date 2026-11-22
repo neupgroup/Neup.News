@@ -8,6 +8,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Lightbulb } from 'lucide-react';
 import { recommendNextArticle } from '@/lib/recommendation';
+import { logError } from '@/lib/actions/log-error';
 
 type ForYouSectionProps = {
   allArticles: Post[];
@@ -45,7 +46,8 @@ export function ForYouSection({ allArticles }: ForYouSectionProps) {
         setRecommendation({ title: result.recommendedArticleTitle, reason: result.reason });
         setRecommendedArticle(foundArticle);
       } catch (error) {
-        console.error("Failed to get article recommendation:", error);
+        const caughtError = error instanceof Error ? error : new Error(String(error));
+        await logError({ message: caughtError.message, stack: caughtError.stack, context: 'article recommendation' });
       } finally {
         setLoading(false);
       }

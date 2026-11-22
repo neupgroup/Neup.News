@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { listTrendingPosts } from '@/lib/db';
+import { logError } from '@/lib/actions/log-error';
 
 export async function GET(request: Request) {
   try {
@@ -12,7 +13,8 @@ export async function GET(request: Request) {
     return NextResponse.json(posts);
 
   } catch (error) {
-    console.error('Error fetching trending news:', error);
+    const caughtError = error instanceof Error ? error : new Error(String(error));
+    await logError({ message: caughtError.message, stack: caughtError.stack, context: 'GET /bridge/api/news/trending' });
     return NextResponse.json({ message: 'Internal Server Error' }, { status: 500 });
   }
 }

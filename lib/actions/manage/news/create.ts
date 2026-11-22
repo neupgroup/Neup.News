@@ -64,8 +64,6 @@ export async function createArticle(data: {
 
     } catch (error) {
         const e = error as Error;
-        console.error('Failed to create article:', e);
-        
         await logError({
             message: e.message,
             stack: e.stack,

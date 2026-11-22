@@ -48,8 +48,7 @@ export function AddSourceForm() {
         }
     } catch (error) {
         const e = error as Error;
-        console.error(e);
-        logError({
+        await logError({
             message: e.message,
             stack: e.stack,
             context: 'add-source-form'

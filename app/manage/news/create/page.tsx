@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createArticle } from '@/lib/actions/manage/news/create';
+import { logError } from '@/lib/actions/log-error';
 import { useToast } from '@neup/core/hooks/useToast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Upload } from 'lucide-react';
@@ -69,8 +70,9 @@ export default function CreateNewsPage() {
         throw new Error(result.message || 'An unknown error occurred.');
       }
     } catch (error) {
-      console.error(error);
-      const errorMessage = error instanceof Error ? error.message : 'Failed to save the article. Please try again.';
+      const caughtError = error instanceof Error ? error : new Error(String(error));
+      await logError({ message: caughtError.message, stack: caughtError.stack, context: 'manage news create form' });
+      const errorMessage = caughtError.message || 'Failed to save the article. Please try again.';
       toast({
         name: 'news-create',
         state: 'error',

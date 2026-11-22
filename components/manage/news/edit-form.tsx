@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from '@neup/core/hooks/useToast';
 import type { Post } from '@/types';
 import { updateArticle } from '@/lib/actions/manage/news/update';
+import { logError } from '@/lib/actions/log-error';
 import { CalendarIcon, Upload } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
@@ -78,8 +79,9 @@ export function EditNewsForm({ article }: { article: Post }) {
         throw new Error(result.message || 'An unknown error occurred.');
       }
     } catch (error) {
-      console.error(error);
-      const errorMessage = error instanceof Error ? error.message : 'Failed to save the article. Please try again.';
+      const caughtError = error instanceof Error ? error : new Error(String(error));
+      await logError({ message: caughtError.message, stack: caughtError.stack, context: 'manage news edit form' });
+      const errorMessage = caughtError.message || 'Failed to save the article. Please try again.';
       toast({
         name: 'news-edit',
         state: 'error',

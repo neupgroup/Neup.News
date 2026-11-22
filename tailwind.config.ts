@@ -7,6 +7,7 @@ export default {
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     '@neup/ui/**/*.{js,ts,jsx,tsx,mdx}',
+    './@neup/components/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     container: {
@@ -34,6 +35,7 @@ export default {
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
+          1000: 'hsl(var(--background))',
         },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',

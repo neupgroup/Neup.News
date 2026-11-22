@@ -69,17 +69,6 @@ model Source {
   @@index([createdAt])
 }
 
-model AppError {
-  id        String   @id @default(cuid())
-  message   String
-  stack     String?
-  context   String   @default("unknown")
-  createdAt DateTime @default(now())
-  resolved  Boolean  @default(false)
-
-  @@index([createdAt])
-}
-
 model Media {
   id         String   @id @default(cuid())
   url        String

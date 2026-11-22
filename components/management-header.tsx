@@ -1,4 +1,3 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,10 +10,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Newspaper, Settings, User } from "lucide-react";
 import Link from 'next/link';
+import { Userbar } from '@neup/components/element/userbar';
 
 export function ManagementHeader() {
   return (
-    <header className="sticky top-0 z-40 bg-background shadow-lg shadow-black/10 dark:shadow-black/30">
       <div className="container flex h-16 items-center justify-between py-4">
         <Link href="/manage" className="flex items-center gap-2">
           <Newspaper className="h-7 w-7 text-primary" />
@@ -29,10 +28,7 @@ export function ManagementHeader() {
                     variant="ghost"
                     className="relative h-8 w-8 rounded-full"
                 >
-                    <Avatar className="h-8 w-8">
-                        <AvatarImage src="https://picsum.photos/seed/1/40/40" alt="Kishor Kumar" />
-                        <AvatarFallback>KK</AvatarFallback>
-                    </Avatar>
+                    <Userbar displayName="Kishor Kumar" displayImage="https://picsum.photos/seed/1/40/40" neupid="neupkishor" />
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="end" forceMount>
@@ -73,6 +69,5 @@ export function ManagementHeader() {
         </DropdownMenu>
 
       </div>
-    </header>
   );
 }

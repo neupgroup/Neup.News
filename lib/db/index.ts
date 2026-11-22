@@ -1,6 +1,6 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
-import type { AppError, Post, Source } from '@/types';
+import type { Post, Source } from '@/types';
 import { extractDescription } from '@/lib/news-content';
 
 const postWithTagsInclude = Prisma.validator<Prisma.PostInclude>()({
@@ -488,67 +488,6 @@ export async function logMedia(input: { url: string; alt: string; articleId: str
       alt: input.alt,
       articleId: input.articleId,
     },
-  });
-}
-
-export async function createErrorLog(input: { message: string; stack?: string; context?: string }) {
-  await prisma.appError.create({
-    data: {
-      message: input.message,
-      stack: input.stack,
-      context: input.context || 'unknown',
-    },
-  });
-}
-
-export async function listErrors(): Promise<AppError[]> {
-  const errors = await prisma.appError.findMany({
-    orderBy: {
-      createdAt: 'desc',
-    },
-  });
-
-  return errors.map(error => ({
-    id: error.id,
-    message: error.message,
-    stack: error.stack ?? undefined,
-    context: error.context,
-    timestamp: error.createdAt,
-    resolved: error.resolved,
-  }));
-}
-
-export async function getErrorById(id: string): Promise<AppError | null> {
-  const error = await prisma.appError.findUnique({
-    where: { id },
-  });
-
-  if (!error) {
-    return null;
-  }
-
-  return {
-    id: error.id,
-    message: error.message,
-    stack: error.stack ?? undefined,
-    context: error.context,
-    timestamp: error.createdAt,
-    resolved: error.resolved,
-  };
-}
-
-export async function markErrorResolved(id: string) {
-  await prisma.appError.update({
-    where: { id },
-    data: {
-      resolved: true,
-    },
-  });
-}
-
-export async function deleteErrorById(id: string) {
-  await prisma.appError.delete({
-    where: { id },
   });
 }
 

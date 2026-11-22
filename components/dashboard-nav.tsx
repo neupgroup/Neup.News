@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Newspaper, Settings, User, ArrowLeft, ShieldAlert, BookText, CreditCard } from "lucide-react";
+import { Home, Newspaper, Settings, User, ArrowLeft, BookText, CreditCard } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Separator } from "./ui/separator";
@@ -34,11 +34,6 @@ const secondaryNavItems = [
 ]
 
 const rootNavItems = [
-    {
-        href: "/manage/root/site/errors",
-        label: "Errors",
-        icon: ShieldAlert,
-    },
     {
         href: "/manage/root/sources",
         label: "Sources",
@@ -99,7 +94,7 @@ export function DashboardNav() {
              </Link>
             ))}
             <Separator className="my-2" />
-            <Link href="/">
+            <Link href="/home">
                 <span
                     className={cn(
                         "group flex items-center rounded-md px-3 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground",

@@ -74,8 +74,6 @@ export async function updateArticle(data: {
 
     } catch (error) {
         const e = error as Error;
-        console.error('Failed to update article:', e);
-        
         await logError({
             message: e.message,
             stack: e.stack,

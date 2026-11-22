@@ -3,12 +3,14 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { ThemeToggle } from './theme-toggle';
 import Link from 'next/link';
+import { HeaderV1 } from '@neup/components/layout/header.v1';
+import { Userbar } from '@neup/components/element/userbar';
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-10 w-full border-b border-border/60 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-lg shadow-black/10 dark:shadow-black/30">
+    <HeaderV1>
       <div className="container flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/home" className="flex items-center gap-2">
           <Newspaper className="h-7 w-7 text-primary" />
           <h1 className="text-2xl font-bold text-foreground">
             Neup.News
@@ -27,8 +29,11 @@ export function Header() {
                <Button variant="ghost">Manage</Button>
             </Link>
            <ThemeToggle />
+            <Link href="/profile" aria-label="Open profile">
+              <Userbar displayName="Kishor Kumar" displayImage="https://picsum.photos/seed/1/40/40" neupid="neupkishor" />
+            </Link>
         </div>
       </div>
-    </header>
+    </HeaderV1>
   );
 }

@@ -27,8 +27,6 @@ export async function createSource(data: { name: string, url: string }) {
 
     } catch (error) {
         const e = error as Error;
-        console.error('Failed to create source:', e);
-        
         await logError({
             message: e.message,
             stack: e.stack,

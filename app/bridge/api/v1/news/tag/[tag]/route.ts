@@ -2,6 +2,7 @@
 import {NextResponse} from 'next/server';
 import { ucFirst } from '@/lib/utils';
 import { listPostsByTag } from '@/lib/db';
+import { logError } from '@/lib/actions/log-error';
 
 export async function GET(
   request: Request,
@@ -24,7 +25,8 @@ export async function GET(
 
     return NextResponse.json(posts);
   } catch (error) {
-    console.error('Error fetching news by tag:', error);
+    const caughtError = error instanceof Error ? error : new Error(String(error));
+    await logError({ message: caughtError.message, stack: caughtError.stack, context: 'GET /bridge/api/v1/news/tag/[tag]' });
     return NextResponse.json(
       {message: 'Internal Server Error'},
       {status: 500}

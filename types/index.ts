@@ -19,15 +19,6 @@ export type Post = {
   }
 };
 
-export type AppError = {
-  id: string;
-  message: string;
-  stack?: string;
-  context: string;
-  timestamp: Date;
-  resolved: boolean;
-}
-
 export type Source = {
     id: string;
     name: string;

@@ -1,4 +1,3 @@
-import { Header } from '@/components/header';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -49,7 +48,6 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
     
     return (
         <div className="flex flex-col min-h-screen bg-background">
-            <Header />
             <main className="flex-1 w-full container mx-auto px-4 py-8">
                 <h1 className="text-3xl font-bold mb-6">{topicName}</h1>
                 {articles.length === 0 ? (

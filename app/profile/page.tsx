@@ -1,4 +1,3 @@
-import { Header } from "@/components/header";
 import { ProfileHeader } from "@/components/profile/profile-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -31,7 +30,6 @@ export default function ProfilePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <Header />
       <main className="flex-1 w-full container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
           <ProfileHeader

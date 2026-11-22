@@ -1,6 +1,7 @@
 'use server';
 import {NextResponse} from 'next/server';
 import { listPostsByUser } from '@/lib/db';
+import { logError } from '@/lib/actions/log-error';
 
 
 export async function GET(
@@ -21,7 +22,8 @@ export async function GET(
 
     return NextResponse.json(posts);
   } catch (error) {
-    console.error('Error fetching news by user:', error);
+    const caughtError = error instanceof Error ? error : new Error(String(error));
+    await logError({ message: caughtError.message, stack: caughtError.stack, context: 'GET /bridge/api/v1/news/user/[userId]' });
     return NextResponse.json(
       {message: 'Internal Server Error'},
       {status: 500}

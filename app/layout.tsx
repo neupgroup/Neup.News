@@ -1,8 +1,7 @@
 import type {Metadata} from 'next';
 import { Outfit } from 'next/font/google';
-import { Toaster } from "@/components/ui/toaster"
+import BaseLayout from '@neup/components/layout/RootLayout';
 import { ThemeProvider } from '@/components/theme-provider';
-import { ProgressBar } from '@/components/progress-bar';
 import './globals.css';
 import 'nprogress/nprogress.css';
 
@@ -30,9 +29,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <ProgressBar />
-          {children}
-          <Toaster />
+          <BaseLayout>{children}</BaseLayout>
         </ThemeProvider>
       </body>
     </html>

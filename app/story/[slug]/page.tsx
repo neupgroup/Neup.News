@@ -1,4 +1,3 @@
-import { Header } from '@/components/header';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Post } from '@/types';
@@ -23,7 +22,6 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <Header />
       <main className="flex-1 w-full container mx-auto px-4 py-8">
         <article className="max-w-4xl mx-auto">
           <h1 className="text-4xl font-bold mb-4">{article.title}</h1>

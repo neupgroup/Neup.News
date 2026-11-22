@@ -8,6 +8,9 @@ body {
 
 @layer base {
   :root {
+    --site-header-height: 4rem;
+    --layer-content: 0;
+    --layer-sidebar: 20;
     --background: 240 4.8% 95.9%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;

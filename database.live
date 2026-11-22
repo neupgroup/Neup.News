@@ -1,0 +1,57 @@
+Table: Post, Model: Post
+Fields:
+> id: text, cuid, primary key;
+> title: text;
+> description: text, default: '';
+> post: text;
+> category: text, default: 'General';
+> draftedBy: text, default: 'user-1';
+> ownedBy: text, default: 'vendor-1';
+> publishedOn: timestamp, nullable;
+> createdOn: timestamp, default: current_timestamp;
+> updatedOn: timestamp, updated automatically;
+> coverImage: text, nullable;
+> imageHint: text, nullable;
+> views: int, default: 0;
+Indexes: createdOn; category + createdOn; draftedBy + createdOn; ownedBy + createdOn; publishedOn + views.
+
+Table: Tag, Model: Tag
+Fields:
+> id: text, cuid, primary key;
+> name: text, unique;
+> slug: text, unique;
+
+Table: PostTag, Model: PostTag
+Fields:
+> postId: text;
+> tagId: text;
+> position: int, default: 0;
+Primary key: postId + tagId. Unique: postId + position. Indexes: tagId.
+.. postId references Post.id, cascade on delete;
+.. tagId references Tag.id, cascade on delete.
+
+Table: User, Model: User
+Fields:
+> id: text, primary key;
+> name: text, nullable;
+> avatarUrl: text, nullable;
+> createdAt: timestamp, default: current_timestamp;
+> updatedAt: timestamp, updated automatically;
+
+Table: Source, Model: Source
+Fields:
+> id: text, cuid, primary key;
+> name: text;
+> url: text, unique;
+> createdAt: timestamp, default: current_timestamp;
+Indexes: createdAt.
+
+Table: Media, Model: Media
+Fields:
+> id: text, cuid, primary key;
+> url: text;
+> alt: text;
+> articleId: text;
+> uploadedOn: timestamp, default: current_timestamp;
+Indexes: articleId; uploadedOn.
+.. articleId references Post.id, cascade on delete.

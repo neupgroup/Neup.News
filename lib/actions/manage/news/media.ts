@@ -22,8 +22,6 @@ export async function logMedia(data: MediaData) {
 
     } catch (error) {
         const e = error as Error;
-        console.error('Failed to log media:', e);
-        
         await logError({
             message: e.message,
             stack: e.stack,

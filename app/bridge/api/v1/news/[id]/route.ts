@@ -1,6 +1,7 @@
 'use server';
 import {NextResponse} from 'next/server';
 import { deletePost, getPostById, updatePost } from '@/lib/db';
+import { logError } from '@/lib/actions/log-error';
 
 export async function GET(
   request: Request,
@@ -24,7 +25,8 @@ export async function GET(
 
     return NextResponse.json(post);
   } catch (error) {
-    console.error('Error fetching news by ID:', error);
+    const caughtError = error instanceof Error ? error : new Error(String(error));
+    await logError({ message: caughtError.message, stack: caughtError.stack, context: 'GET /bridge/api/v1/news/[id]' });
     return NextResponse.json(
       {message: 'Internal Server Error'},
       {status: 500}
@@ -69,7 +71,8 @@ export async function PUT(
     return NextResponse.json({message: 'Article updated successfully', id});
 
   } catch (error) {
-    console.error('Error updating news article:', error);
+    const caughtError = error instanceof Error ? error : new Error(String(error));
+    await logError({ message: caughtError.message, stack: caughtError.stack, context: 'PUT /bridge/api/v1/news/[id]' });
     return NextResponse.json(
       {message: 'Internal Server Error'},
       {status: 500}
@@ -97,7 +100,8 @@ export async function DELETE(
         return NextResponse.json({message: 'Article deleted successfully'});
 
     } catch (error) {
-        console.error('Error deleting news article:', error);
+        const caughtError = error instanceof Error ? error : new Error(String(error));
+        await logError({ message: caughtError.message, stack: caughtError.stack, context: 'DELETE /bridge/api/v1/news/[id]' });
         return NextResponse.json({message: 'Internal Server Error'}, {status: 500});
     }
 }

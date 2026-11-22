@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { Header } from '@/components/header';
 import { NewsSections } from '@/components/news-sections';
 import Link from 'next/link';
 import type { Post } from '@/types';
@@ -27,7 +26,6 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <Header />
       <main className="flex-1 w-full container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-8">
           <div className="lg:col-span-2 space-y-8">
