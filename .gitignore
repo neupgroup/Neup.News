@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# Development Files.
+certificates
+
 # next.js
 /.next/
 /out/
@@ -44,10 +47,6 @@ next-env.d.ts
 firebase-debug.log
 firestore-debug.log
 
-# neup.standard system
-core
-neup.core
-logica
-neup.logica
-
-certificates
+# Neup.Standard System
+@neup
+@neup/*
