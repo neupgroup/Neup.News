@@ -4,6 +4,7 @@ import { HeaderAddSidebarV1 } from '@neup/components/layout/header.addSidebar.v1
 import { DashboardNav } from '@/components/dashboard-nav';
 import { ManagementHeader } from '@/components/management-header';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { getCurrentAccount } from '@/lib/auth/current-account';
 
 // Render management navigation within the shared layout sidebar.
 function ManageSidebar() {
@@ -15,7 +16,9 @@ function ManageSidebar() {
 }
 
 // Share the management header and navigation across every management route.
-export default function ManageLayout({ children }: { children: ReactNode }) {
+export default async function ManageLayout({ children }: { children: ReactNode }) {
+  await getCurrentAccount();
+
   return (
     <Suspense fallback={null}>
       <HeaderAddSidebarV1

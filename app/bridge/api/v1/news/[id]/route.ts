@@ -2,6 +2,7 @@
 import {NextResponse} from 'next/server';
 import { deletePost, getPostById, updatePost } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
+import { getCurrentAccount } from '@/lib/auth/current-account';
 
 export async function GET(
   request: Request,
@@ -9,6 +10,7 @@ export async function GET(
 ) {
   try {
     const {id} = await params;
+    const account = await getCurrentAccount(request);
 
     if (!id) {
       return NextResponse.json(
@@ -20,6 +22,10 @@ export async function GET(
     const post = await getPostById(id, true);
 
     if (!post) {
+      return NextResponse.json({message: 'Article not found'}, {status: 404});
+    }
+
+    if (!post.publishedOn && !account) {
       return NextResponse.json({message: 'Article not found'}, {status: 404});
     }
 
@@ -41,6 +47,8 @@ export async function PUT(
 ) {
   try {
     const {id} = await params;
+    const account = await getCurrentAccount(request);
+    if (!account) return NextResponse.json({ success: false, error: { code: 'authentication_required', description: 'Sign in with a NeupID account to update articles.' } }, { status: 401 });
     const body = await request.json();
 
     if (!id) {
@@ -56,9 +64,14 @@ export async function PUT(
       return NextResponse.json({message: 'Article not found'}, {status: 404});
     }
 
-    const { publish, ...updateData } = body;
+    const { publish } = body;
     await updatePost(id, {
-      ...updateData,
+      title: body.title,
+      post: body.post,
+      tags: body.tags,
+      category: body.category,
+      coverImage: body.coverImage,
+      imageHint: body.imageHint,
       publish,
       publishedOn:
         publish === true
@@ -86,6 +99,7 @@ export async function DELETE(
 ) {
     try {
         const {id} = await params;
+        if (!await getCurrentAccount(request)) return NextResponse.json({ success: false, error: { code: 'authentication_required', description: 'Sign in with a NeupID account to delete articles.' } }, { status: 401 });
 
         if (!id) {
             return NextResponse.json({message: 'Article ID is required'}, {status: 400});

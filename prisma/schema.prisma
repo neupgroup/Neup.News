@@ -53,12 +53,17 @@ model PostTag {
   @@unique([postId, position])
 }
 
-model User {
-  id        String   @id
-  name      String?
-  avatarUrl String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model Account {
+  id           String   @id
+  neupId       String?  @unique @map("neupid")
+  type         String
+  displayName  String?  @map("display_name")
+  displayImage String?  @map("display_image")
+  status       String   @default("active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("accounts")
 }
 
 model Source {

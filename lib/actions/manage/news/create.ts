@@ -5,6 +5,7 @@ import { logError } from '@/lib/actions/log-error';
 import { logMedia } from './media';
 import { createPost } from '@/lib/db';
 import { extractImagesFromHtml } from '@/lib/news-content';
+import { getCurrentAccount } from '@/lib/auth/current-account';
 
 async function processAndLogImages(htmlContent: string, articleId: string, articleTitle: string) {
     const imagePromises = extractImagesFromHtml(htmlContent, articleTitle).map(image =>
@@ -31,7 +32,10 @@ export async function createArticle(data: {
     publish: boolean,
 }) {
     try {
-        const { title, htmlContent, coverImage, imageHint, author, vendor, tags, category, publish } = data;
+        const account = await getCurrentAccount();
+        if (!account) return { success: false, message: 'Sign in with a NeupID account to create articles.' };
+
+        const { title, htmlContent, coverImage, imageHint, tags, category, publish } = data;
 
         if (!title) {
             return { success: false, message: 'Article must have a title.' };
@@ -45,8 +49,8 @@ export async function createArticle(data: {
             post: htmlContent,
             tags,
             category,
-            draftedBy: author,
-            ownedBy: vendor,
+            draftedBy: account.id,
+            ownedBy: account.id,
             coverImage,
             imageHint,
             publish,

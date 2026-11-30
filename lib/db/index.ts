@@ -19,8 +19,8 @@ type PostRecord = Prisma.PostGetPayload<{
 
 type AuthorRecord = {
   id: string;
-  name: string | null;
-  avatarUrl: string | null;
+  displayName: string | null;
+  displayImage: string | null;
 };
 
 function normalizeTagName(tag: string) {
@@ -82,7 +82,7 @@ async function getAuthorsByIds(userIds: string[]) {
     return new Map<string, AuthorRecord>();
   }
 
-  const users = await prisma.user.findMany({
+  const accounts = await prisma.account.findMany({
     where: {
       id: {
         in: userIds,
@@ -90,23 +90,23 @@ async function getAuthorsByIds(userIds: string[]) {
     },
     select: {
       id: true,
-      name: true,
-      avatarUrl: true,
+      displayName: true,
+      displayImage: true,
     },
   });
 
-  return new Map(users.map(user => [user.id, user]));
+  return new Map(accounts.map(account => [account.id, account]));
 }
 
-function toAuthor(user: AuthorRecord | undefined, userId: string | null | undefined) {
-  if (!userId) {
+function toAuthor(account: AuthorRecord | undefined, accountId: string | null | undefined) {
+  if (!accountId) {
     return undefined;
   }
 
   return {
-    id: userId,
-    name: user?.name || 'Unknown Author',
-    avatarUrl: user?.avatarUrl || '',
+    id: accountId,
+    name: account?.displayName || 'Unknown Author',
+    avatarUrl: account?.displayImage || '',
   };
 }
 
@@ -512,14 +512,14 @@ export async function getAuthorDetails(userId: string) {
     return null;
   }
 
-  const user = await prisma.user.findUnique({
+  const account = await prisma.account.findUnique({
     where: { id: userId },
     select: {
       id: true,
-      name: true,
-      avatarUrl: true,
+      displayName: true,
+      displayImage: true,
     },
   });
 
-  return toAuthor(user ?? undefined, userId);
+  return toAuthor(account ?? undefined, userId);
 }

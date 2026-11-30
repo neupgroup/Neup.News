@@ -148,10 +148,13 @@ exports.Prisma.PostTagScalarFieldEnum = {
   position: 'position'
 };
 
-exports.Prisma.UserScalarFieldEnum = {
+exports.Prisma.AccountScalarFieldEnum = {
   id: 'id',
-  name: 'name',
-  avatarUrl: 'avatarUrl',
+  neupId: 'neupId',
+  type: 'type',
+  displayName: 'displayName',
+  displayImage: 'displayImage',
+  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -191,7 +194,7 @@ exports.Prisma.ModelName = {
   Post: 'Post',
   Tag: 'Tag',
   PostTag: 'PostTag',
-  User: 'User',
+  Account: 'Account',
   Source: 'Source',
   Media: 'Media'
 };

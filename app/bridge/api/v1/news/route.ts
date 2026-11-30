@@ -2,17 +2,21 @@
 import {NextResponse} from 'next/server';
 import { createPost } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
+import { getCurrentAccount } from '@/lib/auth/current-account';
 
 export async function POST(request: Request) {
   try {
+    const account = await getCurrentAccount(request);
+    if (!account) {
+      return NextResponse.json({ success: false, error: { code: 'authentication_required', description: 'Sign in with a NeupID account to create articles.' } }, { status: 401 });
+    }
+
     const body = await request.json();
     const {
       title,
       post,
       tags,
       category,
-      draftedBy,
-      ownedBy,
       publish,
       coverImage,
       imageHint,
@@ -29,8 +33,8 @@ export async function POST(request: Request) {
       post,
       tags,
       category,
-      draftedBy,
-      ownedBy,
+      draftedBy: account.id,
+      ownedBy: account.id,
       coverImage,
       imageHint,
       publish,

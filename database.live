@@ -30,13 +30,16 @@ Primary key: postId + tagId. Unique: postId + position. Indexes: tagId.
 .. postId references Post.id, cascade on delete;
 .. tagId references Tag.id, cascade on delete.
 
-Table: User, Model: User
+Table: accounts, Model: Account
 Fields:
-> id: text, primary key;
-> name: text, nullable;
-> avatarUrl: text, nullable;
+> id: text, primary key, NeupID account id;
+> neupId: text, unique, nullable, maps to neupid;
+> type: text;
+> displayName: text, nullable, maps to display_name;
+> displayImage: text, nullable, maps to display_image;
+> status: text, default: 'active';
 > createdAt: timestamp, default: current_timestamp;
-> updatedAt: timestamp, updated automatically;
+> updatedAt: timestamp, updated automatically, maps to updated_at;
 
 Table: Source, Model: Source
 Fields:

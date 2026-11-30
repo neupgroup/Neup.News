@@ -1,10 +1,15 @@
 import { NextResponse } from 'next/server';
 import { listManagedPosts } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
+import { getCurrentAccount } from '@/lib/auth/current-account';
 
 // Return the management feed using the standard API envelope.
 export async function GET(request: Request) {
   try {
+    if (!await getCurrentAccount(request)) {
+      return NextResponse.json({ success: false, error: { code: 'authentication_required', description: 'Sign in with a NeupID account to access newsroom stories.' } }, { status: 401 });
+    }
+
     const url = new URL(request.url);
     const statusValue = url.searchParams.get('status');
     const limitValue = Number(url.searchParams.get('limit') ?? 20);

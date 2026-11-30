@@ -3,9 +3,12 @@
 import { logError } from '@/lib/actions/log-error';
 import { revalidatePath } from 'next/cache';
 import { createSource as createSourceRecord } from '@/lib/db';
+import { getCurrentAccount } from '@/lib/auth/current-account';
 
 export async function createSource(data: { name: string, url: string }) {
     try {
+        if (!await getCurrentAccount()) return { success: false, message: 'Sign in with a NeupID account to manage sources.' };
+
         const { name, url } = data;
 
         if (!name || !url) {

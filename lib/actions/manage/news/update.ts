@@ -5,6 +5,7 @@ import { logError } from '@/lib/actions/log-error';
 import { logMedia } from './media';
 import { updatePost } from '@/lib/db';
 import { extractImagesFromHtml } from '@/lib/news-content';
+import { getCurrentAccount } from '@/lib/auth/current-account';
 
 async function processAndLogImages(htmlContent: string, articleId: string, articleTitle: string) {
     const imagePromises = extractImagesFromHtml(htmlContent, articleTitle)
@@ -35,7 +36,10 @@ export async function updateArticle(data: {
     publishedOn?: Date,
 }) {
     try {
-        const { articleId, title, htmlContent, coverImage, imageHint, author, vendor, tags, category, publish, publishedOn } = data;
+        const account = await getCurrentAccount();
+        if (!account) return { success: false, message: 'Sign in with a NeupID account to update articles.' };
+
+        const { articleId, title, htmlContent, coverImage, imageHint, tags, category, publish, publishedOn } = data;
 
         if (!title) {
             return { success: false, message: 'Article must have a title.' };
@@ -49,8 +53,6 @@ export async function updateArticle(data: {
             post: htmlContent,
             coverImage,
             imageHint,
-            draftedBy: author,
-            ownedBy: vendor,
             tags,
             category,
             publish,
