@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import { DashboardHeader } from "@/components/dashboard-header";
-import { Button } from "@/components/ui/button";
+import { Button } from '@neup/components/ui/button';
 import { PenSquare } from "lucide-react";
 import Link from "next/link";
 import { format } from 'date-fns';
-import { Badge } from "@/components/ui/badge";
+import { Badge } from '@neup/components/ui/badge';
 import type { Post } from "@/types";
 import Image from "next/image";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { getPostById } from "@/lib/db";
 
 export const dynamic = 'force-dynamic';
@@ -31,7 +31,7 @@ export default async function ViewNewsPage({ params }: { params: Promise<{ id: s
         title="View News Article"
       >
         <Link href={`/canvas?post=${id}`}>
-          <Button variant="outline">
+          <Button type="outlined" variant="tertiary">
               <PenSquare />
               Edit
           </Button>

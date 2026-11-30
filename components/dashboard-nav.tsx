@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Home, Newspaper, Settings, User, ArrowLeft, BookText, CreditCard } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Separator } from "./ui/separator";
+import { Separator } from '@neup/components/ui/separator';
 
 const navItems = [
     {

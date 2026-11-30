@@ -1,6 +1,6 @@
 import { DashboardHeader } from "@/components/dashboard-header";
 import { AddSourceForm } from "@/components/manage/root/sources/add-source-form";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { Source } from "@/types";
 import { format } from "date-fns";
 import { listSources } from "@/lib/db";

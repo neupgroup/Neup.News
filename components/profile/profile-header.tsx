@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from '@neup/components/ui/avatar';
 
 type ProfileHeaderProps = {
     avatarUrl: string | null;

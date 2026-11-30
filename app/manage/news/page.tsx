@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from '@neup/components/ui/button';
 import { DashboardHeader } from "@/components/dashboard-header";
 import { PlusCircle } from "lucide-react";
 import Link from "next/link";
@@ -9,8 +9,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+} from '@neup/components/ui/card';
+import { Badge } from '@neup/components/ui/badge';
 import { format } from 'date-fns';
 import type { Post } from "@/types";
 import { listPosts } from "@/lib/db";

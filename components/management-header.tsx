@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from '@neup/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,7 +7,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from '@neup/components/ui/dropdown-menu';
 import { Newspaper, Settings, User } from "lucide-react";
 import Link from 'next/link';
 import { Userbar } from '@neup/components/elements/userbar';
@@ -29,7 +29,8 @@ export async function ManagementHeader() {
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button
-                    variant="ghost"
+                    type="ghost"
+                    variant="tertiary"
                     className="relative h-8 w-8 rounded-full"
                 >
                     <Userbar displayName={account?.displayName || account?.neupId || 'Account'} displayImage={account?.displayImage} neupid={account?.neupId || ''} />

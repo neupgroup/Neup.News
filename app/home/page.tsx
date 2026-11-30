@@ -3,7 +3,7 @@ import { NewsSections } from '@/components/news-sections';
 import Link from 'next/link';
 import type { Post } from '@/types';
 import { ForYouSection } from '@/components/for-you-section';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@neup/components/ui/badge';
 import { CategorySection } from '@/components/category-section';
 import { listPosts } from '@/lib/db';
 

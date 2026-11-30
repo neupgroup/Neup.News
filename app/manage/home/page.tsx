@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { Newspaper, Users, TrendingUp } from "lucide-react";
 
 export default function ManageHomePage() {

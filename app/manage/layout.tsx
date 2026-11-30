@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { HeaderAddSidebarV1 } from '@neup/components/layout/header.addSidebar.v1';
 import { DashboardNav } from '@/components/dashboard-nav';
 import { ManagementHeader } from '@/components/management-header';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { ScrollArea } from '@neup/components/ui/scroll-area';
 
 // Render management navigation within the shared layout sidebar.
 function ManageSidebar() {

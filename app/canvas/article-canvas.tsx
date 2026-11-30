@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Send, Save } from 'lucide-react';
 import { RichTextEditor } from '@neup/components/elements/richTextEditor';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Button } from '@neup/components/ui/button';
+import { Input } from '@neup/components/ui/input';
 import { useToast } from '@neup/core/hooks/useToast';
 import type { Post } from '@/types';
 import { updateArticle } from '@/lib/actions/manage/news/update';
@@ -77,7 +77,7 @@ export function ArticleCanvas({ article }: { article?: Post }) {
     <main className="mx-auto min-h-[calc(100vh-4rem)] w-full max-w-5xl px-5 py-6 md:px-10 md:py-10">
       <header className="mb-10 flex items-center justify-between gap-4 border-b border-border/60 pb-5">
         <div className="flex min-w-0 items-center gap-4">
-          <Button asChild variant="ghost" size="icon" aria-label="Back to articles">
+          <Button asChild type="ghost" variant="tertiary" size="icon" aria-label="Back to articles">
             <Link href="/manage/news"><ArrowLeft className="h-5 w-5" /></Link>
           </Button>
           <div className="min-w-0">
@@ -89,7 +89,8 @@ export function ArticleCanvas({ article }: { article?: Post }) {
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Button
-            variant="outline"
+            type="outlined"
+            variant="tertiary"
             onClick={() => handleSave(false)}
             disabled={isSubmitting || !title.trim() || !content.trim()}
           >

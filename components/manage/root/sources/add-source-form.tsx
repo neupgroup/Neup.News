@@ -4,10 +4,10 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import { Button } from '@neup/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@neup/components/ui/form';
+import { Input } from '@neup/components/ui/input';
 import { useToast } from "@neup/core/hooks/useToast";
 import { createSource } from "@/lib/actions/manage/root/sources/create";
 import { logError } from "@/lib/actions/log-error";
@@ -101,7 +101,7 @@ export function AddSourceForm() {
                 </FormItem>
               )}
             />
-            <Button type="submit" disabled={isSubmitting}>
+            <Button htmlType="submit" disabled={isSubmitting}>
               {isSubmitting ? 'Adding...' : 'Add Source'}
             </Button>
           </form>

@@ -1,6 +1,6 @@
 import { DashboardHeader } from "@/components/dashboard-header";
 import { ThemeSettings } from "@/components/manage/settings/theme-settings";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@neup/components/ui/card';
 
 export default function SettingsPage() {
   return (

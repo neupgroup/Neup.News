@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ProfileHeader } from '@/components/profile/profile-header';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { Button } from '@neup/components/ui/button';
 import { ensureAccount } from '@neup/shared/account/self';
 
 // Render the real NeupID profile or a sign-in prompt for anonymous visitors.

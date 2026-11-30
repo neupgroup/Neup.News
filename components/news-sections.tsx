@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import type { Post } from '@/types';
-import { Separator } from './ui/separator';
+import { Separator } from '@neup/components/ui/separator';
 
 
 type NewsSectionsProps = {

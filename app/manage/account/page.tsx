@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { DashboardHeader } from '@/components/dashboard-header';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@neup/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@neup/components/ui/avatar';
 import { ensureAccount } from '@neup/shared/account/self';
 
 // Show the real signed-in account details available from NeupID.

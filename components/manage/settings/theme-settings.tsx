@@ -3,15 +3,15 @@
 import * as React from "react"
 import { useTheme } from "next-themes"
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@neup/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
+} from '@neup/components/ui/dropdown-menu'
+import { Label } from '@neup/components/ui/label';
+import { Skeleton } from '@neup/components/ui/skeleton';
 
 export function ThemeSettings() {
   const { theme, setTheme } = useTheme();
@@ -31,7 +31,7 @@ export function ThemeSettings() {
       {mounted ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" id="theme-select" className="w-[120px]">
+            <Button type="outlined" variant="tertiary" id="theme-select" className="w-[120px]">
               {theme ? theme.charAt(0).toUpperCase() + theme.slice(1) : 'System'}
             </Button>
           </DropdownMenuTrigger>

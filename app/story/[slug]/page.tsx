@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Post } from '@/types';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@neup/components/ui/badge';
 import Link from 'next/link';
 import { cache } from 'react';
 import { getPostByIdAndIncrementViews } from '@/lib/db';

@@ -1,6 +1,6 @@
 import { Newspaper, Search } from 'lucide-react';
-import { Button } from './ui/button';
-import { Input } from './ui/input';
+import { Button } from '@neup/components/ui/button';
+import { Input } from '@neup/components/ui/input';
 import { ThemeToggle } from './theme-toggle';
 import Link from 'next/link';
 import { HeaderV1 } from '@neup/components/layout/header.v1';
@@ -27,10 +27,10 @@ export async function Header() {
            </div>
         </div>
         <div className="flex items-center gap-2">
-           <Button variant="ghost">For you</Button>
-           <Button variant="ghost">Following</Button>
+           <Button type="ghost" variant="tertiary">For you</Button>
+           <Button type="ghost" variant="tertiary">Following</Button>
             <Link href="/manage">
-               <Button variant="ghost">Manage</Button>
+               <Button type="ghost" variant="tertiary">Manage</Button>
             </Link>
            <ThemeToggle />
             {account ? (

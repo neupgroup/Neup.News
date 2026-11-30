@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import type { Post } from '@/types';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { Skeleton } from '@neup/components/ui/skeleton';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Lightbulb } from 'lucide-react';
