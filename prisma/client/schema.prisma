@@ -14,8 +14,8 @@ model Post {
   description String    @default("")
   post        String
   category    String    @default("General")
-  draftedBy   String    @default("user-1")
-  ownedBy     String    @default("vendor-1")
+  draftedBy   String
+  ownedBy     String
   publishedOn DateTime?
   createdOn   DateTime  @default(now())
   updatedOn   DateTime  @updatedAt

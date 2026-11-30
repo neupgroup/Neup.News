@@ -28,8 +28,6 @@ export async function updateArticle(data: {
     htmlContent: string, 
     coverImage?: string, 
     imageHint?: string,
-    author?: string,
-    vendor?: string,
     tags?: string[],
     category?: string,
     publish: boolean,

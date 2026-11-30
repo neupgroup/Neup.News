@@ -1,68 +1,57 @@
-import { DashboardHeader } from "@/components/dashboard-header";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Link from 'next/link';
+import { DashboardHeader } from '@/components/dashboard-header';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { getCurrentAccount } from '@/lib/auth/current-account';
 
-export default function ManageAccountPage() {
-  return (
-    <div>
-      <DashboardHeader
-        title="Account"
-        description="Manage your account settings and profile information."
-      />
-      <div className="mt-8 grid gap-8">
-        <Card>
+// Show the real signed-in account details available from NeupID.
+export default async function ManageAccountPage() {
+  const account = await getCurrentAccount();
+
+  if (!account) {
+    return (
+      <div>
+        <DashboardHeader title="Account" description="View your NeupID account information." />
+        <Card className="mt-8">
           <CardHeader>
-            <CardTitle>Profile</CardTitle>
-            <CardDescription>
-              This information will be displayed publicly.
-            </CardDescription>
+            <CardTitle>Sign in required</CardTitle>
+            <CardDescription>Sign in with NeupID to view your account information.</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">Name</Label>
-              <Input id="name" defaultValue="Kishor Kumar" />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" defaultValue="kishor@neup.news" />
-            </div>
-          </CardContent>
-          <CardFooter>
-            <Button>Save Changes</Button>
-          </CardFooter>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Avatar</CardTitle>
-            <CardDescription>
-              Update your profile picture.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex items-center gap-6">
-            <Avatar className="h-20 w-20">
-              <AvatarImage src="https://picsum.photos/seed/1/80/80" alt="Kishor Kumar" />
-              <AvatarFallback>KK</AvatarFallback>
-            </Avatar>
-            <div className="flex-1 space-y-2">
-                <Label htmlFor="avatar-url">Avatar URL</Label>
-                <Input id="avatar-url" defaultValue="https://picsum.photos/seed/1/80/80" />
-            </div>
-          </CardContent>
-           <CardFooter>
-            <Button>Update Avatar</Button>
-          </CardFooter>
+          <CardContent><Button asChild><Link href="/manage">Sign in</Link></Button></CardContent>
         </Card>
       </div>
+    );
+  }
+
+  const displayName = account.name || account.neupId;
+
+  return (
+    <div>
+      <DashboardHeader title="Account" description="View the profile information provided by your NeupID account." />
+      <Card className="mt-8">
+        <CardHeader>
+          <CardTitle>NeupID profile</CardTitle>
+          <CardDescription>These details are synchronized from your signed-in account.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <div className="flex items-center gap-4">
+            <Avatar className="h-16 w-16">
+              <AvatarImage src={account.avatarUrl || undefined} alt={displayName} />
+              <AvatarFallback>{displayName.charAt(0) || 'N'}</AvatarFallback>
+            </Avatar>
+            <div>
+              <p className="text-lg font-semibold">{displayName}</p>
+              <p className="text-sm text-muted-foreground">@{account.neupId}</p>
+            </div>
+          </div>
+          <dl className="grid gap-5 sm:grid-cols-2">
+            <div><dt className="text-sm text-muted-foreground">Account ID</dt><dd className="mt-1 break-all font-medium">{account.id}</dd></div>
+            <div><dt className="text-sm text-muted-foreground">Account type</dt><dd className="mt-1 font-medium">{account.type}</dd></div>
+            <div><dt className="text-sm text-muted-foreground">Status</dt><dd className="mt-1 font-medium capitalize">{account.status}</dd></div>
+          </dl>
+        </CardContent>
+      </Card>
     </div>
   );
 }

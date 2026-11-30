@@ -25,8 +25,6 @@ export async function createArticle(data: {
     htmlContent: string; 
     coverImage?: string; 
     imageHint?: string;
-    author?: string;
-    vendor?: string;
     tags?: string[],
     category?: string,
     publish: boolean,

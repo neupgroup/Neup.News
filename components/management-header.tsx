@@ -11,8 +11,12 @@ import {
 import { Newspaper, Settings, User } from "lucide-react";
 import Link from 'next/link';
 import { Userbar } from '@neup/components/elements/userbar';
+import { getCurrentAccount } from '@/lib/auth/current-account';
 
-export function ManagementHeader() {
+// Render the newsroom account menu from the verified NeupID profile.
+export async function ManagementHeader() {
+  const account = await getCurrentAccount();
+
   return (
       <div className="container flex h-16 items-center justify-between py-4">
         <Link href="/manage" className="flex items-center gap-2">
@@ -28,15 +32,15 @@ export function ManagementHeader() {
                     variant="ghost"
                     className="relative h-8 w-8 rounded-full"
                 >
-                    <Userbar displayName="Kishor Kumar" displayImage="https://picsum.photos/seed/1/40/40" neupid="neupkishor" />
+                    <Userbar displayName={account?.name || account?.neupId || 'Account'} displayImage={account?.avatarUrl} neupid={account?.neupId || ''} />
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                     <div className="flex flex-col space-y-1">
-                        <p className="text-sm font-medium leading-none">Kishor Kumar</p>
+                        <p className="text-sm font-medium leading-none">{account?.name || 'Account'}</p>
                         <p className="text-xs leading-none text-muted-foreground">
-                            @neupkishor
+                            {account?.neupId ? `@${account.neupId}` : 'Sign in with NeupID'}
                         </p>
                     </div>
                 </DropdownMenuLabel>

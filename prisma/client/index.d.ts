@@ -8395,8 +8395,8 @@ export namespace Prisma {
     description?: string
     post: string
     category?: string
-    draftedBy?: string
-    ownedBy?: string
+    draftedBy: string
+    ownedBy: string
     publishedOn?: Date | string | null
     createdOn?: Date | string
     updatedOn?: Date | string
@@ -8413,8 +8413,8 @@ export namespace Prisma {
     description?: string
     post: string
     category?: string
-    draftedBy?: string
-    ownedBy?: string
+    draftedBy: string
+    ownedBy: string
     publishedOn?: Date | string | null
     createdOn?: Date | string
     updatedOn?: Date | string
@@ -8467,8 +8467,8 @@ export namespace Prisma {
     description?: string
     post: string
     category?: string
-    draftedBy?: string
-    ownedBy?: string
+    draftedBy: string
+    ownedBy: string
     publishedOn?: Date | string | null
     createdOn?: Date | string
     updatedOn?: Date | string
@@ -9633,8 +9633,8 @@ export namespace Prisma {
     description?: string
     post: string
     category?: string
-    draftedBy?: string
-    ownedBy?: string
+    draftedBy: string
+    ownedBy: string
     publishedOn?: Date | string | null
     createdOn?: Date | string
     updatedOn?: Date | string
@@ -9650,8 +9650,8 @@ export namespace Prisma {
     description?: string
     post: string
     category?: string
-    draftedBy?: string
-    ownedBy?: string
+    draftedBy: string
+    ownedBy: string
     publishedOn?: Date | string | null
     createdOn?: Date | string
     updatedOn?: Date | string
@@ -9757,8 +9757,8 @@ export namespace Prisma {
     description?: string
     post: string
     category?: string
-    draftedBy?: string
-    ownedBy?: string
+    draftedBy: string
+    ownedBy: string
     publishedOn?: Date | string | null
     createdOn?: Date | string
     updatedOn?: Date | string
@@ -9774,8 +9774,8 @@ export namespace Prisma {
     description?: string
     post: string
     category?: string
-    draftedBy?: string
-    ownedBy?: string
+    draftedBy: string
+    ownedBy: string
     publishedOn?: Date | string | null
     createdOn?: Date | string
     updatedOn?: Date | string

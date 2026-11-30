@@ -5,8 +5,8 @@ Fields:
 > description: text, default: '';
 > post: text;
 > category: text, default: 'General';
-> draftedBy: text, default: 'user-1';
-> ownedBy: text, default: 'vendor-1';
+> draftedBy: text;
+> ownedBy: text;
 > publishedOn: timestamp, nullable;
 > createdOn: timestamp, default: current_timestamp;
 > updatedOn: timestamp, updated automatically;

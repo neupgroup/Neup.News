@@ -9,6 +9,9 @@ export type CurrentAccount = {
   id: string;
   name: string | null;
   avatarUrl: string | null;
+  neupId: string;
+  type: string;
+  status: string;
 };
 
 // Read the NeupID auth token from a bearer header or the shared auth cookie.
@@ -77,8 +80,22 @@ export async function getCurrentAccount(request?: Request): Promise<CurrentAccou
       displayName: name || nid,
       displayImage: avatarUrl,
     },
-    select: { id: true, displayName: true, displayImage: true },
+    select: {
+      id: true,
+      neupId: true,
+      type: true,
+      status: true,
+      displayName: true,
+      displayImage: true,
+    },
   });
 
-  return { id: account.id, name: account.displayName, avatarUrl: account.displayImage };
+  return {
+    id: account.id,
+    name: account.displayName,
+    avatarUrl: account.displayImage,
+    neupId: account.neupId || nid,
+    type: account.type,
+    status: account.status,
+  };
 }

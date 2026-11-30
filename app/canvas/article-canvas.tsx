@@ -34,9 +34,7 @@ export function ArticleCanvas({ article }: { article?: Post }) {
       const articleInput = {
         title,
         htmlContent: content,
-        author: article?.draftedBy || 'Kishor Kumar',
-        vendor: article?.ownedBy || 'Neup.News',
-        tags: article?.tags ?? ['General', 'Breaking'],
+        tags: article?.tags ?? ['General'],
         category: article?.category || 'General',
         publish,
         publishedOn: publish ? (article?.publishedOn || new Date()) : undefined,

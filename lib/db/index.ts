@@ -359,8 +359,8 @@ export async function createPost(input: {
   post: string;
   tags?: string[];
   category?: string;
-  draftedBy?: string;
-  ownedBy?: string;
+  draftedBy: string;
+  ownedBy: string;
   coverImage?: string | null;
   imageHint?: string | null;
   publish?: boolean;
@@ -373,8 +373,8 @@ export async function createPost(input: {
         post: input.post,
         description: extractDescription(input.post),
         category: input.category || 'General',
-        draftedBy: input.draftedBy || 'user-1',
-        ownedBy: input.ownedBy || 'vendor-1',
+        draftedBy: input.draftedBy,
+        ownedBy: input.ownedBy,
         coverImage: input.coverImage || null,
         imageHint: input.imageHint || null,
         publishedOn: input.publish ? input.publishedOn ?? new Date() : null,
@@ -428,8 +428,8 @@ export async function updatePost(
             }
           : {}),
         ...(input.category !== undefined ? { category: input.category || 'General' } : {}),
-        ...(input.draftedBy !== undefined ? { draftedBy: input.draftedBy || 'user-1' } : {}),
-        ...(input.ownedBy !== undefined ? { ownedBy: input.ownedBy || 'vendor-1' } : {}),
+        ...(input.draftedBy !== undefined ? { draftedBy: input.draftedBy } : {}),
+        ...(input.ownedBy !== undefined ? { ownedBy: input.ownedBy } : {}),
         ...(input.coverImage !== undefined ? { coverImage: input.coverImage || null } : {}),
         ...(input.imageHint !== undefined ? { imageHint: input.imageHint || null } : {}),
         ...(input.publish === true
