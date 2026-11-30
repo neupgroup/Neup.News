@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { ReactNode } from 'react';
 import { HeaderAddSidebarV1 } from '@neup/components/layout/header.addSidebar.v1';
 import { DashboardNav } from '@/components/dashboard-nav';
@@ -16,11 +17,13 @@ function ManageSidebar() {
 // Share the management header and navigation across every management route.
 export default function ManageLayout({ children }: { children: ReactNode }) {
   return (
-    <HeaderAddSidebarV1
-      header={<ManagementHeader />}
-      sidebar={<ManageSidebar />}
-    >
-      {children}
-    </HeaderAddSidebarV1>
+    <Suspense fallback={null}>
+      <HeaderAddSidebarV1
+        header={<ManagementHeader />}
+        sidebar={<ManageSidebar />}
+      >
+        {children}
+      </HeaderAddSidebarV1>
+    </Suspense>
   );
 }

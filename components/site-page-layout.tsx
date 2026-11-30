@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { ReactNode } from 'react';
 import { Header } from '@/components/header';
 
@@ -5,7 +6,9 @@ import { Header } from '@/components/header';
 export default function SitePageLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <Header />
+      <Suspense fallback={null}>
+        <Header />
+      </Suspense>
       {children}
     </div>
   );
