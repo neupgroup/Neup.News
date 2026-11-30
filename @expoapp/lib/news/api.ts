@@ -41,6 +41,11 @@ export function listManagedNews(status: 'all' | 'published' | 'draft', offset = 
   return request<{ posts: NewsPost[]; limit: number; offset: number }>(`/manage/news?${query.toString()}`);
 }
 
+// Load one complete article by its database ID for the reader screen.
+export function getNewsArticle(id: string): Promise<NewsPost> {
+  return request<NewsPost>(`/news/${encodeURIComponent(id)}`);
+}
+
 // Save a story as a draft or publish it immediately.
 export function createNews(input: Pick<NewsPost, 'title' | 'post'> & Partial<Pick<NewsPost, 'description' | 'category' | 'coverImage' | 'tags'>>, publish: boolean): Promise<{ id: string }> {
   return request<{ id: string }>('/news', { method: 'POST', body: JSON.stringify({ ...input, publish }) });

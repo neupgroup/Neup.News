@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Image, Pressable, RefreshControl, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 import theme from '@base/theme.json';
 import { createNews, deleteNews, listManagedNews, type NewsPost } from '@/lib/news/api';
 
@@ -34,7 +35,7 @@ function StoryCard({ post, onDelete }: { post: NewsPost; onDelete: (post: NewsPo
   const isPublished = Boolean(post.publishedOn);
 
   return (
-    <Pressable onLongPress={() => onDelete(post)} style={styles.storyCard} accessibilityLabel={`${post.title}, ${isPublished ? 'published' : 'draft'}. Long press to delete.`}>
+    <Pressable onPress={() => router.push(`/article/${encodeURIComponent(post.id)}`)} onLongPress={() => onDelete(post)} style={styles.storyCard} accessibilityRole="button" accessibilityLabel={`Read ${post.title}. Long press to delete.`}>
       <StoryCover image={post.coverImage} category={post.category} />
       <View style={styles.storyContent}>
         <View style={styles.storyEyebrowRow}>
