@@ -189,6 +189,23 @@ export async function listRecentPosts(limit = 10) {
   return mapPosts(posts);
 }
 
+// Return a bounded management feed with optional publication-state filtering.
+export async function listManagedPosts(filters: { status?: 'published' | 'draft'; limit: number; offset: number }) {
+  const posts = await prisma.post.findMany({
+    where: filters.status === 'published'
+      ? { publishedOn: { not: null } }
+      : filters.status === 'draft'
+        ? { publishedOn: null }
+        : undefined,
+    include: postWithTagsInclude,
+    orderBy: { createdOn: 'desc' },
+    take: filters.limit,
+    skip: filters.offset,
+  });
+
+  return mapPosts(posts, true);
+}
+
 export async function getPostById(id: string, includeAuthor = false) {
   const post = await prisma.post.findUnique({
     where: { id },

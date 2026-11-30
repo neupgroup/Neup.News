@@ -30,7 +30,7 @@ export default async function ViewNewsPage({ params }: { params: Promise<{ id: s
       <DashboardHeader
         title="View News Article"
       >
-        <Link href={`/manage/news/${id}/edit`}>
+        <Link href={`/canvas?post=${id}`}>
           <Button variant="outline">
               <PenSquare />
               Edit

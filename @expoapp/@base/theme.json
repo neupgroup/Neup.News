@@ -1,0 +1,10 @@
+{
+  "white": "#FFFFFF",
+  "black": "#000000",
+  "neutral": { "50": "#F6F7F5", "100": "#EEF1EF", "200": "#E2E8E4", "400": "#A3B2AB", "500": "#81918B", "700": "#52635C", "900": "#173D35" },
+  "primary": { "50": "#F2F8DD", "100": "#E8F2BC", "300": "#CDE478", "500": "#AFCB53", "700": "#416B5A", "900": "#173D35" },
+  "success": { "500": "#56A477" },
+  "warning": { "500": "#E2A944" },
+  "danger": { "500": "#C65347" },
+  "spacing": { "betweenSections": 32, "betweenItems": 16, "beforeItem": 8 }
+}

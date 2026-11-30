@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Neup News",
+    "slug": "neup-news",
+    "version": "1.0.0",
+    "scheme": "neupnews",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router", "expo-secure-store", ["expo-splash-screen", {"backgroundColor":"#F6F7F5","image":"./@base/images/icon.png","resizeMode":"contain"}]],
+    "orientation": "portrait",
+    "icon": "./@base/images/icon.png",
+    "ios": {"supportsTablet": true, "bundleIdentifier": "com.neup.news"},
+    "android": {"package": "com.neup.news", "predictiveBackGestureEnabled": false},
+    "extra": {"router": {}}
+  }
+}

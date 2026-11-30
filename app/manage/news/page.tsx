@@ -27,7 +27,7 @@ export default async function ManageNewsPage() {
   return (
     <div>
       <DashboardHeader title="News Articles">
-        <Link href="/manage/news/create">
+        <Link href="/canvas">
           <Button>
             <PlusCircle />
             Create Article
