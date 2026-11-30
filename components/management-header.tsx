@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Newspaper, Settings, User } from "lucide-react";
 import Link from 'next/link';
-import { Userbar } from '@neup/components/element/userbar';
+import { Userbar } from '@neup/components/elements/userbar';
 
 export function ManagementHeader() {
   return (

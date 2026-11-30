@@ -4,7 +4,7 @@ import { Input } from './ui/input';
 import { ThemeToggle } from './theme-toggle';
 import Link from 'next/link';
 import { HeaderV1 } from '@neup/components/layout/header.v1';
-import { Userbar } from '@neup/components/element/userbar';
+import { Userbar } from '@neup/components/elements/userbar';
 
 export function Header() {
   return (

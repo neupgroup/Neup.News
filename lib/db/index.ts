@@ -1,5 +1,4 @@
-import { Prisma } from '@prisma/client';
-import { prisma } from '@/lib/prisma';
+import { Prisma, prisma } from '@neup/core/database/prisma';
 import type { Post, Source } from '@/types';
 import { extractDescription } from '@/lib/news-content';
 
