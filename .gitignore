@@ -19,7 +19,6 @@ certificates
 # next.js
 /.next/
 /out/
-/prisma/client/
 
 # production
 /build
