@@ -2,7 +2,19 @@
 import {NextResponse} from 'next/server';
 import { deletePost, getPostById, updatePost } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
-import { getCurrentAccount } from '@/lib/auth/current-account';
+import { ensureAccount } from '@neup/shared/account/self';
+
+// Read the account token from the bridge request before synchronizing the account.
+function getAuthToken(request: Request): string | null {
+  const bearerToken = request.headers.get('authorization')?.match(/^Bearer\s+(.+)$/i)?.[1]?.trim();
+  if (bearerToken) return bearerToken;
+
+  const cookie = request.headers.get('cookie')?.split(';').map((part) => part.trim()).find((part) => part.startsWith('auth_account=') || part.startsWith('auth='));
+  if (!cookie) return null;
+
+  const value = cookie.slice(cookie.indexOf('=') + 1);
+  try { return decodeURIComponent(value).trim() || null; } catch { return value.trim() || null; }
+}
 
 export async function GET(
   request: Request,
@@ -10,7 +22,7 @@ export async function GET(
 ) {
   try {
     const {id} = await params;
-    const account = await getCurrentAccount(request);
+    const account = await ensureAccount(getAuthToken(request));
 
     if (!id) {
       return NextResponse.json(
@@ -47,7 +59,7 @@ export async function PUT(
 ) {
   try {
     const {id} = await params;
-    const account = await getCurrentAccount(request);
+    const account = await ensureAccount(getAuthToken(request));
     if (!account) return NextResponse.json({ success: false, error: { code: 'authentication_required', description: 'Sign in with a NeupID account to update articles.' } }, { status: 401 });
     const body = await request.json();
 
@@ -99,7 +111,7 @@ export async function DELETE(
 ) {
     try {
         const {id} = await params;
-        if (!await getCurrentAccount(request)) return NextResponse.json({ success: false, error: { code: 'authentication_required', description: 'Sign in with a NeupID account to delete articles.' } }, { status: 401 });
+        if (!await ensureAccount(getAuthToken(request))) return NextResponse.json({ success: false, error: { code: 'authentication_required', description: 'Sign in with a NeupID account to delete articles.' } }, { status: 401 });
 
         if (!id) {
             return NextResponse.json({message: 'Article ID is required'}, {status: 400});

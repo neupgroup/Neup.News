@@ -11,11 +11,11 @@ import {
 import { Newspaper, Settings, User } from "lucide-react";
 import Link from 'next/link';
 import { Userbar } from '@neup/components/elements/userbar';
-import { getCurrentAccount } from '@/lib/auth/current-account';
+import { ensureAccount } from '@neup/shared/account/self';
 
 // Render the newsroom account menu from the verified NeupID profile.
 export async function ManagementHeader() {
-  const account = await getCurrentAccount();
+  const account = await ensureAccount();
 
   return (
       <div className="container flex h-16 items-center justify-between py-4">
@@ -32,13 +32,13 @@ export async function ManagementHeader() {
                     variant="ghost"
                     className="relative h-8 w-8 rounded-full"
                 >
-                    <Userbar displayName={account?.name || account?.neupId || 'Account'} displayImage={account?.avatarUrl} neupid={account?.neupId || ''} />
+                    <Userbar displayName={account?.displayName || account?.neupId || 'Account'} displayImage={account?.displayImage} neupid={account?.neupId || ''} />
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                     <div className="flex flex-col space-y-1">
-                        <p className="text-sm font-medium leading-none">{account?.name || 'Account'}</p>
+                        <p className="text-sm font-medium leading-none">{account?.displayName || 'Account'}</p>
                         <p className="text-xs leading-none text-muted-foreground">
                             {account?.neupId ? `@${account.neupId}` : 'Sign in with NeupID'}
                         </p>

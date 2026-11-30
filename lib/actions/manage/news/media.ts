@@ -2,7 +2,7 @@
 
 import { logError } from '@/lib/actions/log-error';
 import { logMedia as createMediaLog } from '@/lib/db';
-import { getCurrentAccount } from '@/lib/auth/current-account';
+import { ensureAccount } from '@neup/shared/account/self';
 
 type MediaData = {
     url: string;
@@ -12,7 +12,7 @@ type MediaData = {
 
 export async function logMedia(data: MediaData) {
     try {
-        if (!await getCurrentAccount()) return;
+        if (!await ensureAccount()) return;
 
         const { url, alt, articleId } = data;
 

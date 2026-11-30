@@ -3,11 +3,11 @@ import { DashboardHeader } from '@/components/dashboard-header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { getCurrentAccount } from '@/lib/auth/current-account';
+import { ensureAccount } from '@neup/shared/account/self';
 
 // Show the real signed-in account details available from NeupID.
 export default async function ManageAccountPage() {
-  const account = await getCurrentAccount();
+  const account = await ensureAccount();
 
   if (!account) {
     return (
@@ -24,7 +24,7 @@ export default async function ManageAccountPage() {
     );
   }
 
-  const displayName = account.name || account.neupId;
+  const displayName = account.displayName || account.neupId || 'Account';
 
   return (
     <div>
@@ -37,17 +37,17 @@ export default async function ManageAccountPage() {
         <CardContent className="space-y-6">
           <div className="flex items-center gap-4">
             <Avatar className="h-16 w-16">
-              <AvatarImage src={account.avatarUrl || undefined} alt={displayName} />
+              <AvatarImage src={account.displayImage || undefined} alt={displayName} />
               <AvatarFallback>{displayName.charAt(0) || 'N'}</AvatarFallback>
             </Avatar>
             <div>
               <p className="text-lg font-semibold">{displayName}</p>
-              <p className="text-sm text-muted-foreground">@{account.neupId}</p>
+              <p className="text-sm text-muted-foreground">@{account.neupId || 'Unavailable'}</p>
             </div>
           </div>
           <dl className="grid gap-5 sm:grid-cols-2">
             <div><dt className="text-sm text-muted-foreground">Account ID</dt><dd className="mt-1 break-all font-medium">{account.id}</dd></div>
-            <div><dt className="text-sm text-muted-foreground">Account type</dt><dd className="mt-1 font-medium">{account.type}</dd></div>
+            <div><dt className="text-sm text-muted-foreground">Account type</dt><dd className="mt-1 font-medium">{account.type || 'Unavailable'}</dd></div>
             <div><dt className="text-sm text-muted-foreground">Status</dt><dd className="mt-1 font-medium capitalize">{account.status}</dd></div>
           </dl>
         </CardContent>

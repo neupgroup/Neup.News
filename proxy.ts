@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { buildPublicAppUrl } from '@neup/core/helpers/link/url';
 import { verifyNeupIdToken } from '@neup/logica/account/token/verify';
 
-type NeupIdPayload = { aid?: string; nid?: string; guest?: boolean | number };
+type NeupIdPayload = { aid?: string; nid?: string; neupid?: string; guest?: boolean | number };
 
 const NEUPID_BASE = 'https://neupgroup.com/account';
 const BRIDGE_METHODS = 'GET, POST, PUT, PATCH, DELETE, OPTIONS';
@@ -59,19 +59,24 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.redirect(destination);
   }
 
-  const rawToken = request.cookies.get('auth')?.value?.trim();
+  const rawToken = request.cookies.get('auth')?.value?.trim()
+    || request.cookies.get('auth_account')?.value?.trim();
   const result = rawToken
     ? await verifyNeupIdToken(rawToken)
     : { valid: false as const, reason: 'missing_token' };
   const payload = result.valid ? result.payload as NeupIdPayload : null;
-  const authenticated = Boolean(payload?.aid && payload.nid && payload.guest !== true && payload.guest !== 1);
+  const authenticated = Boolean(payload?.aid && payload.guest !== true && payload.guest !== 1);
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-next-pathname', pathname);
+  requestHeaders.delete('x-auth');
+  requestHeaders.delete('x-account-id');
+  requestHeaders.delete('x-account-nid');
+  requestHeaders.delete('x-account-guest');
   if (authenticated && payload && rawToken) {
     requestHeaders.set('x-auth', rawToken);
     requestHeaders.set('x-account-id', payload.aid!);
-    requestHeaders.set('x-account-nid', payload.nid!);
+    requestHeaders.set('x-account-nid', payload.nid || payload.neupid || '');
     requestHeaders.set('x-account-guest', '0');
   }
 

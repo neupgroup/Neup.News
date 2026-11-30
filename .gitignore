@@ -48,5 +48,6 @@ firebase-debug.log
 firestore-debug.log
 
 # Neup.Standard System
-@neup
 @neup/*
+!@neup/shared/
+!@neup/shared/**

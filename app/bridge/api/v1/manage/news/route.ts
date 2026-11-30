@@ -1,12 +1,24 @@
 import { NextResponse } from 'next/server';
 import { listManagedPosts } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
-import { getCurrentAccount } from '@/lib/auth/current-account';
+import { ensureAccount } from '@neup/shared/account/self';
+
+// Read the account token from the bridge request before synchronizing the account.
+function getAuthToken(request: Request): string | null {
+  const bearerToken = request.headers.get('authorization')?.match(/^Bearer\s+(.+)$/i)?.[1]?.trim();
+  if (bearerToken) return bearerToken;
+
+  const cookie = request.headers.get('cookie')?.split(';').map((part) => part.trim()).find((part) => part.startsWith('auth_account=') || part.startsWith('auth='));
+  if (!cookie) return null;
+
+  const value = cookie.slice(cookie.indexOf('=') + 1);
+  try { return decodeURIComponent(value).trim() || null; } catch { return value.trim() || null; }
+}
 
 // Return the management feed using the standard API envelope.
 export async function GET(request: Request) {
   try {
-    if (!await getCurrentAccount(request)) {
+    if (!await ensureAccount(getAuthToken(request))) {
       return NextResponse.json({ success: false, error: { code: 'authentication_required', description: 'Sign in with a NeupID account to access newsroom stories.' } }, { status: 401 });
     }
 

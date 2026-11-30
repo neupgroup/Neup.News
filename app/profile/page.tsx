@@ -2,11 +2,11 @@ import Link from 'next/link';
 import { ProfileHeader } from '@/components/profile/profile-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { getCurrentAccount } from '@/lib/auth/current-account';
+import { ensureAccount } from '@neup/shared/account/self';
 
 // Render the real NeupID profile or a sign-in prompt for anonymous visitors.
 export default async function ProfilePage() {
-  const account = await getCurrentAccount();
+  const account = await ensureAccount();
 
   if (!account) {
     return (
@@ -18,15 +18,16 @@ export default async function ProfilePage() {
     );
   }
 
-  const displayName = account.name || account.neupId;
+  const displayName = account.displayName || account.neupId || 'Account';
+  const neupId = account.neupId || '';
 
   return (
     <main className="container mx-auto min-h-[60vh] w-full max-w-4xl px-4 py-8">
       <ProfileHeader
-        avatarUrl={account.avatarUrl}
+        avatarUrl={account.displayImage}
         name={displayName}
-        neupId={account.neupId}
-        accountType={account.type}
+        neupId={neupId}
+        accountType={account.type || 'Account type unavailable'}
       />
       <Card className="mt-10">
         <CardHeader><CardTitle>Account information</CardTitle></CardHeader>
@@ -37,11 +38,11 @@ export default async function ProfilePage() {
           </div>
           <div>
             <p className="text-sm text-muted-foreground">NeupID</p>
-            <p className="mt-1 font-medium">@{account.neupId}</p>
+            <p className="mt-1 font-medium">@{neupId || 'Unavailable'}</p>
           </div>
           <div>
             <p className="text-sm text-muted-foreground">Account type</p>
-            <p className="mt-1 font-medium">{account.type}</p>
+            <p className="mt-1 font-medium">{account.type || 'Unavailable'}</p>
           </div>
           <div>
             <p className="text-sm text-muted-foreground">Account status</p>

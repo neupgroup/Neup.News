@@ -5,11 +5,11 @@ import { ThemeToggle } from './theme-toggle';
 import Link from 'next/link';
 import { HeaderV1 } from '@neup/components/layout/header.v1';
 import { Userbar } from '@neup/components/elements/userbar';
-import { getCurrentAccount } from '@/lib/auth/current-account';
+import { ensureAccount } from '@neup/shared/account/self';
 
 // Render the public header with the signed-in account when one is available.
 export async function Header() {
-  const account = await getCurrentAccount();
+  const account = await ensureAccount();
 
   return (
     <HeaderV1>
@@ -35,7 +35,7 @@ export async function Header() {
            <ThemeToggle />
             {account ? (
               <Link href="/profile" aria-label="Open profile">
-                <Userbar displayName={account.name || account.neupId} displayImage={account.avatarUrl} neupid={account.neupId} />
+                <Userbar displayName={account.displayName || account.neupId || 'Account'} displayImage={account.displayImage} neupid={account.neupId || ''} />
               </Link>
             ) : (
               <Link href="/manage" className="text-sm font-medium hover:underline">Sign in</Link>
