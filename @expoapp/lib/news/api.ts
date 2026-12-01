@@ -1,14 +1,15 @@
-export type NewsPost = {
-  id: string;
+export type NewsArticle = {
+  slug: string;
   title: string;
-  description: string;
-  post: string;
-  category: string;
-  draftedBy: string;
+  excerpt: string | null;
+  summary: string | null;
+  content: string;
+  language: string;
+  accountId: string;
+  status: string;
   publishedOn?: string;
-  createdOn: string;
-  coverImage?: string;
-  views: number;
+  lastUpdated: string;
+  featuredImage?: string;
   tags: string[];
 };
 
@@ -35,28 +36,28 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 // Load a page of published or draft stories for the management screen.
-export function listManagedNews(status: 'all' | 'published' | 'draft', offset = 0): Promise<{ posts: NewsPost[]; limit: number; offset: number }> {
+export function listManagedNews(status: 'all' | 'published' | 'draft', offset = 0): Promise<{ articles: NewsArticle[]; limit: number; offset: number }> {
   const query = new URLSearchParams({ limit: '30', offset: String(offset) });
   if (status !== 'all') query.set('status', status);
-  return request<{ posts: NewsPost[]; limit: number; offset: number }>(`/manage/news?${query.toString()}`);
+  return request<{ articles: NewsArticle[]; limit: number; offset: number }>(`/manage/news?${query.toString()}`);
 }
 
-// Load one complete article by its database ID for the reader screen.
-export function getNewsArticle(id: string): Promise<NewsPost> {
-  return request<NewsPost>(`/news/${encodeURIComponent(id)}`);
+// Load one complete article by its canonical slug for the reader screen.
+export function getNewsArticle(slug: string): Promise<NewsArticle> {
+  return request<NewsArticle>(`/news/${encodeURIComponent(slug)}`);
 }
 
 // Save a story as a draft or publish it immediately.
-export function createNews(input: Pick<NewsPost, 'title' | 'post'> & Partial<Pick<NewsPost, 'description' | 'category' | 'coverImage' | 'tags'>>, publish: boolean): Promise<{ id: string }> {
-  return request<{ id: string }>('/news', { method: 'POST', body: JSON.stringify({ ...input, publish }) });
+export function createNews(input: Pick<NewsArticle, 'title' | 'content'> & Partial<Pick<NewsArticle, 'excerpt' | 'summary' | 'language' | 'featuredImage' | 'tags'>>, publish: boolean): Promise<{ slug: string }> {
+  return request<{ slug: string }>('/news', { method: 'POST', body: JSON.stringify({ ...input, publish }) });
 }
 
 // Update an existing story and its publication state.
-export function updateNews(id: string, input: Partial<NewsPost> & { publish?: boolean }): Promise<{ id: string }> {
-  return request<{ id: string }>(`/news/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(input) });
+export function updateNews(slug: string, input: Partial<NewsArticle> & { publish?: boolean }): Promise<{ slug: string }> {
+  return request<{ slug: string }>(`/news/${encodeURIComponent(slug)}`, { method: 'PUT', body: JSON.stringify(input) });
 }
 
 // Remove an article after the user confirms the action.
-export async function deleteNews(id: string): Promise<void> {
-  await request<unknown>(`/news/${encodeURIComponent(id)}`, { method: 'DELETE' });
+export async function deleteNews(slug: string): Promise<void> {
+  await request<unknown>(`/news/${encodeURIComponent(slug)}`, { method: 'DELETE' });
 }

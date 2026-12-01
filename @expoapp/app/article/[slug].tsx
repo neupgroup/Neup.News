@@ -3,7 +3,7 @@ import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import theme from '@base/theme.json';
-import { getNewsArticle, type NewsPost } from '@/lib/news/api';
+import { getNewsArticle, type NewsArticle } from '@/lib/news/api';
 
 // Turn common article HTML into readable paragraphs for the native reader.
 function articleParagraphs(content: string): string[] {
@@ -28,34 +28,34 @@ function formatArticleDate(value: string): string {
 
 // Present the selected story as a long-form, scrollable reading page.
 export default function ArticleScreen() {
-  const { id: routeId } = useLocalSearchParams<{ id: string | string[] }>();
-  const id = Array.isArray(routeId) ? routeId[0] : routeId;
+  const { slug: routeSlug } = useLocalSearchParams<{ slug: string | string[] }>();
+  const slug = Array.isArray(routeSlug) ? routeSlug[0] : routeSlug;
   const router = useRouter();
-  const [article, setArticle] = useState<NewsPost | null>(null);
+  const [article, setArticle] = useState<NewsArticle | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Fetch the complete story whenever the route ID changes.
+  // Fetch the complete story whenever the route slug changes.
   const loadArticle = useCallback(async () => {
-    if (!id) {
-      setError('This article link is missing its ID.');
+    if (!slug) {
+      setError('This article link is missing its slug.');
       setLoading(false);
       return;
     }
     setLoading(true);
     setError('');
     try {
-      setArticle(await getNewsArticle(id));
+      setArticle(await getNewsArticle(slug));
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Could not load this article.');
     } finally {
       setLoading(false);
     }
-  }, [id]);
+  }, [slug]);
 
   useEffect(() => { void loadArticle(); }, [loadArticle]);
 
-  const bodyParagraphs = article ? articleParagraphs(article.post || article.description) : [];
+  const bodyParagraphs = article ? articleParagraphs(article.content) : [];
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
@@ -78,16 +78,16 @@ export default function ArticleScreen() {
         </View>
       ) : article ? (
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-          {article.coverImage ? <Image source={{ uri: article.coverImage }} style={styles.cover} resizeMode="cover" /> : null}
+          {article.featuredImage ? <Image source={{ uri: article.featuredImage }} style={styles.cover} resizeMode="cover" /> : null}
           <View style={styles.articleHeader}>
-            <View style={styles.categoryPill}><Text style={styles.categoryText}>{article.category || 'General'}</Text></View>
+            <View style={styles.categoryPill}><Text style={styles.categoryText}>{article.language.toUpperCase()}</Text></View>
             <Text style={styles.headline}>{article.title}</Text>
-            {article.description ? <Text style={styles.dek}>{article.description}</Text> : null}
+            {article.excerpt ? <Text style={styles.dek}>{article.excerpt}</Text> : null}
             <View style={styles.bylineRow}>
-              <View style={styles.authorAvatar}><Text style={styles.authorInitial}>{(article.draftedBy || 'N').slice(0, 1).toUpperCase()}</Text></View>
+              <View style={styles.authorAvatar}><Text style={styles.authorInitial}>{(article.accountId || 'N').slice(0, 1).toUpperCase()}</Text></View>
               <View style={styles.bylineCopy}>
-                <Text style={styles.authorName}>{article.draftedBy || 'Neup.News'}</Text>
-                <Text style={styles.dateText}>{formatArticleDate(article.publishedOn ?? article.createdOn)} · {article.views.toLocaleString()} views</Text>
+                <Text style={styles.authorName}>{article.accountId || 'Neup.News'}</Text>
+                <Text style={styles.dateText}>{formatArticleDate(article.publishedOn ?? article.lastUpdated)}</Text>
               </View>
             </View>
           </View>

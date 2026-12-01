@@ -8,17 +8,17 @@ import { RichTextEditor } from '@neup/components/elements/richTextEditor';
 import { Button } from '@neup/components/ui/button';
 import { Input } from '@neup/components/ui/input';
 import { useToast } from '@neup/core/hooks/useToast';
-import type { Post } from '@/types';
+import type { ArticleView } from '@/types';
 import { updateArticle } from '@/lib/actions/manage/news/update';
 import { createArticle } from '@/lib/actions/manage/news/create';
 import { logError } from '@/lib/actions/log-error';
 
 // Render a focused article canvas without management navigation or cover art controls.
-export function ArticleCanvas({ article }: { article?: Post }) {
+export function ArticleCanvas({ article }: { article?: ArticleView }) {
   const router = useRouter();
   const { toast } = useToast();
   const [title, setTitle] = useState(article?.title ?? '');
-  const [content, setContent] = useState(article?.post ?? '');
+  const [content, setContent] = useState(article?.content ?? '');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Keep the article body synchronized with the editor surface.
@@ -33,17 +33,16 @@ export function ArticleCanvas({ article }: { article?: Post }) {
     try {
       const articleInput = {
         title,
-        htmlContent: content,
-        tags: article?.tags ?? ['General'],
-        category: article?.category || 'General',
+        content,
+        tags: article?.tags ?? [],
         publish,
         publishedOn: publish ? (article?.publishedOn || new Date()) : undefined,
       };
       const result = article
-        ? await updateArticle({ ...articleInput, articleId: article.id })
+        ? await updateArticle({ ...articleInput, articleSlug: article.slug })
         : await createArticle(articleInput);
 
-      if (!result.success || !result.articleId) {
+      if (!result.success || !result.slug) {
         throw new Error(result.message || 'Unable to save this article.');
       }
 
@@ -53,7 +52,7 @@ export function ArticleCanvas({ article }: { article?: Post }) {
         title: `Article ${publish ? 'Published' : article ? 'Updated' : 'Saved'}!`,
         description: 'Your changes have been saved successfully.',
       });
-      router.push(`/canvas?post=${result.articleId}`);
+      router.push(`/canvas?article=${result.slug}`);
       router.refresh();
     } catch (error) {
       const caughtError = error instanceof Error ? error : new Error(String(error));
@@ -83,7 +82,7 @@ export function ArticleCanvas({ article }: { article?: Post }) {
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">Article canvas</p>
             <p className="truncate text-sm text-muted-foreground">
-              {article ? (article.publishedOn ? 'Published article' : 'Draft article') : 'New article'}
+              {article ? (article.status === 'published' ? 'Published article' : 'Draft article') : 'New article'}
             </p>
           </div>
         </div>
@@ -102,7 +101,7 @@ export function ArticleCanvas({ article }: { article?: Post }) {
             disabled={isSubmitting || !title.trim() || !content.trim()}
           >
             <Send className="mr-2 h-4 w-4" />
-            {isSubmitting ? 'Publishing…' : article?.publishedOn ? 'Update' : 'Publish'}
+            {isSubmitting ? 'Publishing…' : article?.status === 'published' ? 'Update' : 'Publish'}
           </Button>
         </div>
       </header>

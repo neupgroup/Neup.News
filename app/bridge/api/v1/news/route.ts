@@ -1,6 +1,6 @@
 'use server';
 import {NextResponse} from 'next/server';
-import { createPost } from '@/lib/db';
+import { createArticle as createArticleRecord, getArticleBySlug } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
 import { ensureAccount } from '@neup/shared/account/self';
 
@@ -26,33 +26,35 @@ export async function POST(request: Request) {
     const body = await request.json();
     const {
       title,
-      post,
+      content,
+      excerpt,
+      summary,
       tags,
-      category,
+      language,
       publish,
-      coverImage,
-      imageHint,
+      featuredImage,
     } = body;
 
-    if (!title || !post) {
+    if (!title || !content) {
       return NextResponse.json(
         {message: 'Title and post content are required'},
         {status: 400}
       );
     }
-    const id = await createPost({
+    const slug = await createArticleRecord({
       title,
-      post,
+      content,
+      excerpt,
+      summary,
       tags,
-      category,
-      draftedBy: account.id,
-      ownedBy: account.id,
-      coverImage,
-      imageHint,
+      language,
+      accountId: account.id,
+      featuredImage,
       publish,
     });
 
-    return NextResponse.json({message: 'Article created', id}, {status: 201});
+    const article = await getArticleBySlug(slug);
+    return NextResponse.json({ success: true, result: { slug: article?.slug }, message: 'Article created' }, {status: 201});
   } catch (error) {
     const caughtError = error instanceof Error ? error : new Error(String(error));
     await logError({ message: caughtError.message, stack: caughtError.stack, context: 'POST /bridge/api/v1/news' });

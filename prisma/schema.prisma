@@ -8,49 +8,78 @@ datasource db {
   provider = "postgresql"
 }
 
-model Post {
-  id          String    @id @default(cuid())
-  title       String
-  description String    @default("")
-  post        String
-  category    String    @default("General")
-  draftedBy   String
-  ownedBy     String
-  publishedOn DateTime?
-  createdOn   DateTime  @default(now())
-  updatedOn   DateTime  @updatedAt
-  coverImage  String?
-  imageHint   String?
-  views       Int       @default(0)
-  media       Media[]
-  postTags    PostTag[]
+model Article {
+  id               String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  accountId        String              @map("account_id")
+  featuredImage    String?             @map("featured_image")
+  originalLanguage String              @default("en") @map("original_language")
+  status           String              @default("draft")
+  lastUpdated      DateTime            @default(now()) @updatedAt @map("last_updated")
+  variations       ArticleVariations[]
+  drafts           ArticleDrafts[]
+  tags             ArticleTag[]
+  media            Media[]
 
-  @@index([createdOn])
-  @@index([category, createdOn])
-  @@index([draftedBy, createdOn])
-  @@index([ownedBy, createdOn])
-  @@index([publishedOn, views])
+  @@map("articles")
+}
+
+model ArticleVariations {
+  id          String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  articleId   String          @map("article_id") @db.Uuid
+  language    String
+  title       String
+  slug        String
+  excerpt     String?
+  summary     String?
+  content     String
+  status      String          @default("draft")
+  publishedOn DateTime?       @map("published_on")
+  lastUpdated DateTime        @default(now()) @updatedAt @map("last_updated")
+  article     Article         @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  drafts      ArticleDrafts[]
+
+  @@unique([language, slug])
+  @@index([articleId, language])
+  @@index([status, publishedOn])
+  @@map("articles_variations")
+}
+
+model ArticleDrafts {
+  id          String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ownerId     String             @map("owner_id")
+  articleId   String?            @map("article_id") @db.Uuid
+  variationId String?            @map("variation_id") @db.Uuid
+  slug        String
+  title       String
+  excerpt     String?
+  summary     String?
+  content     String
+  status      String             @default("draft")
+  article     Article?           @relation(fields: [articleId], references: [id], onDelete: SetNull)
+  variation   ArticleVariations? @relation(fields: [variationId], references: [id], onDelete: SetNull)
+
+  @@index([ownerId, status])
+  @@map("articles_drafts")
+}
+
+model ArticleTag {
+  id        String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  articleId String  @map("article_id") @db.Uuid
+  tagId     String  @map("tag_id") @db.Uuid
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  tag       Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([articleId, tagId])
+  @@index([tagId])
+  @@map("articles_tags")
 }
 
 model Tag {
-  id       String    @id @default(cuid())
-  name     String
-  slug     String    @unique
-  postTags PostTag[]
+  id       String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name     String       @unique
+  articles ArticleTag[]
 
-  @@unique([name])
-}
-
-model PostTag {
-  postId   String
-  tagId    String
-  position Int       @default(0)
-  post     Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
-  tag      Tag       @relation(fields: [tagId], references: [id], onDelete: Cascade)
-
-  @@id([postId, tagId])
-  @@index([tagId])
-  @@unique([postId, position])
+  @@map("tags")
 }
 
 model Account {
@@ -79,9 +108,9 @@ model Media {
   id         String   @id @default(cuid())
   url        String
   alt        String
-  articleId  String
+  articleId  String   @db.Uuid
   uploadedOn DateTime @default(now())
-  article    Post     @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  article    Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
 
   @@index([articleId])
   @@index([uploadedOn])

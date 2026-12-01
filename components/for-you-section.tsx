@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import type { Post } from '@/types';
+import type { ArticleView } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { Skeleton } from '@neup/components/ui/skeleton';
 import Link from 'next/link';
@@ -11,12 +11,12 @@ import { recommendNextArticle } from '@/lib/recommendation';
 import { logError } from '@/lib/actions/log-error';
 
 type ForYouSectionProps = {
-  allArticles: Post[];
+  allArticles: ArticleView[];
 };
 
 export function ForYouSection({ allArticles }: ForYouSectionProps) {
   const [recommendation, setRecommendation] = useState<{ title: string; reason: string } | null>(null);
-  const [recommendedArticle, setRecommendedArticle] = useState<Post | null>(null);
+  const [recommendedArticle, setRecommendedArticle] = useState<ArticleView | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -29,8 +29,8 @@ export function ForYouSection({ allArticles }: ForYouSectionProps) {
       // Simulate reading history with the 3 most recent articles
       const readingHistory = allArticles.slice(0, 3).map(a => ({
           title: a.title,
-          content: a.description, // Using description for brevity
-          category: a.category
+          content: a.excerpt ?? a.summary ?? '', // Use the article summary for reading history context.
+          category: a.tags[0] ?? ''
       }));
 
       try {
@@ -87,22 +87,21 @@ export function ForYouSection({ allArticles }: ForYouSectionProps) {
       </CardHeader>
       <CardContent>
         <div className="flex flex-col sm:flex-row gap-6 items-start">
-            {recommendedArticle.coverImage && (
-                <Link href={`/story/${recommendedArticle.id}`} className="block w-full sm:w-48 flex-shrink-0">
+            {recommendedArticle.featuredImage && (
+                <Link href={`/story/${recommendedArticle.slug}`} className="block w-full sm:w-48 flex-shrink-0">
                     <div className="relative h-48 sm:h-32 w-full rounded-lg overflow-hidden group">
                          <Image
-                            src={recommendedArticle.coverImage}
+                            src={recommendedArticle.featuredImage}
                             alt={recommendedArticle.title}
                             fill
                             className="object-cover group-hover:scale-105 transition-transform"
                             sizes="(max-width: 640px) 100vw, 192px"
-                            data-ai-hint={recommendedArticle.imageHint}
                         />
                     </div>
                 </Link>
             )}
             <div className="flex-1">
-                <Link href={`/story/${recommendedArticle.id}`} className="hover:underline">
+                <Link href={`/story/${recommendedArticle.slug}`} className="hover:underline">
                     <h3 className="font-bold text-xl mb-2">{recommendedArticle.title}</h3>
                 </Link>
                 <div className="flex items-start gap-2 text-sm text-muted-foreground bg-accent/50 p-3 rounded-md">

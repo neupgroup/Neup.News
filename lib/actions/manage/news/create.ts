@@ -3,16 +3,16 @@
 import { revalidatePath } from 'next/cache';
 import { logError } from '@/lib/actions/log-error';
 import { logMedia } from './media';
-import { createPost } from '@/lib/db';
+import { createArticle as createArticleRecord } from '@/lib/db';
 import { extractImagesFromHtml } from '@/lib/news-content';
 import { ensureAccount } from '@neup/shared/account/self';
 
-async function processAndLogImages(htmlContent: string, articleId: string, articleTitle: string) {
-    const imagePromises = extractImagesFromHtml(htmlContent, articleTitle).map(image =>
+async function processAndLogImages(content: string, articleSlug: string, articleTitle: string) {
+    const imagePromises = extractImagesFromHtml(content, articleTitle).map(image =>
         logMedia({
             url: image.url,
             alt: image.alt,
-            articleId,
+            articleSlug,
         })
     );
 
@@ -22,47 +22,48 @@ async function processAndLogImages(htmlContent: string, articleId: string, artic
 
 export async function createArticle(data: {
     title: string;
-    htmlContent: string; 
-    coverImage?: string; 
-    imageHint?: string;
-    tags?: string[],
-    category?: string,
+    content: string;
+    excerpt?: string;
+    summary?: string;
+    featuredImage?: string;
+    language?: string;
+    tags?: string[];
     publish: boolean,
 }) {
     try {
         const account = await ensureAccount();
         if (!account) return { success: false, message: 'Sign in with a NeupID account to create articles.' };
 
-        const { title, htmlContent, coverImage, imageHint, tags, category, publish } = data;
+        const { title, content, excerpt, summary, featuredImage, language, tags, publish } = data;
 
         if (!title) {
             return { success: false, message: 'Article must have a title.' };
         }
         
-        if (!htmlContent || htmlContent.trim() === '<p></p>' || htmlContent.trim() === '') {
+        if (!content || content.trim() === '<p></p>' || content.trim() === '') {
             return { success: false, message: 'Article content cannot be empty.' };
         }
-        const articleId = await createPost({
+        const articleSlug = await createArticleRecord({
             title,
-            post: htmlContent,
+            content,
+            excerpt,
+            summary,
             tags,
-            category,
-            draftedBy: account.id,
-            ownedBy: account.id,
-            coverImage,
-            imageHint,
+            accountId: account.id,
+            featuredImage,
+            language,
             publish,
         });
         
         // After creating the article, process the images within its content
         if (publish) {
-            await processAndLogImages(htmlContent, articleId, title);
+            await processAndLogImages(content, articleSlug, title);
         }
 
         revalidatePath('/manage/news');
         revalidatePath('/');
 
-        return { success: true, articleId };
+        return { success: true, slug: articleSlug };
 
     } catch (error) {
         const e = error as Error;

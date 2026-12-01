@@ -1,7 +1,7 @@
 'use server';
 import {NextResponse} from 'next/server';
 import { ucFirst } from '@/lib/utils';
-import { listPostsByTag } from '@/lib/db';
+import { listArticlesByTag } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
 
 export async function GET(
@@ -21,7 +21,7 @@ export async function GET(
     // Capitalize the first letter of the tag to match the casing in the database
     const formattedTag = ucFirst(tag);
 
-    const posts = await listPostsByTag(formattedTag, true);
+    const posts = await listArticlesByTag(formattedTag, true);
 
     return NextResponse.json(posts);
   } catch (error) {

@@ -1,22 +1,22 @@
 import { notFound } from 'next/navigation';
 import { ArticleCanvas } from './article-canvas';
-import { getPostById } from '@/lib/db';
+import { getArticleBySlug } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
-// Load an existing article when the canvas receives a post query parameter.
+// Load an existing article when the canvas receives a article slug query parameter.
 export default async function CanvasPage({
   searchParams,
 }: {
-  searchParams: Promise<{ post?: string }>;
+  searchParams: Promise<{ article?: string }>;
 }) {
-  const { post } = await searchParams;
+  const { article: articleSlug } = await searchParams;
 
-  if (!post) {
+  if (!articleSlug) {
     return <ArticleCanvas />;
   }
 
-  const article = await getPostById(post);
+  const article = await getArticleBySlug(articleSlug);
 
   if (!article) {
     notFound();

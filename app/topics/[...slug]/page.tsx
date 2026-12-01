@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { Post } from '@/types';
+import type { ArticleView } from '@/types';
 import { ucFirst } from '@/lib/utils';
-import { listPostsByCategory, listPostsByTag, listRecentPosts } from '@/lib/db';
+import { listArticlesByCategory, listArticlesByTag, listRecentArticles } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,14 +16,14 @@ const categoryMap: Record<string, string> = {
 
 async function getArticles({ type, value }: { type: 'category' | 'tag' | 'general', value?: string }) {
     if (type === 'category' && value) {
-        return listPostsByCategory(value);
+        return listArticlesByCategory(value);
     }
 
     if (type === 'tag' && value) {
-        return listPostsByTag(value);
+        return listArticlesByTag(value);
     }
 
-    return listRecentPosts(10);
+    return listRecentArticles(10);
 }
 
 export default async function TopicPage({ params }: { params: Promise<{ slug: string[] }> }) {
@@ -31,7 +31,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
     const [type, value] = slug;
 
     let topicName = '';
-    let articles: Post[] = [];
+    let articles: ArticleView[] = [];
 
     if (type === 'tag' && value) {
         topicName = `Topic: ${ucFirst(value)}`;
@@ -55,21 +55,20 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                 ) : (
                     <div className="grid gap-8">
                         {articles.map(article => (
-                            <Link key={article.id} href={`/story/${article.id}`} className="group grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
+                            <Link key={article.slug} href={`/story/${article.slug}`} className="group grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
                                 <div className="md:col-span-3">
-                                    <p className="text-sm text-muted-foreground mb-2">{article.ownedBy}</p>
+                                    <p className="text-sm text-muted-foreground mb-2">{article.accountId}</p>
                                     <h2 className="text-xl font-semibold group-hover:underline">{article.title}</h2>
-                                    <p className="text-muted-foreground mt-2 hidden md:block">{article.description?.substring(0, 150)}...</p>
+                                    <p className="text-muted-foreground mt-2 hidden md:block">{article.excerpt?.substring(0, 150)}...</p>
                                 </div>
-                                {article.coverImage &&
+                                {article.featuredImage &&
                                 <div className="relative h-32 md:h-full w-full rounded-lg overflow-hidden">
                                     <Image
-                                        src={article.coverImage}
+                                        src={article.featuredImage}
                                         alt={article.title}
                                         fill
                                         className="object-cover"
                                         sizes="(max-width: 768px) 100vw, 25vw"
-                                        data-ai-hint={article.imageHint}
                                     />
                                 </div>
                                 }

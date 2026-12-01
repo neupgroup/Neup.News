@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { listTrendingPosts } from '@/lib/db';
+import { listTrendingArticles } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
 
 export async function GET(request: Request) {
@@ -8,7 +8,7 @@ export async function GET(request: Request) {
     const userId = searchParams.get('userId');
     const vendorId = searchParams.get('vendorId');
     
-    const posts = await listTrendingPosts({ userId, vendorId, hours: 24, limit: 20 });
+    const posts = await listTrendingArticles({ userId, vendorId, hours: 24, limit: 20 });
 
     return NextResponse.json(posts);
 

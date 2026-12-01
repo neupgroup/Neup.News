@@ -1,23 +1,23 @@
-export type Post = {
-  id: string;
+export type ArticleView = {
+  slug: string;
   title: string;
-  description: string;
-  post: string; // HTML content
+  excerpt: string | null;
+  summary: string | null;
+  content: string;
   tags: string[];
-  category: string;
-  draftedBy: string; // Author/User ID
-  ownedBy: string; // Vendor/Account ID
+  language: string;
+  accountId: string;
   publishedOn?: Date;
-  createdOn: Date;
-  coverImage?: string;
-  imageHint?: string;
-  views?: number;
+  lastUpdated: Date;
+  featuredImage?: string;
+  status: string;
   author?: {
     id: string;
     name: string;
     avatarUrl: string;
   }
 };
+
 
 export type Source = {
     id: string;
@@ -34,15 +34,3 @@ export type Media = {
   uploadedOn: Date;
 }
 
-// The following types are based on the old data structure and can be removed or updated.
-export type ArticleCategory = 'Politics' | 'Economy' | 'Local';
-
-export type Article = {
-  id: string;
-  title: string;
-  vendor: string;
-  content: string;
-  category: ArticleCategory;
-  imageUrl: string;
-  imageHint: string;
-};

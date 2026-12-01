@@ -1,525 +1,328 @@
 import { Prisma, prisma } from '@neup/core/database/prisma';
-import type { Post, Source } from '@/types';
+import type { ArticleView, Source } from '@/types';
 import { extractDescription } from '@/lib/news-content';
 
-const postWithTagsInclude = Prisma.validator<Prisma.PostInclude>()({
-  postTags: {
-    include: {
-      tag: true,
-    },
-    orderBy: {
-      position: 'asc',
-    },
-  },
+const articleInclude = Prisma.validator<Prisma.ArticleInclude>()({
+  variations: { orderBy: [{ language: 'asc' }, { lastUpdated: 'desc' }] },
+  tags: { include: { tag: true } },
 });
 
-type PostRecord = Prisma.PostGetPayload<{
-  include: typeof postWithTagsInclude;
-}>;
+type ArticleRecord = Prisma.ArticleGetPayload<{ include: typeof articleInclude }>;
+type AuthorRecord = { id: string; displayName: string | null; displayImage: string | null };
 
-type AuthorRecord = {
-  id: string;
-  displayName: string | null;
-  displayImage: string | null;
-};
-
+// Normalize tag names before saving them to the shared tag table.
 function normalizeTagName(tag: string) {
-  const trimmed = tag.trim();
-  if (!trimmed) {
-    return '';
-  }
-
-  return trimmed
-    .split(/\s+/)
-    .map(part => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
-    .join(' ');
+  return tag.trim().split(/\s+/).filter(Boolean).map(part => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()).join(' ');
 }
 
-function normalizeTagSlug(tag: string) {
-  return tag.trim().toLowerCase().replace(/\s+/g, '-');
+// Convert titles and tags to lowercase, hyphen-separated slugs.
+function slugify(value: string) {
+  return value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'article';
 }
 
-function uniqueTagInputs(tags: string[]) {
-  const seen = new Set<string>();
-  const uniqueTags: Array<{ name: string; slug: string }> = [];
-
-  for (const tag of tags) {
-    const name = normalizeTagName(tag);
-    const slug = normalizeTagSlug(tag);
-
-    if (!name || seen.has(slug)) {
-      continue;
-    }
-
-    seen.add(slug);
-    uniqueTags.push({ name, slug });
-  }
-
-  return uniqueTags;
+// Parse either a UUID or the canonical slug--UUID article route value.
+function getArticleId(slugOrId: string) {
+  const separator = slugOrId.lastIndexOf('--');
+  return separator < 0 ? slugOrId : slugOrId.slice(separator + 2);
 }
 
-function toPost(record: PostRecord, author?: Post['author']): Post {
+// Select the original-language variation, falling back to the first available translation.
+function getOriginalVariation(record: ArticleRecord) {
+  return record.variations.find(variation => variation.language === record.originalLanguage) ?? record.variations[0];
+}
+
+// Convert the normalized article record into the legacy view shape used by current UI and API clients.
+function toArticleView(record: ArticleRecord, author?: ArticleView['author']): ArticleView | null {
+  const variation = getOriginalVariation(record);
+  if (!variation) return null;
+
   return {
-    id: record.id,
-    title: record.title,
-    description: record.description,
-    post: record.post,
-    tags: record.postTags.map(postTag => postTag.tag.name),
-    category: record.category,
-    draftedBy: record.draftedBy,
-    ownedBy: record.ownedBy,
-    createdOn: record.createdOn,
-    publishedOn: record.publishedOn ?? undefined,
-    coverImage: record.coverImage ?? undefined,
-    imageHint: record.imageHint ?? undefined,
-    views: record.views,
+    slug: `${variation.slug}--${record.id}`,
+    title: variation.title,
+    excerpt: variation.excerpt,
+    summary: variation.summary,
+    content: variation.content,
+    tags: record.tags.map(articleTag => articleTag.tag.name),
+    language: variation.language,
+    accountId: record.accountId,
+    publishedOn: variation.publishedOn ?? undefined,
+    lastUpdated: record.lastUpdated,
+    featuredImage: record.featuredImage ?? undefined,
+    status: record.status,
     author,
   };
 }
 
-async function getAuthorsByIds(userIds: string[]) {
-  if (userIds.length === 0) {
-    return new Map<string, AuthorRecord>();
-  }
-
+// Load account display details for article authors.
+async function getAuthorsByIds(accountIds: string[]) {
+  if (accountIds.length === 0) return new Map<string, AuthorRecord>();
   const accounts = await prisma.account.findMany({
-    where: {
-      id: {
-        in: userIds,
-      },
-    },
-    select: {
-      id: true,
-      displayName: true,
-      displayImage: true,
-    },
+    where: { id: { in: accountIds } },
+    select: { id: true, displayName: true, displayImage: true },
   });
-
   return new Map(accounts.map(account => [account.id, account]));
 }
 
+// Shape a stored account record for article views.
 function toAuthor(account: AuthorRecord | undefined, accountId: string | null | undefined) {
-  if (!accountId) {
-    return undefined;
+  if (!accountId) return undefined;
+  return { id: accountId, name: account?.displayName || 'Unknown Author', avatarUrl: account?.displayImage || '' };
+}
+
+// Convert article records and optionally attach account profile details.
+async function mapArticles(records: ArticleRecord[], includeAuthors = false) {
+  const authors = includeAuthors ? await getAuthorsByIds([...new Set(records.map(record => record.accountId))]) : null;
+  return records.map(record => toArticleView(record, authors ? toAuthor(authors.get(record.accountId), record.accountId) : undefined))
+    .filter((article): article is ArticleView => article !== null);
+}
+
+// Replace an article's tag links and create missing tag names.
+async function setArticleTags(tx: Prisma.TransactionClient, articleId: string, tags: string[]) {
+  await tx.articleTag.deleteMany({ where: { articleId } });
+  const names = [...new Set(tags.map(normalizeTagName).filter(Boolean))];
+  for (const name of names) {
+    const tag = await tx.tag.upsert({ where: { name }, update: {}, create: { name }, select: { id: true } });
+    await tx.articleTag.create({ data: { articleId, tagId: tag.id } });
   }
-
-  return {
-    id: accountId,
-    name: account?.displayName || 'Unknown Author',
-    avatarUrl: account?.displayImage || '',
-  };
 }
 
-async function mapPosts(records: PostRecord[], includeAuthors = false) {
-  if (!includeAuthors) {
-    return records.map(record => toPost(record));
-  }
-
-  const authorIds = [...new Set(records.map(record => record.draftedBy).filter(Boolean))];
-  const authors = await getAuthorsByIds(authorIds);
-
-  return records.map(record => toPost(record, toAuthor(authors.get(record.draftedBy), record.draftedBy)));
+// Load articles with their translations and tags.
+export async function listArticles() {
+  return mapArticles(await prisma.article.findMany({ where: { status: 'published' }, include: articleInclude, orderBy: { lastUpdated: 'desc' } }));
 }
 
-async function setPostTags(tx: Prisma.TransactionClient, postId: string, tags: string[]) {
-  const normalizedTags = uniqueTagInputs(tags.length > 0 ? tags : ['General']);
-
-  await tx.postTag.deleteMany({
-    where: {
-      postId,
-    },
-  });
-
-  if (normalizedTags.length === 0) {
-    return;
-  }
-
-  const tagIds: Array<{ tagId: string; position: number }> = [];
-
-  for (const [position, tag] of normalizedTags.entries()) {
-    const savedTag = await tx.tag.upsert({
-      where: {
-        slug: tag.slug,
-      },
-      update: {
-        name: tag.name,
-      },
-      create: {
-        name: tag.name,
-        slug: tag.slug,
-      },
-      select: {
-        id: true,
-      },
-    });
-
-    tagIds.push({ tagId: savedTag.id, position });
-  }
-
-  await tx.postTag.createMany({
-    data: tagIds.map(tag => ({
-      postId,
-      tagId: tag.tagId,
-      position: tag.position,
-    })),
-  });
+// Load the most recently updated articles.
+export async function listRecentArticles(limit = 10) {
+  return mapArticles(await prisma.article.findMany({ where: { status: 'published' }, include: articleInclude, orderBy: { lastUpdated: 'desc' }, take: limit }));
 }
 
-export async function listPosts() {
-  const posts = await prisma.post.findMany({
-    include: postWithTagsInclude,
-    orderBy: {
-      createdOn: 'desc',
-    },
-  });
-
-  return mapPosts(posts);
-}
-
-export async function listRecentPosts(limit = 10) {
-  const posts = await prisma.post.findMany({
-    include: postWithTagsInclude,
-    orderBy: {
-      createdOn: 'desc',
-    },
-    take: limit,
-  });
-
-  return mapPosts(posts);
-}
-
-// Return a bounded management feed with optional publication-state filtering.
-export async function listManagedPosts(filters: { status?: 'published' | 'draft'; limit: number; offset: number }) {
-  const posts = await prisma.post.findMany({
-    where: filters.status === 'published'
-      ? { publishedOn: { not: null } }
-      : filters.status === 'draft'
-        ? { publishedOn: null }
-        : undefined,
-    include: postWithTagsInclude,
-    orderBy: { createdOn: 'desc' },
+// Return a bounded article management feed with optional publication-state filtering.
+export async function listManagedArticles(filters: { status?: 'published' | 'draft'; limit: number; offset: number }) {
+  return mapArticles(await prisma.article.findMany({
+    where: filters.status ? { status: filters.status } : undefined,
+    include: articleInclude,
+    orderBy: { lastUpdated: 'desc' },
     take: filters.limit,
     skip: filters.offset,
-  });
-
-  return mapPosts(posts, true);
+  }), true);
 }
 
-export async function getPostById(id: string, includeAuthor = false) {
-  const post = await prisma.post.findUnique({
-    where: { id },
-    include: postWithTagsInclude,
-  });
-
-  if (!post) {
-    return null;
-  }
-
-  const [mappedPost] = await mapPosts([post], includeAuthor);
-  return mappedPost ?? null;
+// Load an article by UUID or canonical slug and UUID.
+export async function getArticleBySlug(slugOrId: string, includeAuthor = false) {
+  const id = getArticleId(slugOrId);
+  const record = await prisma.article.findUnique({ where: { id }, include: articleInclude });
+  if (!record) return null;
+  const article = (await mapArticles([record], includeAuthor))[0] ?? null;
+  if (article && slugOrId.includes('--') && article.slug !== slugOrId) return null;
+  return article;
 }
 
-export async function getPostByIdAndIncrementViews(id: string) {
-  const post = await prisma.$transaction(async tx => {
-    const existingPost = await tx.post.findUnique({
-      where: { id },
-    });
-
-    if (!existingPost) {
-      return null;
-    }
-
-    return tx.post.update({
-      where: { id },
-      data: {
-        views: {
-          increment: 1,
-        },
-      },
-      include: postWithTagsInclude,
-    });
-  });
-
-  if (!post) {
-    return null;
-  }
-
-  const [mappedPost] = await mapPosts([post]);
-  return mappedPost ?? null;
+// Load an article by UUID or canonical slug and UUID.
+// Load an article without changing its data; view counts are not part of the new schema.
+export async function getArticleBySlugForView(slug: string) {
+  const article = await getArticleBySlug(slug);
+  return article?.status === 'published' ? article : null;
 }
 
-export async function listPostsByCategory(category: string, includeAuthors = false) {
-  const posts = await prisma.post.findMany({
-    where: { category },
-    include: postWithTagsInclude,
-    orderBy: {
-      createdOn: 'desc',
-    },
-  });
-
-  return mapPosts(posts, includeAuthors);
+// Filter articles by the legacy category route; categories are no longer stored in this schema.
+export async function listArticlesByCategory(category: string, includeAuthors = false) {
+  return listArticlesByTag(category, includeAuthors);
 }
 
-export async function listPostsByTag(tag: string, includeAuthors = false) {
-  const posts = await prisma.post.findMany({
+// Filter articles by tag name.
+export async function listArticlesByTag(tag: string, includeAuthors = false) {
+  const name = normalizeTagName(tag);
+  const records = await prisma.article.findMany({
+    where: { status: 'published', tags: { some: { tag: { name: { equals: name, mode: 'insensitive' } } } } },
+    include: articleInclude,
+    orderBy: { lastUpdated: 'desc' },
+  });
+  return mapArticles(records, includeAuthors);
+}
+
+// Filter articles by the account that owns them.
+export async function listArticlesByAccount(accountId: string, filters?: { category?: string | null; tag?: string | null }) {
+  const topic = filters?.tag ?? filters?.category;
+  const records = await prisma.article.findMany({
     where: {
-      postTags: {
-        some: {
-          tag: {
-            slug: normalizeTagSlug(tag),
-          },
-        },
-      },
+      accountId,
+      status: 'published',
+      ...(topic ? { tags: { some: { tag: { name: { equals: normalizeTagName(topic), mode: 'insensitive' } } } } } : {}),
     },
-    include: postWithTagsInclude,
-    orderBy: {
-      createdOn: 'desc',
-    },
+    include: articleInclude,
+    orderBy: { lastUpdated: 'desc' },
   });
-
-  return mapPosts(posts, includeAuthors);
+  return mapArticles(records);
 }
 
-export async function listPostsByUser(userId: string, includeAuthors = false) {
-  const posts = await prisma.post.findMany({
-    where: {
-      draftedBy: userId,
-    },
-    include: postWithTagsInclude,
-    orderBy: {
-      createdOn: 'desc',
-    },
+// Filter articles owned by an account, retaining the legacy route signature.
+export async function listArticlesByUser(accountId: string, includeAuthors = false) {
+  const records = await prisma.article.findMany({
+    where: { accountId, status: 'published' },
+    include: articleInclude,
+    orderBy: { lastUpdated: 'desc' },
   });
-
-  return mapPosts(posts, includeAuthors);
+  return mapArticles(records, includeAuthors);
 }
 
-export async function listPostsByAccount(
-  accountId: string,
-  filters?: { category?: string | null; tag?: string | null }
-) {
-  const posts = await prisma.post.findMany({
-    where: {
-      ownedBy: accountId,
-      ...(filters?.category ? { category: filters.category } : {}),
-      ...(filters?.tag
-        ? {
-            postTags: {
-              some: {
-                tag: {
-                  slug: normalizeTagSlug(filters.tag),
-                },
-              },
-            },
-          }
-        : {}),
-    },
-    include: postWithTagsInclude,
-    orderBy: {
-      createdOn: 'desc',
-    },
-  });
-
-  return mapPosts(posts);
-}
-
-export async function listTrendingPosts(filters?: {
-  userId?: string | null;
-  vendorId?: string | null;
-  hours?: number;
-  limit?: number;
-}) {
+// Filter recent published articles by account and publication time.
+export async function listTrendingArticles(filters?: { userId?: string | null; vendorId?: string | null; hours?: number; limit?: number }) {
   const since = new Date(Date.now() - (filters?.hours ?? 24) * 60 * 60 * 1000);
-
-  const posts = await prisma.post.findMany({
+  const records = await prisma.article.findMany({
     where: {
-      publishedOn: {
-        gte: since,
-      },
-      ...(filters?.userId ? { draftedBy: filters.userId } : {}),
-      ...(filters?.vendorId ? { ownedBy: filters.vendorId } : {}),
+      status: 'published',
+      ...(filters?.vendorId ? { accountId: filters.vendorId } : filters?.userId ? { accountId: filters.userId } : {}),
+      variations: { some: { status: 'published', publishedOn: { gte: since } } },
     },
-    include: postWithTagsInclude,
-    orderBy: [
-      {
-        views: 'desc',
-      },
-      {
-        publishedOn: 'desc',
-      },
-    ],
+    include: articleInclude,
+    orderBy: { lastUpdated: 'desc' },
     take: filters?.limit ?? 20,
   });
-
-  return mapPosts(posts);
+  return mapArticles(records);
 }
 
-export async function createPost(input: {
+// Create an article, its original-language variation, tag links, and optional draft record.
+export async function createArticle(input: {
   title: string;
-  post: string;
+  content: string;
+  excerpt?: string | null;
+  summary?: string | null;
   tags?: string[];
-  category?: string;
-  draftedBy: string;
-  ownedBy: string;
-  coverImage?: string | null;
-  imageHint?: string | null;
+  accountId: string;
+  featuredImage?: string | null;
+  language?: string;
   publish?: boolean;
   publishedOn?: Date | null;
 }) {
-  const createdPost = await prisma.$transaction(async tx => {
-    const post = await tx.post.create({
+  const language = input.language || 'en';
+  const status = input.publish ? 'published' : 'draft';
+  const excerpt = input.excerpt ?? extractDescription(input.content);
+  const summary = input.summary ?? excerpt;
+  const article = await prisma.$transaction(async tx => {
+    const created = await tx.article.create({
       data: {
+        accountId: input.accountId,
+        featuredImage: input.featuredImage || null,
+        originalLanguage: language,
+        status,
+      },
+    });
+    const variation = await tx.articleVariations.create({
+      data: {
+        articleId: created.id,
+        language,
         title: input.title,
-        post: input.post,
-        description: extractDescription(input.post),
-        category: input.category || 'General',
-        draftedBy: input.draftedBy,
-        ownedBy: input.ownedBy,
-        coverImage: input.coverImage || null,
-        imageHint: input.imageHint || null,
+        slug: `${slugify(input.title)}-${created.id}`,
+        excerpt,
+        summary: excerpt,
+        content: input.content,
+        status,
         publishedOn: input.publish ? input.publishedOn ?? new Date() : null,
       },
     });
-
-    await setPostTags(tx, post.id, input.tags ?? ['General']);
-
-    return post;
+    await setArticleTags(tx, created.id, input.tags ?? []);
+    if (!input.publish) {
+      await tx.articleDrafts.create({
+        data: {
+          ownerId: input.accountId,
+          articleId: created.id,
+          variationId: variation.id,
+          slug: variation.slug,
+          title: variation.title,
+          excerpt,
+          summary,
+          content: input.content,
+          status: 'draft',
+        },
+      });
+    }
+    return { id: created.id, slug: variation.slug };
   });
-
-  return createdPost.id;
+  return `${article.slug}--${article.id}`;
 }
 
-export async function updatePost(
-  id: string,
-  input: {
-    title?: string;
-    post?: string;
-    tags?: string[];
-    category?: string;
-    draftedBy?: string;
-    ownedBy?: string;
-    coverImage?: string | null;
-    imageHint?: string | null;
-    publish?: boolean;
-    publishedOn?: Date | null;
-  }
-) {
-  const updatedPost = await prisma.$transaction(async tx => {
-    const existingPost = await tx.post.findUnique({
-      where: { id },
-      select: {
-        id: true,
-        publishedOn: true,
-      },
-    });
+// Update an article's original-language variation, tag links, and draft snapshot.
+export async function updateArticle(slug: string, input: {
+  title?: string;
+  content?: string;
+  excerpt?: string | null;
+  summary?: string | null;
+  tags?: string[];
+  accountId?: string;
+  featuredImage?: string | null;
+  publish?: boolean;
+  publishedOn?: Date | null;
+}) {
+  const articleId = getArticleId(slug);
+  return prisma.$transaction(async tx => {
+    const article = await tx.article.findUnique({ where: { id: articleId }, include: { variations: true } });
+    if (!article) return null;
+    const variation = article.variations.find(item => item.language === article.originalLanguage) ?? article.variations[0];
+    if (!variation) return null;
+    const title = input.title ?? variation.title;
+    const content = input.content ?? variation.content;
+    const excerpt = input.excerpt ?? (input.content !== undefined ? extractDescription(input.content) : variation.excerpt);
+    const summary = input.summary ?? excerpt;
+    const status = input.publish === true ? 'published' : input.publish === false ? 'draft' : article.status;
+    const publishedOn = input.publish === true ? input.publishedOn ?? variation.publishedOn ?? new Date() : input.publish === false ? null : variation.publishedOn;
+    const slug = `${slugify(title)}-${article.id}`;
 
-    if (!existingPost) {
-      return null;
-    }
-
-    await tx.post.update({
-      where: { id },
+    await tx.article.update({
+      where: { id: articleId },
       data: {
-        ...(input.title !== undefined ? { title: input.title } : {}),
-        ...(input.post !== undefined
-          ? {
-              post: input.post,
-              description: extractDescription(input.post),
-            }
-          : {}),
-        ...(input.category !== undefined ? { category: input.category || 'General' } : {}),
-        ...(input.draftedBy !== undefined ? { draftedBy: input.draftedBy } : {}),
-        ...(input.ownedBy !== undefined ? { ownedBy: input.ownedBy } : {}),
-        ...(input.coverImage !== undefined ? { coverImage: input.coverImage || null } : {}),
-        ...(input.imageHint !== undefined ? { imageHint: input.imageHint || null } : {}),
-        ...(input.publish === true
-          ? {
-              publishedOn: input.publishedOn ?? existingPost.publishedOn ?? new Date(),
-            }
-          : {}),
-        ...(input.publish === false ? { publishedOn: null } : {}),
+        ...(input.accountId !== undefined ? { accountId: input.accountId } : {}),
+        ...(input.featuredImage !== undefined ? { featuredImage: input.featuredImage || null } : {}),
+        status,
       },
     });
+    await tx.articleVariations.update({
+      where: { id: variation.id },
+      data: { title, slug, content, excerpt, summary, status, publishedOn },
+    });
+    if (input.tags !== undefined) await setArticleTags(tx, articleId, input.tags);
 
-    if (input.tags !== undefined) {
-      await setPostTags(tx, id, input.tags);
+    if (status === 'draft') {
+      const ownerId = input.accountId ?? article.accountId;
+      const draft = await tx.articleDrafts.findFirst({ where: { variationId: variation.id }, select: { id: true } });
+      const draftData = { ownerId, articleId, variationId: variation.id, slug, title, excerpt, summary, content, status: 'draft' };
+      if (draft) await tx.articleDrafts.update({ where: { id: draft.id }, data: draftData });
+      else await tx.articleDrafts.create({ data: draftData });
+    } else {
+      await tx.articleDrafts.deleteMany({ where: { variationId: variation.id } });
     }
-
-    return existingPost.id;
+    return `${slug}--${articleId}`;
   });
-
-  return updatedPost;
 }
 
-export async function deletePost(id: string) {
-  const existingPost = await prisma.post.findUnique({
-    where: { id },
-    select: { id: true },
-  });
-
-  if (!existingPost) {
-    return false;
-  }
-
-  await prisma.post.delete({
-    where: { id },
-  });
-
+// Delete an article and cascade its variations and tags.
+export async function deleteArticle(slug: string) {
+  const articleId = getArticleId(slug);
+  const article = await prisma.article.findUnique({ where: { id: articleId }, select: { id: true } });
+  if (!article) return false;
+  await prisma.article.delete({ where: { id: articleId } });
   return true;
 }
 
+// Preserve the existing source-management interface.
 export async function listSources(): Promise<Source[]> {
-  const sources = await prisma.source.findMany({
-    orderBy: {
-      createdAt: 'desc',
-    },
-  });
-
-  return sources.map(source => ({
-    id: source.id,
-    name: source.name,
-    url: source.url,
-    createdAt: source.createdAt,
-  }));
+  const sources = await prisma.source.findMany({ orderBy: { createdAt: 'desc' } });
+  return sources.map(source => ({ id: source.id, name: source.name, url: source.url, createdAt: source.createdAt }));
 }
 
+// Create a news source and return its id.
 export async function createSource(input: { name: string; url: string }) {
-  const source = await prisma.source.create({
-    data: {
-      name: input.name,
-      url: input.url,
-    },
-    select: {
-      id: true,
-    },
-  });
-
-  return source.id;
+  return (await prisma.source.create({ data: { name: input.name, url: input.url }, select: { id: true } })).id;
 }
 
-export async function logMedia(input: { url: string; alt: string; articleId: string }) {
-  await prisma.media.create({
-    data: {
-      url: input.url,
-      alt: input.alt,
-      articleId: input.articleId,
-    },
-  });
+// Store media against an article while the media table remains in the schema.
+export async function logMedia(input: { url: string; alt: string; articleSlug: string }) {
+  await prisma.media.create({ data: { url: input.url, alt: input.alt, articleId: getArticleId(input.articleSlug) } });
 }
 
-export async function getAuthorDetails(userId: string) {
-  if (!userId) {
-    return null;
-  }
-
-  const account = await prisma.account.findUnique({
-    where: { id: userId },
-    select: {
-      id: true,
-      displayName: true,
-      displayImage: true,
-    },
-  });
-
-  return toAuthor(account ?? undefined, userId);
+// Load the account display details used on article pages.
+export async function getAuthorDetails(accountId: string) {
+  if (!accountId) return null;
+  const account = await prisma.account.findUnique({ where: { id: accountId }, select: { id: true, displayName: true, displayImage: true } });
+  return toAuthor(account ?? undefined, accountId);
 }
+

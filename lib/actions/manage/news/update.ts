@@ -3,18 +3,18 @@
 import { revalidatePath } from 'next/cache';
 import { logError } from '@/lib/actions/log-error';
 import { logMedia } from './media';
-import { updatePost } from '@/lib/db';
+import { updateArticle as updateArticleRecord } from '@/lib/db';
 import { extractImagesFromHtml } from '@/lib/news-content';
 import { ensureAccount } from '@neup/shared/account/self';
 
-async function processAndLogImages(htmlContent: string, articleId: string, articleTitle: string) {
-    const imagePromises = extractImagesFromHtml(htmlContent, articleTitle)
+async function processAndLogImages(content: string, articleSlug: string, articleTitle: string) {
+    const imagePromises = extractImagesFromHtml(content, articleTitle)
         .filter(image => !image.url.startsWith('data:'))
         .map(image =>
             logMedia({
                 url: image.url,
                 alt: image.alt,
-                articleId,
+                articleSlug,
             })
         );
 
@@ -23,13 +23,14 @@ async function processAndLogImages(htmlContent: string, articleId: string, artic
 
 
 export async function updateArticle(data: { 
-    articleId: string, 
+    articleSlug: string, 
     title: string,
-    htmlContent: string, 
-    coverImage?: string, 
-    imageHint?: string,
+    content: string,
+    excerpt?: string;
+    summary?: string;
+    featuredImage?: string;
     tags?: string[],
-    category?: string,
+    accountId?: string;
     publish: boolean,
     publishedOn?: Date,
 }) {
@@ -37,40 +38,41 @@ export async function updateArticle(data: {
         const account = await ensureAccount();
         if (!account) return { success: false, message: 'Sign in with a NeupID account to update articles.' };
 
-        const { articleId, title, htmlContent, coverImage, imageHint, tags, category, publish, publishedOn } = data;
+        const { articleSlug, title, content, excerpt, summary, featuredImage, tags, publish, publishedOn } = data;
 
         if (!title) {
             return { success: false, message: 'Article must have a title.' };
         }
 
-        if (!htmlContent || htmlContent.trim() === '<p></p>' || htmlContent.trim() === '') {
+        if (!content || content.trim() === '<p></p>' || content.trim() === '') {
             return { success: false, message: 'Article content cannot be empty.' };
         }
-        const updatedArticleId = await updatePost(articleId, {
+        const updatedSlug = await updateArticleRecord(articleSlug, {
             title,
-            post: htmlContent,
-            coverImage,
-            imageHint,
+            content,
+            excerpt,
+            summary,
+            featuredImage,
+            accountId: account.id,
             tags,
-            category,
             publish,
             publishedOn: publish ? publishedOn || new Date() : null,
         });
 
-        if (!updatedArticleId) {
+        if (!updatedSlug) {
             return { success: false, message: 'Article not found.' };
         }
 
         if (publish) {
-            await processAndLogImages(htmlContent, articleId, title);
+            await processAndLogImages(content, updatedSlug, title);
         }
 
         revalidatePath('/manage/news');
-        revalidatePath(`/manage/news/${articleId}`);
-        revalidatePath(`/manage/news/${articleId}/edit`);
+        revalidatePath(`/manage/news/${updatedSlug}`);
+        revalidatePath(`/manage/news/${updatedSlug}/edit`);
         revalidatePath('/');
 
-        return { success: true, articleId };
+        return { success: true, slug: updatedSlug };
 
     } catch (error) {
         const e = error as Error;

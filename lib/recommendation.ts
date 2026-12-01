@@ -1,4 +1,4 @@
-import type { Post } from '@/types';
+import type { ArticleView } from '@/types';
 
 type ReadingHistoryEntry = {
   title: string;
@@ -11,11 +11,11 @@ type RecommendationResult = {
   reason: string;
 };
 
-function scoreArticle(article: Post, readingHistory: ReadingHistoryEntry[]) {
+function scoreArticle(article: ArticleView, readingHistory: ReadingHistoryEntry[]) {
   return readingHistory.reduce((score, entry) => {
     let nextScore = score;
 
-    if (article.category === entry.category) {
+    if (article.tags.some(tag => tag.toLowerCase() === entry.category.toLowerCase())) {
       nextScore += 3;
     }
 
@@ -38,7 +38,7 @@ function scoreArticle(article: Post, readingHistory: ReadingHistoryEntry[]) {
 
 export async function recommendNextArticle(input: {
   readingHistory: ReadingHistoryEntry[];
-  allArticles: Post[];
+  allArticles: ArticleView[];
 }): Promise<RecommendationResult | null> {
   const { readingHistory, allArticles } = input;
 
@@ -63,7 +63,7 @@ export async function recommendNextArticle(input: {
         return right.score - left.score;
       }
 
-      return right.article.createdOn.getTime() - left.article.createdOn.getTime();
+      return right.article.lastUpdated.getTime() - left.article.lastUpdated.getTime();
     })[0];
 
   if (!rankedArticle) {

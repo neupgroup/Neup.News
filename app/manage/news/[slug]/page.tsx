@@ -5,21 +5,21 @@ import { PenSquare } from "lucide-react";
 import Link from "next/link";
 import { format } from 'date-fns';
 import { Badge } from '@neup/components/ui/badge';
-import type { Post } from "@/types";
+import type { ArticleView } from "@/types";
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
-import { getPostById } from "@/lib/db";
+import { getArticleBySlug } from "@/lib/db";
 
 export const dynamic = 'force-dynamic';
 
-async function getArticle(id: string): Promise<Post | null> {
-    return getPostById(id);
+async function getArticle(slug: string): Promise<ArticleView | null> {
+    return getArticleBySlug(slug);
 }
 
 
-export default async function ViewNewsPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const article = await getArticle(id);
+export default async function ViewNewsPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = await getArticle(slug);
 
   if (!article) {
     notFound();
@@ -30,7 +30,7 @@ export default async function ViewNewsPage({ params }: { params: Promise<{ id: s
       <DashboardHeader
         title="View News Article"
       >
-        <Link href={`/canvas?post=${id}`}>
+        <Link href={`/canvas?article=${article.slug}`}>
           <Button type="outlined" variant="tertiary">
               <PenSquare />
               Edit
@@ -40,21 +40,20 @@ export default async function ViewNewsPage({ params }: { params: Promise<{ id: s
 
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-4 gap-12">
         <div className="lg:col-span-3 space-y-8">
-            {article.coverImage && (
+            {article.featuredImage && (
                 <div className="relative h-96 rounded-lg overflow-hidden">
                   <Image
-                    src={article.coverImage}
+                    src={article.featuredImage}
                     alt={article.title}
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    data-ai-hint={article.imageHint}
                   />
                 </div>
               )}
             <div 
               className="prose max-w-none"
-              dangerouslySetInnerHTML={{ __html: article.post }} 
+              dangerouslySetInnerHTML={{ __html: article.content }} 
             />
         </div>
         <aside className="lg:col-span-1">
@@ -77,15 +76,15 @@ export default async function ViewNewsPage({ params }: { params: Promise<{ id: s
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">Author</span>
-                                <span>{article.draftedBy}</span>
+                                <span>{article.accountId}</span>
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">Publisher</span>
-                                <span>{article.ownedBy}</span>
+                                <span>{article.accountId}</span>
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">Created</span>
-                                <span>{format(article.createdOn, 'PPP')}</span>
+                                <span>{format(article.lastUpdated, 'PPP')}</span>
                             </div>
                              {article.publishedOn && (
                                 <div className="flex justify-between">
@@ -101,8 +100,8 @@ export default async function ViewNewsPage({ params }: { params: Promise<{ id: s
                         </CardHeader>
                         <CardContent className="space-y-4 text-sm">
                            <div className="flex justify-between">
-                                <span className="text-muted-foreground">Category</span>
-                                <span>{article.category}</span>
+                                <span className="text-muted-foreground">Language</span>
+                                <span>{article.language}</span>
                             </div>
                             <div className="space-y-2">
                                <span className="text-muted-foreground">Tags</span>

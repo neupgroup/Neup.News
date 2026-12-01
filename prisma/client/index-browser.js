@@ -120,32 +120,51 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.PostScalarFieldEnum = {
+exports.Prisma.ArticleScalarFieldEnum = {
   id: 'id',
+  accountId: 'accountId',
+  featuredImage: 'featuredImage',
+  originalLanguage: 'originalLanguage',
+  status: 'status',
+  lastUpdated: 'lastUpdated'
+};
+
+exports.Prisma.ArticleVariationsScalarFieldEnum = {
+  id: 'id',
+  articleId: 'articleId',
+  language: 'language',
   title: 'title',
-  description: 'description',
-  post: 'post',
-  category: 'category',
-  draftedBy: 'draftedBy',
-  ownedBy: 'ownedBy',
+  slug: 'slug',
+  excerpt: 'excerpt',
+  summary: 'summary',
+  content: 'content',
+  status: 'status',
   publishedOn: 'publishedOn',
-  createdOn: 'createdOn',
-  updatedOn: 'updatedOn',
-  coverImage: 'coverImage',
-  imageHint: 'imageHint',
-  views: 'views'
+  lastUpdated: 'lastUpdated'
+};
+
+exports.Prisma.ArticleDraftsScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  articleId: 'articleId',
+  variationId: 'variationId',
+  slug: 'slug',
+  title: 'title',
+  excerpt: 'excerpt',
+  summary: 'summary',
+  content: 'content',
+  status: 'status'
+};
+
+exports.Prisma.ArticleTagScalarFieldEnum = {
+  id: 'id',
+  articleId: 'articleId',
+  tagId: 'tagId'
 };
 
 exports.Prisma.TagScalarFieldEnum = {
   id: 'id',
-  name: 'name',
-  slug: 'slug'
-};
-
-exports.Prisma.PostTagScalarFieldEnum = {
-  postId: 'postId',
-  tagId: 'tagId',
-  position: 'position'
+  name: 'name'
 };
 
 exports.Prisma.AccountScalarFieldEnum = {
@@ -191,9 +210,11 @@ exports.Prisma.NullsOrder = {
 
 
 exports.Prisma.ModelName = {
-  Post: 'Post',
+  Article: 'Article',
+  ArticleVariations: 'ArticleVariations',
+  ArticleDrafts: 'ArticleDrafts',
+  ArticleTag: 'ArticleTag',
   Tag: 'Tag',
-  PostTag: 'PostTag',
   Account: 'Account',
   Source: 'Source',
   Media: 'Media'

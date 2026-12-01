@@ -7,17 +7,17 @@ import { ensureAccount } from '@neup/shared/account/self';
 type MediaData = {
     url: string;
     alt: string;
-    articleId: string;
+    articleSlug: string;
 }
 
 export async function logMedia(data: MediaData) {
     try {
         if (!await ensureAccount()) return;
 
-        const { url, alt, articleId } = data;
+        const { url, alt, articleSlug } = data;
 
-        if (!url || !articleId) {
-            console.warn('Skipping media log due to missing URL or articleId');
+        if (!url || !articleSlug) {
+            console.warn('Skipping media log due to missing URL or article slug');
             return;
         }
 

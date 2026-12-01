@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { listPostsByAccount } from '@/lib/db';
+import { listArticlesByAccount } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
 
 export async function GET(
@@ -16,7 +16,7 @@ export async function GET(
     if (!accountId) {
       return NextResponse.json({ message: 'Account ID is required' }, { status: 400 });
     }
-    const posts = await listPostsByAccount(accountId, { category, tag });
+    const posts = await listArticlesByAccount(accountId, { category, tag });
 
     return NextResponse.json(posts);
 

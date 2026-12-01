@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { listManagedPosts } from '@/lib/db';
+import { listManagedArticles } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
 import { ensureAccount } from '@neup/shared/account/self';
 
@@ -34,8 +34,8 @@ export async function GET(request: Request) {
       return NextResponse.json({ success: false, error: { code: 'invalid_pagination', description: 'limit must be 1–100 and offset must be zero or greater.' } }, { status: 400 });
     }
 
-    const posts = await listManagedPosts({ status: statusValue as 'published' | 'draft' | undefined, limit: limitValue, offset: offsetValue });
-    return NextResponse.json({ success: true, result: { posts, limit: limitValue, offset: offsetValue } });
+    const articles = await listManagedArticles({ status: statusValue as 'published' | 'draft' | undefined, limit: limitValue, offset: offsetValue });
+    return NextResponse.json({ success: true, result: { articles, limit: limitValue, offset: offsetValue } });
   } catch (error) {
     const caughtError = error instanceof Error ? error : new Error(String(error));
     await logError({ message: caughtError.message, stack: caughtError.stack, context: 'GET /bridge/api/v1/manage/news' });

@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import theme from '@base/theme.json';
 import BottomNav from '@/components/bottom-nav';
-import { listManagedNews, type NewsPost } from '@/lib/news/api';
+import { listManagedNews, type NewsArticle } from '@/lib/news/api';
 
 // Format a published date in the reader's local timezone.
 function formatDate(value: string): string {
@@ -24,17 +24,17 @@ function StoryCover({ image, category }: { image?: string; category: string }) {
 }
 
 // Open the complete article when a reader selects a story card.
-function StoryCard({ post }: { post: NewsPost }) {
+function StoryCard({ post }: { post: NewsArticle }) {
   return (
-    <Pressable onPress={() => router.push(`/article/${encodeURIComponent(post.id)}`)} style={styles.storyCard} accessibilityRole="button" accessibilityLabel={`Read ${post.title}`}>
-      <StoryCover image={post.coverImage} category={post.category} />
+    <Pressable onPress={() => router.push(`/article/${encodeURIComponent(post.slug)}`)} style={styles.storyCard} accessibilityRole="button" accessibilityLabel={`Read ${post.title}`}>
+      <StoryCover image={post.featuredImage} category={post.tags[0] ?? post.language} />
       <View style={styles.storyContent}>
-        <Text style={styles.storyCategory}>{post.category.toUpperCase()}</Text>
+        <Text style={styles.storyCategory}>{(post.tags[0] ?? post.language).toUpperCase()}</Text>
         <Text numberOfLines={2} style={styles.storyTitle}>{post.title}</Text>
-        <Text numberOfLines={2} style={styles.storyDescription}>{post.description || post.post}</Text>
+        <Text numberOfLines={2} style={styles.storyDescription}>{post.excerpt || post.summary || post.content}</Text>
         <View style={styles.storyFooter}>
-          <Text style={styles.storyDate}>{formatDate(post.publishedOn ?? post.createdOn)}</Text>
-          <Text style={styles.storyViews}>◉  {post.views.toLocaleString()} views</Text>
+          <Text style={styles.storyDate}>{formatDate(post.publishedOn ?? post.lastUpdated)}</Text>
+          <Text style={styles.storyViews}>{post.language.toUpperCase()}</Text>
         </View>
       </View>
     </Pressable>
@@ -43,7 +43,7 @@ function StoryCard({ post }: { post: NewsPost }) {
 
 // Show the reader's home feed with published stories and primary navigation.
 export default function HomeScreen() {
-  const [posts, setPosts] = useState<NewsPost[]>([]);
+  const [posts, setPosts] = useState<NewsArticle[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -52,7 +52,7 @@ export default function HomeScreen() {
     setLoading(true);
     setError('');
     try {
-      setPosts((await listManagedNews('published')).posts);
+      setPosts((await listManagedNews('published')).articles);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Could not load stories.');
     } finally {
@@ -76,7 +76,7 @@ export default function HomeScreen() {
 
       <FlatList
         data={posts}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.slug}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={theme.primary[700]} colors={[theme.primary[700]]} />}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}

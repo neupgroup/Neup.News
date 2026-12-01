@@ -1,6 +1,6 @@
 'use server';
 import {NextResponse} from 'next/server';
-import { deletePost, getPostById, updatePost } from '@/lib/db';
+import { deleteArticle, getArticleBySlug, updateArticle as updateArticleRecord } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
 import { ensureAccount } from '@neup/shared/account/self';
 
@@ -18,30 +18,30 @@ function getAuthToken(request: Request): string | null {
 
 export async function GET(
   request: Request,
-  {params}: {params: Promise<{id: string}>}
+  {params}: {params: Promise<{slug: string}>}
 ) {
   try {
-    const {id} = await params;
+    const {slug} = await params;
     const account = await ensureAccount(getAuthToken(request));
 
-    if (!id) {
+    if (!slug) {
       return NextResponse.json(
-        {message: 'Article ID is required'},
+        {message: 'Article slug is required'},
         {status: 400}
       );
     }
 
-    const post = await getPostById(id, true);
+    const post = await getArticleBySlug(slug, true);
 
     if (!post) {
       return NextResponse.json({message: 'Article not found'}, {status: 404});
     }
 
-    if (!post.publishedOn && !account) {
+    if (post.status !== 'published' && !account) {
       return NextResponse.json({message: 'Article not found'}, {status: 404});
     }
 
-    return NextResponse.json(post);
+    return NextResponse.json({ success: true, result: post });
   } catch (error) {
     const caughtError = error instanceof Error ? error : new Error(String(error));
     await logError({ message: caughtError.message, stack: caughtError.stack, context: 'GET /bridge/api/v1/news/[id]' });
@@ -55,35 +55,36 @@ export async function GET(
 
 export async function PUT(
   request: Request,
-  {params}: {params: Promise<{id: string}>}
+  {params}: {params: Promise<{slug: string}>}
 ) {
   try {
-    const {id} = await params;
+    const {slug} = await params;
     const account = await ensureAccount(getAuthToken(request));
     if (!account) return NextResponse.json({ success: false, error: { code: 'authentication_required', description: 'Sign in with a NeupID account to update articles.' } }, { status: 401 });
     const body = await request.json();
 
-    if (!id) {
+    if (!slug) {
       return NextResponse.json(
-        {message: 'Article ID is required'},
+        {message: 'Article slug is required'},
         {status: 400}
       );
     }
 
-    const existingPost = await getPostById(id);
+    const existingPost = await getArticleBySlug(slug);
 
     if (!existingPost) {
       return NextResponse.json({message: 'Article not found'}, {status: 404});
     }
 
     const { publish } = body;
-    await updatePost(id, {
+    const updatedSlug = await updateArticleRecord(slug, {
       title: body.title,
-      post: body.post,
+      content: body.content,
+      excerpt: body.excerpt,
+      summary: body.summary,
       tags: body.tags,
-      category: body.category,
-      coverImage: body.coverImage,
-      imageHint: body.imageHint,
+      accountId: account.id,
+      featuredImage: body.featuredImage,
       publish,
       publishedOn:
         publish === true
@@ -93,7 +94,8 @@ export async function PUT(
           : null,
     });
 
-    return NextResponse.json({message: 'Article updated successfully', id});
+    const article = updatedSlug ? await getArticleBySlug(updatedSlug) : null;
+    return NextResponse.json({ success: true, result: { slug: article?.slug }, message: 'Article updated successfully' });
 
   } catch (error) {
     const caughtError = error instanceof Error ? error : new Error(String(error));
@@ -107,23 +109,23 @@ export async function PUT(
 
 export async function DELETE(
   request: Request,
-  {params}: {params: Promise<{id: string}>}
+  {params}: {params: Promise<{slug: string}>}
 ) {
     try {
-        const {id} = await params;
+        const {slug} = await params;
         if (!await ensureAccount(getAuthToken(request))) return NextResponse.json({ success: false, error: { code: 'authentication_required', description: 'Sign in with a NeupID account to delete articles.' } }, { status: 401 });
 
-        if (!id) {
-            return NextResponse.json({message: 'Article ID is required'}, {status: 400});
+        if (!slug) {
+            return NextResponse.json({message: 'Article slug is required'}, {status: 400});
         }
 
-        const deleted = await deletePost(id);
+        const deleted = await deleteArticle(slug);
 
         if (!deleted) {
             return NextResponse.json({message: 'Article not found'}, {status: 404});
         }
 
-        return NextResponse.json({message: 'Article deleted successfully'});
+        return NextResponse.json({ success: true, result: {}, message: 'Article deleted successfully' });
 
     } catch (error) {
         const caughtError = error instanceof Error ? error : new Error(String(error));

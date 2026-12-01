@@ -1,6 +1,6 @@
 'use server';
 import {NextResponse} from 'next/server';
-import { listPostsByUser } from '@/lib/db';
+import { listArticlesByUser } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
 
 
@@ -18,7 +18,7 @@ export async function GET(
       );
     }
 
-    const posts = await listPostsByUser(userId, true);
+    const posts = await listArticlesByUser(userId, true);
 
     return NextResponse.json(posts);
   } catch (error) {

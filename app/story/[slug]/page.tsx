@@ -1,15 +1,15 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import type { Post } from '@/types';
+import type { ArticleView } from '@/types';
 import { Badge } from '@neup/components/ui/badge';
 import Link from 'next/link';
 import { cache } from 'react';
-import { getPostByIdAndIncrementViews } from '@/lib/db';
+import { getArticleBySlugForView } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
-const getArticle = cache(async (id: string): Promise<Post | null> => {
-    return getPostByIdAndIncrementViews(id);
+const getArticle = cache(async (id: string): Promise<ArticleView | null> => {
+    return getArticleBySlugForView(id);
 });
 
 export default async function StoryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -25,20 +25,19 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
       <main className="flex-1 w-full container mx-auto px-4 py-8">
         <article className="max-w-4xl mx-auto">
           <h1 className="text-4xl font-bold mb-4">{article.title}</h1>
-          <p className="text-muted-foreground text-lg mb-4">By {article.ownedBy}</p>
-          {article.coverImage && (
+          <p className="text-muted-foreground text-lg mb-4">By {article.accountId}</p>
+          {article.featuredImage && (
             <div className="relative h-96 rounded-lg overflow-hidden mb-8">
               <Image
-                src={article.coverImage}
+                src={article.featuredImage}
                 alt={article.title}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                data-ai-hint={article.imageHint}
               />
             </div>
           )}
-          <div className="prose dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: article.post }} />
+          <div className="prose dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: article.content }} />
           
           {article.tags && article.tags.length > 0 && (
             <div className="mt-12">

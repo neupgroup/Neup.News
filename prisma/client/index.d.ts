@@ -14,20 +14,30 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
- * Model Post
+ * Model Article
  * 
  */
-export type Post = $Result.DefaultSelection<Prisma.$PostPayload>
+export type Article = $Result.DefaultSelection<Prisma.$ArticlePayload>
+/**
+ * Model ArticleVariations
+ * 
+ */
+export type ArticleVariations = $Result.DefaultSelection<Prisma.$ArticleVariationsPayload>
+/**
+ * Model ArticleDrafts
+ * 
+ */
+export type ArticleDrafts = $Result.DefaultSelection<Prisma.$ArticleDraftsPayload>
+/**
+ * Model ArticleTag
+ * 
+ */
+export type ArticleTag = $Result.DefaultSelection<Prisma.$ArticleTagPayload>
 /**
  * Model Tag
  * 
  */
 export type Tag = $Result.DefaultSelection<Prisma.$TagPayload>
-/**
- * Model PostTag
- * 
- */
-export type PostTag = $Result.DefaultSelection<Prisma.$PostTagPayload>
 /**
  * Model Account
  * 
@@ -53,8 +63,8 @@ export type Media = $Result.DefaultSelection<Prisma.$MediaPayload>
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Posts
- * const posts = await prisma.post.findMany()
+ * // Fetch zero or more Articles
+ * const articles = await prisma.article.findMany()
  * ```
  *
  *
@@ -76,8 +86,8 @@ export class PrismaClient<
    * const prisma = new PrismaClient({
    *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
    * })
-   * // Fetch zero or more Posts
-   * const posts = await prisma.post.findMany()
+   * // Fetch zero or more Articles
+   * const articles = await prisma.article.findMany()
    * ```
    *
    *
@@ -166,14 +176,44 @@ export class PrismaClient<
   }>>
 
       /**
-   * `prisma.post`: Exposes CRUD operations for the **Post** model.
+   * `prisma.article`: Exposes CRUD operations for the **Article** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more Posts
-    * const posts = await prisma.post.findMany()
+    * // Fetch zero or more Articles
+    * const articles = await prisma.article.findMany()
     * ```
     */
-  get post(): Prisma.PostDelegate<ExtArgs, ClientOptions>;
+  get article(): Prisma.ArticleDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.articleVariations`: Exposes CRUD operations for the **ArticleVariations** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ArticleVariations
+    * const articleVariations = await prisma.articleVariations.findMany()
+    * ```
+    */
+  get articleVariations(): Prisma.ArticleVariationsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.articleDrafts`: Exposes CRUD operations for the **ArticleDrafts** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ArticleDrafts
+    * const articleDrafts = await prisma.articleDrafts.findMany()
+    * ```
+    */
+  get articleDrafts(): Prisma.ArticleDraftsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.articleTag`: Exposes CRUD operations for the **ArticleTag** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ArticleTags
+    * const articleTags = await prisma.articleTag.findMany()
+    * ```
+    */
+  get articleTag(): Prisma.ArticleTagDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.tag`: Exposes CRUD operations for the **Tag** model.
@@ -184,16 +224,6 @@ export class PrismaClient<
     * ```
     */
   get tag(): Prisma.TagDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.postTag`: Exposes CRUD operations for the **PostTag** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more PostTags
-    * const postTags = await prisma.postTag.findMany()
-    * ```
-    */
-  get postTag(): Prisma.PostTagDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.account`: Exposes CRUD operations for the **Account** model.
@@ -658,9 +688,11 @@ export namespace Prisma {
 
 
   export const ModelName: {
-    Post: 'Post',
+    Article: 'Article',
+    ArticleVariations: 'ArticleVariations',
+    ArticleDrafts: 'ArticleDrafts',
+    ArticleTag: 'ArticleTag',
     Tag: 'Tag',
-    PostTag: 'PostTag',
     Account: 'Account',
     Source: 'Source',
     Media: 'Media'
@@ -679,81 +711,303 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "post" | "tag" | "postTag" | "account" | "source" | "media"
+      modelProps: "article" | "articleVariations" | "articleDrafts" | "articleTag" | "tag" | "account" | "source" | "media"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
-      Post: {
-        payload: Prisma.$PostPayload<ExtArgs>
-        fields: Prisma.PostFieldRefs
+      Article: {
+        payload: Prisma.$ArticlePayload<ExtArgs>
+        fields: Prisma.ArticleFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.PostFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload> | null
+            args: Prisma.ArticleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticlePayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.PostFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.ArticleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticlePayload>
           }
           findFirst: {
-            args: Prisma.PostFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload> | null
+            args: Prisma.ArticleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticlePayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.PostFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.ArticleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticlePayload>
           }
           findMany: {
-            args: Prisma.PostFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>[]
+            args: Prisma.ArticleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticlePayload>[]
           }
           create: {
-            args: Prisma.PostCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.ArticleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticlePayload>
           }
           createMany: {
-            args: Prisma.PostCreateManyArgs<ExtArgs>
+            args: Prisma.ArticleCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.PostCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>[]
+            args: Prisma.ArticleCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticlePayload>[]
           }
           delete: {
-            args: Prisma.PostDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.ArticleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticlePayload>
           }
           update: {
-            args: Prisma.PostUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.ArticleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticlePayload>
           }
           deleteMany: {
-            args: Prisma.PostDeleteManyArgs<ExtArgs>
+            args: Prisma.ArticleDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.PostUpdateManyArgs<ExtArgs>
+            args: Prisma.ArticleUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.PostUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>[]
+            args: Prisma.ArticleUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticlePayload>[]
           }
           upsert: {
-            args: Prisma.PostUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.ArticleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticlePayload>
           }
           aggregate: {
-            args: Prisma.PostAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregatePost>
+            args: Prisma.ArticleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateArticle>
           }
           groupBy: {
-            args: Prisma.PostGroupByArgs<ExtArgs>
-            result: $Utils.Optional<PostGroupByOutputType>[]
+            args: Prisma.ArticleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ArticleGroupByOutputType>[]
           }
           count: {
-            args: Prisma.PostCountArgs<ExtArgs>
-            result: $Utils.Optional<PostCountAggregateOutputType> | number
+            args: Prisma.ArticleCountArgs<ExtArgs>
+            result: $Utils.Optional<ArticleCountAggregateOutputType> | number
+          }
+        }
+      }
+      ArticleVariations: {
+        payload: Prisma.$ArticleVariationsPayload<ExtArgs>
+        fields: Prisma.ArticleVariationsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ArticleVariationsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleVariationsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ArticleVariationsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleVariationsPayload>
+          }
+          findFirst: {
+            args: Prisma.ArticleVariationsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleVariationsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ArticleVariationsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleVariationsPayload>
+          }
+          findMany: {
+            args: Prisma.ArticleVariationsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleVariationsPayload>[]
+          }
+          create: {
+            args: Prisma.ArticleVariationsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleVariationsPayload>
+          }
+          createMany: {
+            args: Prisma.ArticleVariationsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ArticleVariationsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleVariationsPayload>[]
+          }
+          delete: {
+            args: Prisma.ArticleVariationsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleVariationsPayload>
+          }
+          update: {
+            args: Prisma.ArticleVariationsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleVariationsPayload>
+          }
+          deleteMany: {
+            args: Prisma.ArticleVariationsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ArticleVariationsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ArticleVariationsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleVariationsPayload>[]
+          }
+          upsert: {
+            args: Prisma.ArticleVariationsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleVariationsPayload>
+          }
+          aggregate: {
+            args: Prisma.ArticleVariationsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateArticleVariations>
+          }
+          groupBy: {
+            args: Prisma.ArticleVariationsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ArticleVariationsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ArticleVariationsCountArgs<ExtArgs>
+            result: $Utils.Optional<ArticleVariationsCountAggregateOutputType> | number
+          }
+        }
+      }
+      ArticleDrafts: {
+        payload: Prisma.$ArticleDraftsPayload<ExtArgs>
+        fields: Prisma.ArticleDraftsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ArticleDraftsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleDraftsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ArticleDraftsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleDraftsPayload>
+          }
+          findFirst: {
+            args: Prisma.ArticleDraftsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleDraftsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ArticleDraftsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleDraftsPayload>
+          }
+          findMany: {
+            args: Prisma.ArticleDraftsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleDraftsPayload>[]
+          }
+          create: {
+            args: Prisma.ArticleDraftsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleDraftsPayload>
+          }
+          createMany: {
+            args: Prisma.ArticleDraftsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ArticleDraftsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleDraftsPayload>[]
+          }
+          delete: {
+            args: Prisma.ArticleDraftsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleDraftsPayload>
+          }
+          update: {
+            args: Prisma.ArticleDraftsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleDraftsPayload>
+          }
+          deleteMany: {
+            args: Prisma.ArticleDraftsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ArticleDraftsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ArticleDraftsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleDraftsPayload>[]
+          }
+          upsert: {
+            args: Prisma.ArticleDraftsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleDraftsPayload>
+          }
+          aggregate: {
+            args: Prisma.ArticleDraftsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateArticleDrafts>
+          }
+          groupBy: {
+            args: Prisma.ArticleDraftsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ArticleDraftsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ArticleDraftsCountArgs<ExtArgs>
+            result: $Utils.Optional<ArticleDraftsCountAggregateOutputType> | number
+          }
+        }
+      }
+      ArticleTag: {
+        payload: Prisma.$ArticleTagPayload<ExtArgs>
+        fields: Prisma.ArticleTagFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ArticleTagFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleTagPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ArticleTagFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleTagPayload>
+          }
+          findFirst: {
+            args: Prisma.ArticleTagFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleTagPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ArticleTagFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleTagPayload>
+          }
+          findMany: {
+            args: Prisma.ArticleTagFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleTagPayload>[]
+          }
+          create: {
+            args: Prisma.ArticleTagCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleTagPayload>
+          }
+          createMany: {
+            args: Prisma.ArticleTagCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ArticleTagCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleTagPayload>[]
+          }
+          delete: {
+            args: Prisma.ArticleTagDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleTagPayload>
+          }
+          update: {
+            args: Prisma.ArticleTagUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleTagPayload>
+          }
+          deleteMany: {
+            args: Prisma.ArticleTagDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ArticleTagUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ArticleTagUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleTagPayload>[]
+          }
+          upsert: {
+            args: Prisma.ArticleTagUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleTagPayload>
+          }
+          aggregate: {
+            args: Prisma.ArticleTagAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateArticleTag>
+          }
+          groupBy: {
+            args: Prisma.ArticleTagGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ArticleTagGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ArticleTagCountArgs<ExtArgs>
+            result: $Utils.Optional<ArticleTagCountAggregateOutputType> | number
           }
         }
       }
@@ -828,80 +1082,6 @@ export namespace Prisma {
           count: {
             args: Prisma.TagCountArgs<ExtArgs>
             result: $Utils.Optional<TagCountAggregateOutputType> | number
-          }
-        }
-      }
-      PostTag: {
-        payload: Prisma.$PostTagPayload<ExtArgs>
-        fields: Prisma.PostTagFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.PostTagFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostTagPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.PostTagFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostTagPayload>
-          }
-          findFirst: {
-            args: Prisma.PostTagFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostTagPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.PostTagFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostTagPayload>
-          }
-          findMany: {
-            args: Prisma.PostTagFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostTagPayload>[]
-          }
-          create: {
-            args: Prisma.PostTagCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostTagPayload>
-          }
-          createMany: {
-            args: Prisma.PostTagCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.PostTagCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostTagPayload>[]
-          }
-          delete: {
-            args: Prisma.PostTagDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostTagPayload>
-          }
-          update: {
-            args: Prisma.PostTagUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostTagPayload>
-          }
-          deleteMany: {
-            args: Prisma.PostTagDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.PostTagUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.PostTagUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostTagPayload>[]
-          }
-          upsert: {
-            args: Prisma.PostTagUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostTagPayload>
-          }
-          aggregate: {
-            args: Prisma.PostTagAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregatePostTag>
-          }
-          groupBy: {
-            args: Prisma.PostTagGroupByArgs<ExtArgs>
-            result: $Utils.Optional<PostTagGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.PostTagCountArgs<ExtArgs>
-            result: $Utils.Optional<PostTagCountAggregateOutputType> | number
           }
         }
       }
@@ -1235,9 +1415,11 @@ export namespace Prisma {
     comments?: runtime.SqlCommenterPlugin[]
   }
   export type GlobalOmitConfig = {
-    post?: PostOmit
+    article?: ArticleOmit
+    articleVariations?: ArticleVariationsOmit
+    articleDrafts?: ArticleDraftsOmit
+    articleTag?: ArticleTagOmit
     tag?: TagOmit
-    postTag?: PostTagOmit
     account?: AccountOmit
     source?: SourceOmit
     media?: MediaOmit
@@ -1317,42 +1499,91 @@ export namespace Prisma {
 
 
   /**
-   * Count Type PostCountOutputType
+   * Count Type ArticleCountOutputType
    */
 
-  export type PostCountOutputType = {
+  export type ArticleCountOutputType = {
+    variations: number
+    drafts: number
+    tags: number
     media: number
-    postTags: number
   }
 
-  export type PostCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    media?: boolean | PostCountOutputTypeCountMediaArgs
-    postTags?: boolean | PostCountOutputTypeCountPostTagsArgs
+  export type ArticleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    variations?: boolean | ArticleCountOutputTypeCountVariationsArgs
+    drafts?: boolean | ArticleCountOutputTypeCountDraftsArgs
+    tags?: boolean | ArticleCountOutputTypeCountTagsArgs
+    media?: boolean | ArticleCountOutputTypeCountMediaArgs
   }
 
   // Custom InputTypes
   /**
-   * PostCountOutputType without action
+   * ArticleCountOutputType without action
    */
-  export type PostCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PostCountOutputType
+     * Select specific fields to fetch from the ArticleCountOutputType
      */
-    select?: PostCountOutputTypeSelect<ExtArgs> | null
+    select?: ArticleCountOutputTypeSelect<ExtArgs> | null
   }
 
   /**
-   * PostCountOutputType without action
+   * ArticleCountOutputType without action
    */
-  export type PostCountOutputTypeCountMediaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleCountOutputTypeCountVariationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleVariationsWhereInput
+  }
+
+  /**
+   * ArticleCountOutputType without action
+   */
+  export type ArticleCountOutputTypeCountDraftsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleDraftsWhereInput
+  }
+
+  /**
+   * ArticleCountOutputType without action
+   */
+  export type ArticleCountOutputTypeCountTagsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleTagWhereInput
+  }
+
+  /**
+   * ArticleCountOutputType without action
+   */
+  export type ArticleCountOutputTypeCountMediaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MediaWhereInput
   }
 
+
   /**
-   * PostCountOutputType without action
+   * Count Type ArticleVariationsCountOutputType
    */
-  export type PostCountOutputTypeCountPostTagsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PostTagWhereInput
+
+  export type ArticleVariationsCountOutputType = {
+    drafts: number
+  }
+
+  export type ArticleVariationsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    drafts?: boolean | ArticleVariationsCountOutputTypeCountDraftsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ArticleVariationsCountOutputType without action
+   */
+  export type ArticleVariationsCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariationsCountOutputType
+     */
+    select?: ArticleVariationsCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ArticleVariationsCountOutputType without action
+   */
+  export type ArticleVariationsCountOutputTypeCountDraftsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleDraftsWhereInput
   }
 
 
@@ -1361,11 +1592,11 @@ export namespace Prisma {
    */
 
   export type TagCountOutputType = {
-    postTags: number
+    articles: number
   }
 
   export type TagCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    postTags?: boolean | TagCountOutputTypeCountPostTagsArgs
+    articles?: boolean | TagCountOutputTypeCountArticlesArgs
   }
 
   // Custom InputTypes
@@ -1382,8 +1613,8 @@ export namespace Prisma {
   /**
    * TagCountOutputType without action
    */
-  export type TagCountOutputTypeCountPostTagsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PostTagWhereInput
+  export type TagCountOutputTypeCountArticlesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleTagWhereInput
   }
 
 
@@ -1392,479 +1623,367 @@ export namespace Prisma {
    */
 
   /**
-   * Model Post
+   * Model Article
    */
 
-  export type AggregatePost = {
-    _count: PostCountAggregateOutputType | null
-    _avg: PostAvgAggregateOutputType | null
-    _sum: PostSumAggregateOutputType | null
-    _min: PostMinAggregateOutputType | null
-    _max: PostMaxAggregateOutputType | null
+  export type AggregateArticle = {
+    _count: ArticleCountAggregateOutputType | null
+    _min: ArticleMinAggregateOutputType | null
+    _max: ArticleMaxAggregateOutputType | null
   }
 
-  export type PostAvgAggregateOutputType = {
-    views: number | null
-  }
-
-  export type PostSumAggregateOutputType = {
-    views: number | null
-  }
-
-  export type PostMinAggregateOutputType = {
+  export type ArticleMinAggregateOutputType = {
     id: string | null
-    title: string | null
-    description: string | null
-    post: string | null
-    category: string | null
-    draftedBy: string | null
-    ownedBy: string | null
-    publishedOn: Date | null
-    createdOn: Date | null
-    updatedOn: Date | null
-    coverImage: string | null
-    imageHint: string | null
-    views: number | null
+    accountId: string | null
+    featuredImage: string | null
+    originalLanguage: string | null
+    status: string | null
+    lastUpdated: Date | null
   }
 
-  export type PostMaxAggregateOutputType = {
+  export type ArticleMaxAggregateOutputType = {
     id: string | null
-    title: string | null
-    description: string | null
-    post: string | null
-    category: string | null
-    draftedBy: string | null
-    ownedBy: string | null
-    publishedOn: Date | null
-    createdOn: Date | null
-    updatedOn: Date | null
-    coverImage: string | null
-    imageHint: string | null
-    views: number | null
+    accountId: string | null
+    featuredImage: string | null
+    originalLanguage: string | null
+    status: string | null
+    lastUpdated: Date | null
   }
 
-  export type PostCountAggregateOutputType = {
+  export type ArticleCountAggregateOutputType = {
     id: number
-    title: number
-    description: number
-    post: number
-    category: number
-    draftedBy: number
-    ownedBy: number
-    publishedOn: number
-    createdOn: number
-    updatedOn: number
-    coverImage: number
-    imageHint: number
-    views: number
+    accountId: number
+    featuredImage: number
+    originalLanguage: number
+    status: number
+    lastUpdated: number
     _all: number
   }
 
 
-  export type PostAvgAggregateInputType = {
-    views?: true
-  }
-
-  export type PostSumAggregateInputType = {
-    views?: true
-  }
-
-  export type PostMinAggregateInputType = {
+  export type ArticleMinAggregateInputType = {
     id?: true
-    title?: true
-    description?: true
-    post?: true
-    category?: true
-    draftedBy?: true
-    ownedBy?: true
-    publishedOn?: true
-    createdOn?: true
-    updatedOn?: true
-    coverImage?: true
-    imageHint?: true
-    views?: true
+    accountId?: true
+    featuredImage?: true
+    originalLanguage?: true
+    status?: true
+    lastUpdated?: true
   }
 
-  export type PostMaxAggregateInputType = {
+  export type ArticleMaxAggregateInputType = {
     id?: true
-    title?: true
-    description?: true
-    post?: true
-    category?: true
-    draftedBy?: true
-    ownedBy?: true
-    publishedOn?: true
-    createdOn?: true
-    updatedOn?: true
-    coverImage?: true
-    imageHint?: true
-    views?: true
+    accountId?: true
+    featuredImage?: true
+    originalLanguage?: true
+    status?: true
+    lastUpdated?: true
   }
 
-  export type PostCountAggregateInputType = {
+  export type ArticleCountAggregateInputType = {
     id?: true
-    title?: true
-    description?: true
-    post?: true
-    category?: true
-    draftedBy?: true
-    ownedBy?: true
-    publishedOn?: true
-    createdOn?: true
-    updatedOn?: true
-    coverImage?: true
-    imageHint?: true
-    views?: true
+    accountId?: true
+    featuredImage?: true
+    originalLanguage?: true
+    status?: true
+    lastUpdated?: true
     _all?: true
   }
 
-  export type PostAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Post to aggregate.
+     * Filter which Article to aggregate.
      */
-    where?: PostWhereInput
+    where?: ArticleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Posts to fetch.
+     * Determine the order of Articles to fetch.
      */
-    orderBy?: PostOrderByWithRelationInput | PostOrderByWithRelationInput[]
+    orderBy?: ArticleOrderByWithRelationInput | ArticleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: PostWhereUniqueInput
+    cursor?: ArticleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Posts from the position of the cursor.
+     * Take `±n` Articles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Posts.
+     * Skip the first `n` Articles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned Posts
+     * Count returned Articles
     **/
-    _count?: true | PostCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: PostAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: PostSumAggregateInputType
+    _count?: true | ArticleCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: PostMinAggregateInputType
+    _min?: ArticleMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: PostMaxAggregateInputType
+    _max?: ArticleMaxAggregateInputType
   }
 
-  export type GetPostAggregateType<T extends PostAggregateArgs> = {
-        [P in keyof T & keyof AggregatePost]: P extends '_count' | 'count'
+  export type GetArticleAggregateType<T extends ArticleAggregateArgs> = {
+        [P in keyof T & keyof AggregateArticle]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregatePost[P]>
-      : GetScalarType<T[P], AggregatePost[P]>
+        : GetScalarType<T[P], AggregateArticle[P]>
+      : GetScalarType<T[P], AggregateArticle[P]>
   }
 
 
 
 
-  export type PostGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PostWhereInput
-    orderBy?: PostOrderByWithAggregationInput | PostOrderByWithAggregationInput[]
-    by: PostScalarFieldEnum[] | PostScalarFieldEnum
-    having?: PostScalarWhereWithAggregatesInput
+  export type ArticleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleWhereInput
+    orderBy?: ArticleOrderByWithAggregationInput | ArticleOrderByWithAggregationInput[]
+    by: ArticleScalarFieldEnum[] | ArticleScalarFieldEnum
+    having?: ArticleScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: PostCountAggregateInputType | true
-    _avg?: PostAvgAggregateInputType
-    _sum?: PostSumAggregateInputType
-    _min?: PostMinAggregateInputType
-    _max?: PostMaxAggregateInputType
+    _count?: ArticleCountAggregateInputType | true
+    _min?: ArticleMinAggregateInputType
+    _max?: ArticleMaxAggregateInputType
   }
 
-  export type PostGroupByOutputType = {
+  export type ArticleGroupByOutputType = {
     id: string
-    title: string
-    description: string
-    post: string
-    category: string
-    draftedBy: string
-    ownedBy: string
-    publishedOn: Date | null
-    createdOn: Date
-    updatedOn: Date
-    coverImage: string | null
-    imageHint: string | null
-    views: number
-    _count: PostCountAggregateOutputType | null
-    _avg: PostAvgAggregateOutputType | null
-    _sum: PostSumAggregateOutputType | null
-    _min: PostMinAggregateOutputType | null
-    _max: PostMaxAggregateOutputType | null
+    accountId: string
+    featuredImage: string | null
+    originalLanguage: string
+    status: string
+    lastUpdated: Date
+    _count: ArticleCountAggregateOutputType | null
+    _min: ArticleMinAggregateOutputType | null
+    _max: ArticleMaxAggregateOutputType | null
   }
 
-  type GetPostGroupByPayload<T extends PostGroupByArgs> = Prisma.PrismaPromise<
+  type GetArticleGroupByPayload<T extends ArticleGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<PostGroupByOutputType, T['by']> &
+      PickEnumerable<ArticleGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof PostGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof ArticleGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], PostGroupByOutputType[P]>
-            : GetScalarType<T[P], PostGroupByOutputType[P]>
+              : GetScalarType<T[P], ArticleGroupByOutputType[P]>
+            : GetScalarType<T[P], ArticleGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type PostSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type ArticleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    title?: boolean
-    description?: boolean
-    post?: boolean
-    category?: boolean
-    draftedBy?: boolean
-    ownedBy?: boolean
-    publishedOn?: boolean
-    createdOn?: boolean
-    updatedOn?: boolean
-    coverImage?: boolean
-    imageHint?: boolean
-    views?: boolean
-    media?: boolean | Post$mediaArgs<ExtArgs>
-    postTags?: boolean | Post$postTagsArgs<ExtArgs>
-    _count?: boolean | PostCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["post"]>
+    accountId?: boolean
+    featuredImage?: boolean
+    originalLanguage?: boolean
+    status?: boolean
+    lastUpdated?: boolean
+    variations?: boolean | Article$variationsArgs<ExtArgs>
+    drafts?: boolean | Article$draftsArgs<ExtArgs>
+    tags?: boolean | Article$tagsArgs<ExtArgs>
+    media?: boolean | Article$mediaArgs<ExtArgs>
+    _count?: boolean | ArticleCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["article"]>
 
-  export type PostSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type ArticleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    title?: boolean
-    description?: boolean
-    post?: boolean
-    category?: boolean
-    draftedBy?: boolean
-    ownedBy?: boolean
-    publishedOn?: boolean
-    createdOn?: boolean
-    updatedOn?: boolean
-    coverImage?: boolean
-    imageHint?: boolean
-    views?: boolean
-  }, ExtArgs["result"]["post"]>
+    accountId?: boolean
+    featuredImage?: boolean
+    originalLanguage?: boolean
+    status?: boolean
+    lastUpdated?: boolean
+  }, ExtArgs["result"]["article"]>
 
-  export type PostSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type ArticleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    title?: boolean
-    description?: boolean
-    post?: boolean
-    category?: boolean
-    draftedBy?: boolean
-    ownedBy?: boolean
-    publishedOn?: boolean
-    createdOn?: boolean
-    updatedOn?: boolean
-    coverImage?: boolean
-    imageHint?: boolean
-    views?: boolean
-  }, ExtArgs["result"]["post"]>
+    accountId?: boolean
+    featuredImage?: boolean
+    originalLanguage?: boolean
+    status?: boolean
+    lastUpdated?: boolean
+  }, ExtArgs["result"]["article"]>
 
-  export type PostSelectScalar = {
+  export type ArticleSelectScalar = {
     id?: boolean
-    title?: boolean
-    description?: boolean
-    post?: boolean
-    category?: boolean
-    draftedBy?: boolean
-    ownedBy?: boolean
-    publishedOn?: boolean
-    createdOn?: boolean
-    updatedOn?: boolean
-    coverImage?: boolean
-    imageHint?: boolean
-    views?: boolean
+    accountId?: boolean
+    featuredImage?: boolean
+    originalLanguage?: boolean
+    status?: boolean
+    lastUpdated?: boolean
   }
 
-  export type PostOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "post" | "category" | "draftedBy" | "ownedBy" | "publishedOn" | "createdOn" | "updatedOn" | "coverImage" | "imageHint" | "views", ExtArgs["result"]["post"]>
-  export type PostInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    media?: boolean | Post$mediaArgs<ExtArgs>
-    postTags?: boolean | Post$postTagsArgs<ExtArgs>
-    _count?: boolean | PostCountOutputTypeDefaultArgs<ExtArgs>
+  export type ArticleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "featuredImage" | "originalLanguage" | "status" | "lastUpdated", ExtArgs["result"]["article"]>
+  export type ArticleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    variations?: boolean | Article$variationsArgs<ExtArgs>
+    drafts?: boolean | Article$draftsArgs<ExtArgs>
+    tags?: boolean | Article$tagsArgs<ExtArgs>
+    media?: boolean | Article$mediaArgs<ExtArgs>
+    _count?: boolean | ArticleCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type PostIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type PostIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ArticleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ArticleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
-  export type $PostPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Post"
+  export type $ArticlePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Article"
     objects: {
+      variations: Prisma.$ArticleVariationsPayload<ExtArgs>[]
+      drafts: Prisma.$ArticleDraftsPayload<ExtArgs>[]
+      tags: Prisma.$ArticleTagPayload<ExtArgs>[]
       media: Prisma.$MediaPayload<ExtArgs>[]
-      postTags: Prisma.$PostTagPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      title: string
-      description: string
-      post: string
-      category: string
-      draftedBy: string
-      ownedBy: string
-      publishedOn: Date | null
-      createdOn: Date
-      updatedOn: Date
-      coverImage: string | null
-      imageHint: string | null
-      views: number
-    }, ExtArgs["result"]["post"]>
+      accountId: string
+      featuredImage: string | null
+      originalLanguage: string
+      status: string
+      lastUpdated: Date
+    }, ExtArgs["result"]["article"]>
     composites: {}
   }
 
-  type PostGetPayload<S extends boolean | null | undefined | PostDefaultArgs> = $Result.GetResult<Prisma.$PostPayload, S>
+  type ArticleGetPayload<S extends boolean | null | undefined | ArticleDefaultArgs> = $Result.GetResult<Prisma.$ArticlePayload, S>
 
-  type PostCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<PostFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: PostCountAggregateInputType | true
+  type ArticleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ArticleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ArticleCountAggregateInputType | true
     }
 
-  export interface PostDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Post'], meta: { name: 'Post' } }
+  export interface ArticleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Article'], meta: { name: 'Article' } }
     /**
-     * Find zero or one Post that matches the filter.
-     * @param {PostFindUniqueArgs} args - Arguments to find a Post
+     * Find zero or one Article that matches the filter.
+     * @param {ArticleFindUniqueArgs} args - Arguments to find a Article
      * @example
-     * // Get one Post
-     * const post = await prisma.post.findUnique({
+     * // Get one Article
+     * const article = await prisma.article.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends PostFindUniqueArgs>(args: SelectSubset<T, PostFindUniqueArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends ArticleFindUniqueArgs>(args: SelectSubset<T, ArticleFindUniqueArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Post that matches the filter or throw an error with `error.code='P2025'`
+     * Find one Article that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {PostFindUniqueOrThrowArgs} args - Arguments to find a Post
+     * @param {ArticleFindUniqueOrThrowArgs} args - Arguments to find a Article
      * @example
-     * // Get one Post
-     * const post = await prisma.post.findUniqueOrThrow({
+     * // Get one Article
+     * const article = await prisma.article.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends PostFindUniqueOrThrowArgs>(args: SelectSubset<T, PostFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends ArticleFindUniqueOrThrowArgs>(args: SelectSubset<T, ArticleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Post that matches the filter.
+     * Find the first Article that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostFindFirstArgs} args - Arguments to find a Post
+     * @param {ArticleFindFirstArgs} args - Arguments to find a Article
      * @example
-     * // Get one Post
-     * const post = await prisma.post.findFirst({
+     * // Get one Article
+     * const article = await prisma.article.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends PostFindFirstArgs>(args?: SelectSubset<T, PostFindFirstArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends ArticleFindFirstArgs>(args?: SelectSubset<T, ArticleFindFirstArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Post that matches the filter or
+     * Find the first Article that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostFindFirstOrThrowArgs} args - Arguments to find a Post
+     * @param {ArticleFindFirstOrThrowArgs} args - Arguments to find a Article
      * @example
-     * // Get one Post
-     * const post = await prisma.post.findFirstOrThrow({
+     * // Get one Article
+     * const article = await prisma.article.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends PostFindFirstOrThrowArgs>(args?: SelectSubset<T, PostFindFirstOrThrowArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends ArticleFindFirstOrThrowArgs>(args?: SelectSubset<T, ArticleFindFirstOrThrowArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more Posts that matches the filter.
+     * Find zero or more Articles that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {ArticleFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all Posts
-     * const posts = await prisma.post.findMany()
+     * // Get all Articles
+     * const articles = await prisma.article.findMany()
      * 
-     * // Get first 10 Posts
-     * const posts = await prisma.post.findMany({ take: 10 })
+     * // Get first 10 Articles
+     * const articles = await prisma.article.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const postWithIdOnly = await prisma.post.findMany({ select: { id: true } })
+     * const articleWithIdOnly = await prisma.article.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends PostFindManyArgs>(args?: SelectSubset<T, PostFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends ArticleFindManyArgs>(args?: SelectSubset<T, ArticleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a Post.
-     * @param {PostCreateArgs} args - Arguments to create a Post.
+     * Create a Article.
+     * @param {ArticleCreateArgs} args - Arguments to create a Article.
      * @example
-     * // Create one Post
-     * const Post = await prisma.post.create({
+     * // Create one Article
+     * const Article = await prisma.article.create({
      *   data: {
-     *     // ... data to create a Post
+     *     // ... data to create a Article
      *   }
      * })
      * 
      */
-    create<T extends PostCreateArgs>(args: SelectSubset<T, PostCreateArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends ArticleCreateArgs>(args: SelectSubset<T, ArticleCreateArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many Posts.
-     * @param {PostCreateManyArgs} args - Arguments to create many Posts.
+     * Create many Articles.
+     * @param {ArticleCreateManyArgs} args - Arguments to create many Articles.
      * @example
-     * // Create many Posts
-     * const post = await prisma.post.createMany({
+     * // Create many Articles
+     * const article = await prisma.article.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends PostCreateManyArgs>(args?: SelectSubset<T, PostCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends ArticleCreateManyArgs>(args?: SelectSubset<T, ArticleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many Posts and returns the data saved in the database.
-     * @param {PostCreateManyAndReturnArgs} args - Arguments to create many Posts.
+     * Create many Articles and returns the data saved in the database.
+     * @param {ArticleCreateManyAndReturnArgs} args - Arguments to create many Articles.
      * @example
-     * // Create many Posts
-     * const post = await prisma.post.createManyAndReturn({
+     * // Create many Articles
+     * const article = await prisma.article.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many Posts and only return the `id`
-     * const postWithIdOnly = await prisma.post.createManyAndReturn({
+     * // Create many Articles and only return the `id`
+     * const articleWithIdOnly = await prisma.article.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -1874,28 +1993,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends PostCreateManyAndReturnArgs>(args?: SelectSubset<T, PostCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends ArticleCreateManyAndReturnArgs>(args?: SelectSubset<T, ArticleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a Post.
-     * @param {PostDeleteArgs} args - Arguments to delete one Post.
+     * Delete a Article.
+     * @param {ArticleDeleteArgs} args - Arguments to delete one Article.
      * @example
-     * // Delete one Post
-     * const Post = await prisma.post.delete({
+     * // Delete one Article
+     * const Article = await prisma.article.delete({
      *   where: {
-     *     // ... filter to delete one Post
+     *     // ... filter to delete one Article
      *   }
      * })
      * 
      */
-    delete<T extends PostDeleteArgs>(args: SelectSubset<T, PostDeleteArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends ArticleDeleteArgs>(args: SelectSubset<T, ArticleDeleteArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one Post.
-     * @param {PostUpdateArgs} args - Arguments to update one Post.
+     * Update one Article.
+     * @param {ArticleUpdateArgs} args - Arguments to update one Article.
      * @example
-     * // Update one Post
-     * const post = await prisma.post.update({
+     * // Update one Article
+     * const article = await prisma.article.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -1905,30 +2024,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends PostUpdateArgs>(args: SelectSubset<T, PostUpdateArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends ArticleUpdateArgs>(args: SelectSubset<T, ArticleUpdateArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more Posts.
-     * @param {PostDeleteManyArgs} args - Arguments to filter Posts to delete.
+     * Delete zero or more Articles.
+     * @param {ArticleDeleteManyArgs} args - Arguments to filter Articles to delete.
      * @example
-     * // Delete a few Posts
-     * const { count } = await prisma.post.deleteMany({
+     * // Delete a few Articles
+     * const { count } = await prisma.article.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends PostDeleteManyArgs>(args?: SelectSubset<T, PostDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends ArticleDeleteManyArgs>(args?: SelectSubset<T, ArticleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Posts.
+     * Update zero or more Articles.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {ArticleUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many Posts
-     * const post = await prisma.post.updateMany({
+     * // Update many Articles
+     * const article = await prisma.article.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -1938,14 +2057,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends PostUpdateManyArgs>(args: SelectSubset<T, PostUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends ArticleUpdateManyArgs>(args: SelectSubset<T, ArticleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Posts and returns the data updated in the database.
-     * @param {PostUpdateManyAndReturnArgs} args - Arguments to update many Posts.
+     * Update zero or more Articles and returns the data updated in the database.
+     * @param {ArticleUpdateManyAndReturnArgs} args - Arguments to update many Articles.
      * @example
-     * // Update many Posts
-     * const post = await prisma.post.updateManyAndReturn({
+     * // Update many Articles
+     * const article = await prisma.article.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -1954,8 +2073,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Posts and only return the `id`
-     * const postWithIdOnly = await prisma.post.updateManyAndReturn({
+     * // Update zero or more Articles and only return the `id`
+     * const articleWithIdOnly = await prisma.article.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -1968,56 +2087,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends PostUpdateManyAndReturnArgs>(args: SelectSubset<T, PostUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends ArticleUpdateManyAndReturnArgs>(args: SelectSubset<T, ArticleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one Post.
-     * @param {PostUpsertArgs} args - Arguments to update or create a Post.
+     * Create or update one Article.
+     * @param {ArticleUpsertArgs} args - Arguments to update or create a Article.
      * @example
-     * // Update or create a Post
-     * const post = await prisma.post.upsert({
+     * // Update or create a Article
+     * const article = await prisma.article.upsert({
      *   create: {
-     *     // ... data to create a Post
+     *     // ... data to create a Article
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the Post we want to update
+     *     // ... the filter for the Article we want to update
      *   }
      * })
      */
-    upsert<T extends PostUpsertArgs>(args: SelectSubset<T, PostUpsertArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends ArticleUpsertArgs>(args: SelectSubset<T, ArticleUpsertArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of Posts.
+     * Count the number of Articles.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostCountArgs} args - Arguments to filter Posts to count.
+     * @param {ArticleCountArgs} args - Arguments to filter Articles to count.
      * @example
-     * // Count the number of Posts
-     * const count = await prisma.post.count({
+     * // Count the number of Articles
+     * const count = await prisma.article.count({
      *   where: {
-     *     // ... the filter for the Posts we want to count
+     *     // ... the filter for the Articles we want to count
      *   }
      * })
     **/
-    count<T extends PostCountArgs>(
-      args?: Subset<T, PostCountArgs>,
+    count<T extends ArticleCountArgs>(
+      args?: Subset<T, ArticleCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], PostCountAggregateOutputType>
+          : GetScalarType<T['select'], ArticleCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a Post.
+     * Allows you to perform aggregations operations on a Article.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {ArticleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -2037,13 +2156,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends PostAggregateArgs>(args: Subset<T, PostAggregateArgs>): Prisma.PrismaPromise<GetPostAggregateType<T>>
+    aggregate<T extends ArticleAggregateArgs>(args: Subset<T, ArticleAggregateArgs>): Prisma.PrismaPromise<GetArticleAggregateType<T>>
 
     /**
-     * Group by Post.
+     * Group by Article.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostGroupByArgs} args - Group by arguments.
+     * @param {ArticleGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -2058,14 +2177,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends PostGroupByArgs,
+      T extends ArticleGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: PostGroupByArgs['orderBy'] }
-        : { orderBy?: PostGroupByArgs['orderBy'] },
+        ? { orderBy: ArticleGroupByArgs['orderBy'] }
+        : { orderBy?: ArticleGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -2114,23 +2233,25 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, PostGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPostGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, ArticleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetArticleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the Post model
+   * Fields of the Article model
    */
-  readonly fields: PostFieldRefs;
+  readonly fields: ArticleFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for Post.
+   * The delegate class that acts as a "Promise-like" for Article.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__PostClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ArticleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    media<T extends Post$mediaArgs<ExtArgs> = {}>(args?: Subset<T, Post$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    postTags<T extends Post$postTagsArgs<ExtArgs> = {}>(args?: Subset<T, Post$postTagsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    variations<T extends Article$variationsArgs<ExtArgs> = {}>(args?: Subset<T, Article$variationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    drafts<T extends Article$draftsArgs<ExtArgs> = {}>(args?: Subset<T, Article$draftsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tags<T extends Article$tagsArgs<ExtArgs> = {}>(args?: Subset<T, Article$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    media<T extends Article$mediaArgs<ExtArgs> = {}>(args?: Subset<T, Article$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2157,418 +2278,483 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the Post model
+   * Fields of the Article model
    */
-  interface PostFieldRefs {
-    readonly id: FieldRef<"Post", 'String'>
-    readonly title: FieldRef<"Post", 'String'>
-    readonly description: FieldRef<"Post", 'String'>
-    readonly post: FieldRef<"Post", 'String'>
-    readonly category: FieldRef<"Post", 'String'>
-    readonly draftedBy: FieldRef<"Post", 'String'>
-    readonly ownedBy: FieldRef<"Post", 'String'>
-    readonly publishedOn: FieldRef<"Post", 'DateTime'>
-    readonly createdOn: FieldRef<"Post", 'DateTime'>
-    readonly updatedOn: FieldRef<"Post", 'DateTime'>
-    readonly coverImage: FieldRef<"Post", 'String'>
-    readonly imageHint: FieldRef<"Post", 'String'>
-    readonly views: FieldRef<"Post", 'Int'>
+  interface ArticleFieldRefs {
+    readonly id: FieldRef<"Article", 'String'>
+    readonly accountId: FieldRef<"Article", 'String'>
+    readonly featuredImage: FieldRef<"Article", 'String'>
+    readonly originalLanguage: FieldRef<"Article", 'String'>
+    readonly status: FieldRef<"Article", 'String'>
+    readonly lastUpdated: FieldRef<"Article", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * Post findUnique
+   * Article findUnique
    */
-  export type PostFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Article
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: ArticleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Article
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: ArticleInclude<ExtArgs> | null
     /**
-     * Filter, which Post to fetch.
+     * Filter, which Article to fetch.
      */
-    where: PostWhereUniqueInput
+    where: ArticleWhereUniqueInput
   }
 
   /**
-   * Post findUniqueOrThrow
+   * Article findUniqueOrThrow
    */
-  export type PostFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Article
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: ArticleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Article
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: ArticleInclude<ExtArgs> | null
     /**
-     * Filter, which Post to fetch.
+     * Filter, which Article to fetch.
      */
-    where: PostWhereUniqueInput
+    where: ArticleWhereUniqueInput
   }
 
   /**
-   * Post findFirst
+   * Article findFirst
    */
-  export type PostFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Article
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: ArticleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Article
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: ArticleInclude<ExtArgs> | null
     /**
-     * Filter, which Post to fetch.
+     * Filter, which Article to fetch.
      */
-    where?: PostWhereInput
+    where?: ArticleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Posts to fetch.
+     * Determine the order of Articles to fetch.
      */
-    orderBy?: PostOrderByWithRelationInput | PostOrderByWithRelationInput[]
+    orderBy?: ArticleOrderByWithRelationInput | ArticleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Posts.
+     * Sets the position for searching for Articles.
      */
-    cursor?: PostWhereUniqueInput
+    cursor?: ArticleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Posts from the position of the cursor.
+     * Take `±n` Articles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Posts.
+     * Skip the first `n` Articles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Posts.
+     * Filter by unique combinations of Articles.
      */
-    distinct?: PostScalarFieldEnum | PostScalarFieldEnum[]
+    distinct?: ArticleScalarFieldEnum | ArticleScalarFieldEnum[]
   }
 
   /**
-   * Post findFirstOrThrow
+   * Article findFirstOrThrow
    */
-  export type PostFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Article
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: ArticleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Article
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: ArticleInclude<ExtArgs> | null
     /**
-     * Filter, which Post to fetch.
+     * Filter, which Article to fetch.
      */
-    where?: PostWhereInput
+    where?: ArticleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Posts to fetch.
+     * Determine the order of Articles to fetch.
      */
-    orderBy?: PostOrderByWithRelationInput | PostOrderByWithRelationInput[]
+    orderBy?: ArticleOrderByWithRelationInput | ArticleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Posts.
+     * Sets the position for searching for Articles.
      */
-    cursor?: PostWhereUniqueInput
+    cursor?: ArticleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Posts from the position of the cursor.
+     * Take `±n` Articles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Posts.
+     * Skip the first `n` Articles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Posts.
+     * Filter by unique combinations of Articles.
      */
-    distinct?: PostScalarFieldEnum | PostScalarFieldEnum[]
+    distinct?: ArticleScalarFieldEnum | ArticleScalarFieldEnum[]
   }
 
   /**
-   * Post findMany
+   * Article findMany
    */
-  export type PostFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Article
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: ArticleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Article
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: ArticleInclude<ExtArgs> | null
     /**
-     * Filter, which Posts to fetch.
+     * Filter, which Articles to fetch.
      */
-    where?: PostWhereInput
+    where?: ArticleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Posts to fetch.
+     * Determine the order of Articles to fetch.
      */
-    orderBy?: PostOrderByWithRelationInput | PostOrderByWithRelationInput[]
+    orderBy?: ArticleOrderByWithRelationInput | ArticleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing Posts.
+     * Sets the position for listing Articles.
      */
-    cursor?: PostWhereUniqueInput
+    cursor?: ArticleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Posts from the position of the cursor.
+     * Take `±n` Articles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Posts.
+     * Skip the first `n` Articles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Posts.
+     * Filter by unique combinations of Articles.
      */
-    distinct?: PostScalarFieldEnum | PostScalarFieldEnum[]
+    distinct?: ArticleScalarFieldEnum | ArticleScalarFieldEnum[]
   }
 
   /**
-   * Post create
+   * Article create
    */
-  export type PostCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Article
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: ArticleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Article
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: ArticleInclude<ExtArgs> | null
     /**
-     * The data needed to create a Post.
+     * The data needed to create a Article.
      */
-    data: XOR<PostCreateInput, PostUncheckedCreateInput>
+    data: XOR<ArticleCreateInput, ArticleUncheckedCreateInput>
   }
 
   /**
-   * Post createMany
+   * Article createMany
    */
-  export type PostCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many Posts.
+     * The data used to create many Articles.
      */
-    data: PostCreateManyInput | PostCreateManyInput[]
+    data: ArticleCreateManyInput | ArticleCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * Post createManyAndReturn
+   * Article createManyAndReturn
    */
-  export type PostCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Article
      */
-    select?: PostSelectCreateManyAndReturn<ExtArgs> | null
+    select?: ArticleSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Article
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
-     * The data used to create many Posts.
+     * The data used to create many Articles.
      */
-    data: PostCreateManyInput | PostCreateManyInput[]
+    data: ArticleCreateManyInput | ArticleCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * Post update
+   * Article update
    */
-  export type PostUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Article
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: ArticleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Article
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: ArticleInclude<ExtArgs> | null
     /**
-     * The data needed to update a Post.
+     * The data needed to update a Article.
      */
-    data: XOR<PostUpdateInput, PostUncheckedUpdateInput>
+    data: XOR<ArticleUpdateInput, ArticleUncheckedUpdateInput>
     /**
-     * Choose, which Post to update.
+     * Choose, which Article to update.
      */
-    where: PostWhereUniqueInput
+    where: ArticleWhereUniqueInput
   }
 
   /**
-   * Post updateMany
+   * Article updateMany
    */
-  export type PostUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update Posts.
+     * The data used to update Articles.
      */
-    data: XOR<PostUpdateManyMutationInput, PostUncheckedUpdateManyInput>
+    data: XOR<ArticleUpdateManyMutationInput, ArticleUncheckedUpdateManyInput>
     /**
-     * Filter which Posts to update
+     * Filter which Articles to update
      */
-    where?: PostWhereInput
+    where?: ArticleWhereInput
     /**
-     * Limit how many Posts to update.
+     * Limit how many Articles to update.
      */
     limit?: number
   }
 
   /**
-   * Post updateManyAndReturn
+   * Article updateManyAndReturn
    */
-  export type PostUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Article
      */
-    select?: PostSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: ArticleSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Article
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
-     * The data used to update Posts.
+     * The data used to update Articles.
      */
-    data: XOR<PostUpdateManyMutationInput, PostUncheckedUpdateManyInput>
+    data: XOR<ArticleUpdateManyMutationInput, ArticleUncheckedUpdateManyInput>
     /**
-     * Filter which Posts to update
+     * Filter which Articles to update
      */
-    where?: PostWhereInput
+    where?: ArticleWhereInput
     /**
-     * Limit how many Posts to update.
+     * Limit how many Articles to update.
      */
     limit?: number
   }
 
   /**
-   * Post upsert
+   * Article upsert
    */
-  export type PostUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Article
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: ArticleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Article
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: ArticleInclude<ExtArgs> | null
     /**
-     * The filter to search for the Post to update in case it exists.
+     * The filter to search for the Article to update in case it exists.
      */
-    where: PostWhereUniqueInput
+    where: ArticleWhereUniqueInput
     /**
-     * In case the Post found by the `where` argument doesn't exist, create a new Post with this data.
+     * In case the Article found by the `where` argument doesn't exist, create a new Article with this data.
      */
-    create: XOR<PostCreateInput, PostUncheckedCreateInput>
+    create: XOR<ArticleCreateInput, ArticleUncheckedCreateInput>
     /**
-     * In case the Post was found with the provided `where` argument, update it with this data.
+     * In case the Article was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<PostUpdateInput, PostUncheckedUpdateInput>
+    update: XOR<ArticleUpdateInput, ArticleUncheckedUpdateInput>
   }
 
   /**
-   * Post delete
+   * Article delete
    */
-  export type PostDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Article
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: ArticleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Article
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: ArticleInclude<ExtArgs> | null
     /**
-     * Filter which Post to delete.
+     * Filter which Article to delete.
      */
-    where: PostWhereUniqueInput
+    where: ArticleWhereUniqueInput
   }
 
   /**
-   * Post deleteMany
+   * Article deleteMany
    */
-  export type PostDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Posts to delete
+     * Filter which Articles to delete
      */
-    where?: PostWhereInput
+    where?: ArticleWhereInput
     /**
-     * Limit how many Posts to delete.
+     * Limit how many Articles to delete.
      */
     limit?: number
   }
 
   /**
-   * Post.media
+   * Article.variations
    */
-  export type Post$mediaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Article$variationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsInclude<ExtArgs> | null
+    where?: ArticleVariationsWhereInput
+    orderBy?: ArticleVariationsOrderByWithRelationInput | ArticleVariationsOrderByWithRelationInput[]
+    cursor?: ArticleVariationsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleVariationsScalarFieldEnum | ArticleVariationsScalarFieldEnum[]
+  }
+
+  /**
+   * Article.drafts
+   */
+  export type Article$draftsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+    where?: ArticleDraftsWhereInput
+    orderBy?: ArticleDraftsOrderByWithRelationInput | ArticleDraftsOrderByWithRelationInput[]
+    cursor?: ArticleDraftsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleDraftsScalarFieldEnum | ArticleDraftsScalarFieldEnum[]
+  }
+
+  /**
+   * Article.tags
+   */
+  export type Article$tagsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagInclude<ExtArgs> | null
+    where?: ArticleTagWhereInput
+    orderBy?: ArticleTagOrderByWithRelationInput | ArticleTagOrderByWithRelationInput[]
+    cursor?: ArticleTagWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleTagScalarFieldEnum | ArticleTagScalarFieldEnum[]
+  }
+
+  /**
+   * Article.media
+   */
+  export type Article$mediaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Media
      */
@@ -2590,45 +2776,3411 @@ export namespace Prisma {
   }
 
   /**
-   * Post.postTags
+   * Article without action
    */
-  export type Post$postTagsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ArticleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PostTag
+     * Select specific fields to fetch from the Article
      */
-    select?: PostTagSelect<ExtArgs> | null
+    select?: ArticleSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PostTag
+     * Omit specific fields from the Article
      */
-    omit?: PostTagOmit<ExtArgs> | null
+    omit?: ArticleOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostTagInclude<ExtArgs> | null
-    where?: PostTagWhereInput
-    orderBy?: PostTagOrderByWithRelationInput | PostTagOrderByWithRelationInput[]
-    cursor?: PostTagWhereUniqueInput
+    include?: ArticleInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ArticleVariations
+   */
+
+  export type AggregateArticleVariations = {
+    _count: ArticleVariationsCountAggregateOutputType | null
+    _min: ArticleVariationsMinAggregateOutputType | null
+    _max: ArticleVariationsMaxAggregateOutputType | null
+  }
+
+  export type ArticleVariationsMinAggregateOutputType = {
+    id: string | null
+    articleId: string | null
+    language: string | null
+    title: string | null
+    slug: string | null
+    excerpt: string | null
+    summary: string | null
+    content: string | null
+    status: string | null
+    publishedOn: Date | null
+    lastUpdated: Date | null
+  }
+
+  export type ArticleVariationsMaxAggregateOutputType = {
+    id: string | null
+    articleId: string | null
+    language: string | null
+    title: string | null
+    slug: string | null
+    excerpt: string | null
+    summary: string | null
+    content: string | null
+    status: string | null
+    publishedOn: Date | null
+    lastUpdated: Date | null
+  }
+
+  export type ArticleVariationsCountAggregateOutputType = {
+    id: number
+    articleId: number
+    language: number
+    title: number
+    slug: number
+    excerpt: number
+    summary: number
+    content: number
+    status: number
+    publishedOn: number
+    lastUpdated: number
+    _all: number
+  }
+
+
+  export type ArticleVariationsMinAggregateInputType = {
+    id?: true
+    articleId?: true
+    language?: true
+    title?: true
+    slug?: true
+    excerpt?: true
+    summary?: true
+    content?: true
+    status?: true
+    publishedOn?: true
+    lastUpdated?: true
+  }
+
+  export type ArticleVariationsMaxAggregateInputType = {
+    id?: true
+    articleId?: true
+    language?: true
+    title?: true
+    slug?: true
+    excerpt?: true
+    summary?: true
+    content?: true
+    status?: true
+    publishedOn?: true
+    lastUpdated?: true
+  }
+
+  export type ArticleVariationsCountAggregateInputType = {
+    id?: true
+    articleId?: true
+    language?: true
+    title?: true
+    slug?: true
+    excerpt?: true
+    summary?: true
+    content?: true
+    status?: true
+    publishedOn?: true
+    lastUpdated?: true
+    _all?: true
+  }
+
+  export type ArticleVariationsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleVariations to aggregate.
+     */
+    where?: ArticleVariationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleVariations to fetch.
+     */
+    orderBy?: ArticleVariationsOrderByWithRelationInput | ArticleVariationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ArticleVariationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleVariations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleVariations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ArticleVariations
+    **/
+    _count?: true | ArticleVariationsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ArticleVariationsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ArticleVariationsMaxAggregateInputType
+  }
+
+  export type GetArticleVariationsAggregateType<T extends ArticleVariationsAggregateArgs> = {
+        [P in keyof T & keyof AggregateArticleVariations]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateArticleVariations[P]>
+      : GetScalarType<T[P], AggregateArticleVariations[P]>
+  }
+
+
+
+
+  export type ArticleVariationsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleVariationsWhereInput
+    orderBy?: ArticleVariationsOrderByWithAggregationInput | ArticleVariationsOrderByWithAggregationInput[]
+    by: ArticleVariationsScalarFieldEnum[] | ArticleVariationsScalarFieldEnum
+    having?: ArticleVariationsScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    distinct?: PostTagScalarFieldEnum | PostTagScalarFieldEnum[]
+    _count?: ArticleVariationsCountAggregateInputType | true
+    _min?: ArticleVariationsMinAggregateInputType
+    _max?: ArticleVariationsMaxAggregateInputType
+  }
+
+  export type ArticleVariationsGroupByOutputType = {
+    id: string
+    articleId: string
+    language: string
+    title: string
+    slug: string
+    excerpt: string | null
+    summary: string | null
+    content: string
+    status: string
+    publishedOn: Date | null
+    lastUpdated: Date
+    _count: ArticleVariationsCountAggregateOutputType | null
+    _min: ArticleVariationsMinAggregateOutputType | null
+    _max: ArticleVariationsMaxAggregateOutputType | null
+  }
+
+  type GetArticleVariationsGroupByPayload<T extends ArticleVariationsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ArticleVariationsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ArticleVariationsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ArticleVariationsGroupByOutputType[P]>
+            : GetScalarType<T[P], ArticleVariationsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ArticleVariationsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    articleId?: boolean
+    language?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    summary?: boolean
+    content?: boolean
+    status?: boolean
+    publishedOn?: boolean
+    lastUpdated?: boolean
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+    drafts?: boolean | ArticleVariations$draftsArgs<ExtArgs>
+    _count?: boolean | ArticleVariationsCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["articleVariations"]>
+
+  export type ArticleVariationsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    articleId?: boolean
+    language?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    summary?: boolean
+    content?: boolean
+    status?: boolean
+    publishedOn?: boolean
+    lastUpdated?: boolean
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["articleVariations"]>
+
+  export type ArticleVariationsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    articleId?: boolean
+    language?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    summary?: boolean
+    content?: boolean
+    status?: boolean
+    publishedOn?: boolean
+    lastUpdated?: boolean
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["articleVariations"]>
+
+  export type ArticleVariationsSelectScalar = {
+    id?: boolean
+    articleId?: boolean
+    language?: boolean
+    title?: boolean
+    slug?: boolean
+    excerpt?: boolean
+    summary?: boolean
+    content?: boolean
+    status?: boolean
+    publishedOn?: boolean
+    lastUpdated?: boolean
+  }
+
+  export type ArticleVariationsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "articleId" | "language" | "title" | "slug" | "excerpt" | "summary" | "content" | "status" | "publishedOn" | "lastUpdated", ExtArgs["result"]["articleVariations"]>
+  export type ArticleVariationsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+    drafts?: boolean | ArticleVariations$draftsArgs<ExtArgs>
+    _count?: boolean | ArticleVariationsCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ArticleVariationsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+  }
+  export type ArticleVariationsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+  }
+
+  export type $ArticleVariationsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ArticleVariations"
+    objects: {
+      article: Prisma.$ArticlePayload<ExtArgs>
+      drafts: Prisma.$ArticleDraftsPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      articleId: string
+      language: string
+      title: string
+      slug: string
+      excerpt: string | null
+      summary: string | null
+      content: string
+      status: string
+      publishedOn: Date | null
+      lastUpdated: Date
+    }, ExtArgs["result"]["articleVariations"]>
+    composites: {}
+  }
+
+  type ArticleVariationsGetPayload<S extends boolean | null | undefined | ArticleVariationsDefaultArgs> = $Result.GetResult<Prisma.$ArticleVariationsPayload, S>
+
+  type ArticleVariationsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ArticleVariationsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ArticleVariationsCountAggregateInputType | true
+    }
+
+  export interface ArticleVariationsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ArticleVariations'], meta: { name: 'ArticleVariations' } }
+    /**
+     * Find zero or one ArticleVariations that matches the filter.
+     * @param {ArticleVariationsFindUniqueArgs} args - Arguments to find a ArticleVariations
+     * @example
+     * // Get one ArticleVariations
+     * const articleVariations = await prisma.articleVariations.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ArticleVariationsFindUniqueArgs>(args: SelectSubset<T, ArticleVariationsFindUniqueArgs<ExtArgs>>): Prisma__ArticleVariationsClient<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ArticleVariations that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ArticleVariationsFindUniqueOrThrowArgs} args - Arguments to find a ArticleVariations
+     * @example
+     * // Get one ArticleVariations
+     * const articleVariations = await prisma.articleVariations.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ArticleVariationsFindUniqueOrThrowArgs>(args: SelectSubset<T, ArticleVariationsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ArticleVariationsClient<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleVariations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleVariationsFindFirstArgs} args - Arguments to find a ArticleVariations
+     * @example
+     * // Get one ArticleVariations
+     * const articleVariations = await prisma.articleVariations.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ArticleVariationsFindFirstArgs>(args?: SelectSubset<T, ArticleVariationsFindFirstArgs<ExtArgs>>): Prisma__ArticleVariationsClient<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleVariations that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleVariationsFindFirstOrThrowArgs} args - Arguments to find a ArticleVariations
+     * @example
+     * // Get one ArticleVariations
+     * const articleVariations = await prisma.articleVariations.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ArticleVariationsFindFirstOrThrowArgs>(args?: SelectSubset<T, ArticleVariationsFindFirstOrThrowArgs<ExtArgs>>): Prisma__ArticleVariationsClient<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ArticleVariations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleVariationsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ArticleVariations
+     * const articleVariations = await prisma.articleVariations.findMany()
+     * 
+     * // Get first 10 ArticleVariations
+     * const articleVariations = await prisma.articleVariations.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const articleVariationsWithIdOnly = await prisma.articleVariations.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ArticleVariationsFindManyArgs>(args?: SelectSubset<T, ArticleVariationsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ArticleVariations.
+     * @param {ArticleVariationsCreateArgs} args - Arguments to create a ArticleVariations.
+     * @example
+     * // Create one ArticleVariations
+     * const ArticleVariations = await prisma.articleVariations.create({
+     *   data: {
+     *     // ... data to create a ArticleVariations
+     *   }
+     * })
+     * 
+     */
+    create<T extends ArticleVariationsCreateArgs>(args: SelectSubset<T, ArticleVariationsCreateArgs<ExtArgs>>): Prisma__ArticleVariationsClient<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ArticleVariations.
+     * @param {ArticleVariationsCreateManyArgs} args - Arguments to create many ArticleVariations.
+     * @example
+     * // Create many ArticleVariations
+     * const articleVariations = await prisma.articleVariations.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ArticleVariationsCreateManyArgs>(args?: SelectSubset<T, ArticleVariationsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ArticleVariations and returns the data saved in the database.
+     * @param {ArticleVariationsCreateManyAndReturnArgs} args - Arguments to create many ArticleVariations.
+     * @example
+     * // Create many ArticleVariations
+     * const articleVariations = await prisma.articleVariations.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ArticleVariations and only return the `id`
+     * const articleVariationsWithIdOnly = await prisma.articleVariations.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ArticleVariationsCreateManyAndReturnArgs>(args?: SelectSubset<T, ArticleVariationsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ArticleVariations.
+     * @param {ArticleVariationsDeleteArgs} args - Arguments to delete one ArticleVariations.
+     * @example
+     * // Delete one ArticleVariations
+     * const ArticleVariations = await prisma.articleVariations.delete({
+     *   where: {
+     *     // ... filter to delete one ArticleVariations
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ArticleVariationsDeleteArgs>(args: SelectSubset<T, ArticleVariationsDeleteArgs<ExtArgs>>): Prisma__ArticleVariationsClient<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ArticleVariations.
+     * @param {ArticleVariationsUpdateArgs} args - Arguments to update one ArticleVariations.
+     * @example
+     * // Update one ArticleVariations
+     * const articleVariations = await prisma.articleVariations.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ArticleVariationsUpdateArgs>(args: SelectSubset<T, ArticleVariationsUpdateArgs<ExtArgs>>): Prisma__ArticleVariationsClient<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ArticleVariations.
+     * @param {ArticleVariationsDeleteManyArgs} args - Arguments to filter ArticleVariations to delete.
+     * @example
+     * // Delete a few ArticleVariations
+     * const { count } = await prisma.articleVariations.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ArticleVariationsDeleteManyArgs>(args?: SelectSubset<T, ArticleVariationsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleVariations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleVariationsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ArticleVariations
+     * const articleVariations = await prisma.articleVariations.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ArticleVariationsUpdateManyArgs>(args: SelectSubset<T, ArticleVariationsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleVariations and returns the data updated in the database.
+     * @param {ArticleVariationsUpdateManyAndReturnArgs} args - Arguments to update many ArticleVariations.
+     * @example
+     * // Update many ArticleVariations
+     * const articleVariations = await prisma.articleVariations.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ArticleVariations and only return the `id`
+     * const articleVariationsWithIdOnly = await prisma.articleVariations.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ArticleVariationsUpdateManyAndReturnArgs>(args: SelectSubset<T, ArticleVariationsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ArticleVariations.
+     * @param {ArticleVariationsUpsertArgs} args - Arguments to update or create a ArticleVariations.
+     * @example
+     * // Update or create a ArticleVariations
+     * const articleVariations = await prisma.articleVariations.upsert({
+     *   create: {
+     *     // ... data to create a ArticleVariations
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ArticleVariations we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ArticleVariationsUpsertArgs>(args: SelectSubset<T, ArticleVariationsUpsertArgs<ExtArgs>>): Prisma__ArticleVariationsClient<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ArticleVariations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleVariationsCountArgs} args - Arguments to filter ArticleVariations to count.
+     * @example
+     * // Count the number of ArticleVariations
+     * const count = await prisma.articleVariations.count({
+     *   where: {
+     *     // ... the filter for the ArticleVariations we want to count
+     *   }
+     * })
+    **/
+    count<T extends ArticleVariationsCountArgs>(
+      args?: Subset<T, ArticleVariationsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ArticleVariationsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ArticleVariations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleVariationsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ArticleVariationsAggregateArgs>(args: Subset<T, ArticleVariationsAggregateArgs>): Prisma.PrismaPromise<GetArticleVariationsAggregateType<T>>
+
+    /**
+     * Group by ArticleVariations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleVariationsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ArticleVariationsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ArticleVariationsGroupByArgs['orderBy'] }
+        : { orderBy?: ArticleVariationsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ArticleVariationsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetArticleVariationsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ArticleVariations model
+   */
+  readonly fields: ArticleVariationsFieldRefs;
   }
 
   /**
-   * Post without action
+   * The delegate class that acts as a "Promise-like" for ArticleVariations.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export type PostDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export interface Prisma__ArticleVariationsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    article<T extends ArticleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleDefaultArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    drafts<T extends ArticleVariations$draftsArgs<ExtArgs> = {}>(args?: Subset<T, ArticleVariations$draftsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
-     * Select specific fields to fetch from the Post
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
      */
-    select?: PostSelect<ExtArgs> | null
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
     /**
-     * Omit specific fields from the Post
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
      */
-    omit?: PostOmit<ExtArgs> | null
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ArticleVariations model
+   */
+  interface ArticleVariationsFieldRefs {
+    readonly id: FieldRef<"ArticleVariations", 'String'>
+    readonly articleId: FieldRef<"ArticleVariations", 'String'>
+    readonly language: FieldRef<"ArticleVariations", 'String'>
+    readonly title: FieldRef<"ArticleVariations", 'String'>
+    readonly slug: FieldRef<"ArticleVariations", 'String'>
+    readonly excerpt: FieldRef<"ArticleVariations", 'String'>
+    readonly summary: FieldRef<"ArticleVariations", 'String'>
+    readonly content: FieldRef<"ArticleVariations", 'String'>
+    readonly status: FieldRef<"ArticleVariations", 'String'>
+    readonly publishedOn: FieldRef<"ArticleVariations", 'DateTime'>
+    readonly lastUpdated: FieldRef<"ArticleVariations", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ArticleVariations findUnique
+   */
+  export type ArticleVariationsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: ArticleVariationsInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleVariations to fetch.
+     */
+    where: ArticleVariationsWhereUniqueInput
+  }
+
+  /**
+   * ArticleVariations findUniqueOrThrow
+   */
+  export type ArticleVariationsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleVariations to fetch.
+     */
+    where: ArticleVariationsWhereUniqueInput
+  }
+
+  /**
+   * ArticleVariations findFirst
+   */
+  export type ArticleVariationsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleVariations to fetch.
+     */
+    where?: ArticleVariationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleVariations to fetch.
+     */
+    orderBy?: ArticleVariationsOrderByWithRelationInput | ArticleVariationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleVariations.
+     */
+    cursor?: ArticleVariationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleVariations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleVariations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleVariations.
+     */
+    distinct?: ArticleVariationsScalarFieldEnum | ArticleVariationsScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleVariations findFirstOrThrow
+   */
+  export type ArticleVariationsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleVariations to fetch.
+     */
+    where?: ArticleVariationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleVariations to fetch.
+     */
+    orderBy?: ArticleVariationsOrderByWithRelationInput | ArticleVariationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleVariations.
+     */
+    cursor?: ArticleVariationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleVariations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleVariations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleVariations.
+     */
+    distinct?: ArticleVariationsScalarFieldEnum | ArticleVariationsScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleVariations findMany
+   */
+  export type ArticleVariationsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleVariations to fetch.
+     */
+    where?: ArticleVariationsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleVariations to fetch.
+     */
+    orderBy?: ArticleVariationsOrderByWithRelationInput | ArticleVariationsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ArticleVariations.
+     */
+    cursor?: ArticleVariationsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleVariations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleVariations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleVariations.
+     */
+    distinct?: ArticleVariationsScalarFieldEnum | ArticleVariationsScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleVariations create
+   */
+  export type ArticleVariationsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ArticleVariations.
+     */
+    data: XOR<ArticleVariationsCreateInput, ArticleVariationsUncheckedCreateInput>
+  }
+
+  /**
+   * ArticleVariations createMany
+   */
+  export type ArticleVariationsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ArticleVariations.
+     */
+    data: ArticleVariationsCreateManyInput | ArticleVariationsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ArticleVariations createManyAndReturn
+   */
+  export type ArticleVariationsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * The data used to create many ArticleVariations.
+     */
+    data: ArticleVariationsCreateManyInput | ArticleVariationsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleVariations update
+   */
+  export type ArticleVariationsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ArticleVariations.
+     */
+    data: XOR<ArticleVariationsUpdateInput, ArticleVariationsUncheckedUpdateInput>
+    /**
+     * Choose, which ArticleVariations to update.
+     */
+    where: ArticleVariationsWhereUniqueInput
+  }
+
+  /**
+   * ArticleVariations updateMany
+   */
+  export type ArticleVariationsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ArticleVariations.
+     */
+    data: XOR<ArticleVariationsUpdateManyMutationInput, ArticleVariationsUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleVariations to update
+     */
+    where?: ArticleVariationsWhereInput
+    /**
+     * Limit how many ArticleVariations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleVariations updateManyAndReturn
+   */
+  export type ArticleVariationsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * The data used to update ArticleVariations.
+     */
+    data: XOR<ArticleVariationsUpdateManyMutationInput, ArticleVariationsUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleVariations to update
+     */
+    where?: ArticleVariationsWhereInput
+    /**
+     * Limit how many ArticleVariations to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleVariations upsert
+   */
+  export type ArticleVariationsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ArticleVariations to update in case it exists.
+     */
+    where: ArticleVariationsWhereUniqueInput
+    /**
+     * In case the ArticleVariations found by the `where` argument doesn't exist, create a new ArticleVariations with this data.
+     */
+    create: XOR<ArticleVariationsCreateInput, ArticleVariationsUncheckedCreateInput>
+    /**
+     * In case the ArticleVariations was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ArticleVariationsUpdateInput, ArticleVariationsUncheckedUpdateInput>
+  }
+
+  /**
+   * ArticleVariations delete
+   */
+  export type ArticleVariationsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsInclude<ExtArgs> | null
+    /**
+     * Filter which ArticleVariations to delete.
+     */
+    where: ArticleVariationsWhereUniqueInput
+  }
+
+  /**
+   * ArticleVariations deleteMany
+   */
+  export type ArticleVariationsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleVariations to delete
+     */
+    where?: ArticleVariationsWhereInput
+    /**
+     * Limit how many ArticleVariations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleVariations.drafts
+   */
+  export type ArticleVariations$draftsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+    where?: ArticleDraftsWhereInput
+    orderBy?: ArticleDraftsOrderByWithRelationInput | ArticleDraftsOrderByWithRelationInput[]
+    cursor?: ArticleDraftsWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleDraftsScalarFieldEnum | ArticleDraftsScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleVariations without action
+   */
+  export type ArticleVariationsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ArticleDrafts
+   */
+
+  export type AggregateArticleDrafts = {
+    _count: ArticleDraftsCountAggregateOutputType | null
+    _min: ArticleDraftsMinAggregateOutputType | null
+    _max: ArticleDraftsMaxAggregateOutputType | null
+  }
+
+  export type ArticleDraftsMinAggregateOutputType = {
+    id: string | null
+    ownerId: string | null
+    articleId: string | null
+    variationId: string | null
+    slug: string | null
+    title: string | null
+    excerpt: string | null
+    summary: string | null
+    content: string | null
+    status: string | null
+  }
+
+  export type ArticleDraftsMaxAggregateOutputType = {
+    id: string | null
+    ownerId: string | null
+    articleId: string | null
+    variationId: string | null
+    slug: string | null
+    title: string | null
+    excerpt: string | null
+    summary: string | null
+    content: string | null
+    status: string | null
+  }
+
+  export type ArticleDraftsCountAggregateOutputType = {
+    id: number
+    ownerId: number
+    articleId: number
+    variationId: number
+    slug: number
+    title: number
+    excerpt: number
+    summary: number
+    content: number
+    status: number
+    _all: number
+  }
+
+
+  export type ArticleDraftsMinAggregateInputType = {
+    id?: true
+    ownerId?: true
+    articleId?: true
+    variationId?: true
+    slug?: true
+    title?: true
+    excerpt?: true
+    summary?: true
+    content?: true
+    status?: true
+  }
+
+  export type ArticleDraftsMaxAggregateInputType = {
+    id?: true
+    ownerId?: true
+    articleId?: true
+    variationId?: true
+    slug?: true
+    title?: true
+    excerpt?: true
+    summary?: true
+    content?: true
+    status?: true
+  }
+
+  export type ArticleDraftsCountAggregateInputType = {
+    id?: true
+    ownerId?: true
+    articleId?: true
+    variationId?: true
+    slug?: true
+    title?: true
+    excerpt?: true
+    summary?: true
+    content?: true
+    status?: true
+    _all?: true
+  }
+
+  export type ArticleDraftsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleDrafts to aggregate.
+     */
+    where?: ArticleDraftsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleDrafts to fetch.
+     */
+    orderBy?: ArticleDraftsOrderByWithRelationInput | ArticleDraftsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ArticleDraftsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleDrafts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleDrafts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ArticleDrafts
+    **/
+    _count?: true | ArticleDraftsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ArticleDraftsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ArticleDraftsMaxAggregateInputType
+  }
+
+  export type GetArticleDraftsAggregateType<T extends ArticleDraftsAggregateArgs> = {
+        [P in keyof T & keyof AggregateArticleDrafts]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateArticleDrafts[P]>
+      : GetScalarType<T[P], AggregateArticleDrafts[P]>
+  }
+
+
+
+
+  export type ArticleDraftsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleDraftsWhereInput
+    orderBy?: ArticleDraftsOrderByWithAggregationInput | ArticleDraftsOrderByWithAggregationInput[]
+    by: ArticleDraftsScalarFieldEnum[] | ArticleDraftsScalarFieldEnum
+    having?: ArticleDraftsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ArticleDraftsCountAggregateInputType | true
+    _min?: ArticleDraftsMinAggregateInputType
+    _max?: ArticleDraftsMaxAggregateInputType
+  }
+
+  export type ArticleDraftsGroupByOutputType = {
+    id: string
+    ownerId: string
+    articleId: string | null
+    variationId: string | null
+    slug: string
+    title: string
+    excerpt: string | null
+    summary: string | null
+    content: string
+    status: string
+    _count: ArticleDraftsCountAggregateOutputType | null
+    _min: ArticleDraftsMinAggregateOutputType | null
+    _max: ArticleDraftsMaxAggregateOutputType | null
+  }
+
+  type GetArticleDraftsGroupByPayload<T extends ArticleDraftsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ArticleDraftsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ArticleDraftsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ArticleDraftsGroupByOutputType[P]>
+            : GetScalarType<T[P], ArticleDraftsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ArticleDraftsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ownerId?: boolean
+    articleId?: boolean
+    variationId?: boolean
+    slug?: boolean
+    title?: boolean
+    excerpt?: boolean
+    summary?: boolean
+    content?: boolean
+    status?: boolean
+    article?: boolean | ArticleDrafts$articleArgs<ExtArgs>
+    variation?: boolean | ArticleDrafts$variationArgs<ExtArgs>
+  }, ExtArgs["result"]["articleDrafts"]>
+
+  export type ArticleDraftsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ownerId?: boolean
+    articleId?: boolean
+    variationId?: boolean
+    slug?: boolean
+    title?: boolean
+    excerpt?: boolean
+    summary?: boolean
+    content?: boolean
+    status?: boolean
+    article?: boolean | ArticleDrafts$articleArgs<ExtArgs>
+    variation?: boolean | ArticleDrafts$variationArgs<ExtArgs>
+  }, ExtArgs["result"]["articleDrafts"]>
+
+  export type ArticleDraftsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ownerId?: boolean
+    articleId?: boolean
+    variationId?: boolean
+    slug?: boolean
+    title?: boolean
+    excerpt?: boolean
+    summary?: boolean
+    content?: boolean
+    status?: boolean
+    article?: boolean | ArticleDrafts$articleArgs<ExtArgs>
+    variation?: boolean | ArticleDrafts$variationArgs<ExtArgs>
+  }, ExtArgs["result"]["articleDrafts"]>
+
+  export type ArticleDraftsSelectScalar = {
+    id?: boolean
+    ownerId?: boolean
+    articleId?: boolean
+    variationId?: boolean
+    slug?: boolean
+    title?: boolean
+    excerpt?: boolean
+    summary?: boolean
+    content?: boolean
+    status?: boolean
+  }
+
+  export type ArticleDraftsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ownerId" | "articleId" | "variationId" | "slug" | "title" | "excerpt" | "summary" | "content" | "status", ExtArgs["result"]["articleDrafts"]>
+  export type ArticleDraftsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleDrafts$articleArgs<ExtArgs>
+    variation?: boolean | ArticleDrafts$variationArgs<ExtArgs>
+  }
+  export type ArticleDraftsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleDrafts$articleArgs<ExtArgs>
+    variation?: boolean | ArticleDrafts$variationArgs<ExtArgs>
+  }
+  export type ArticleDraftsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleDrafts$articleArgs<ExtArgs>
+    variation?: boolean | ArticleDrafts$variationArgs<ExtArgs>
+  }
+
+  export type $ArticleDraftsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ArticleDrafts"
+    objects: {
+      article: Prisma.$ArticlePayload<ExtArgs> | null
+      variation: Prisma.$ArticleVariationsPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      ownerId: string
+      articleId: string | null
+      variationId: string | null
+      slug: string
+      title: string
+      excerpt: string | null
+      summary: string | null
+      content: string
+      status: string
+    }, ExtArgs["result"]["articleDrafts"]>
+    composites: {}
+  }
+
+  type ArticleDraftsGetPayload<S extends boolean | null | undefined | ArticleDraftsDefaultArgs> = $Result.GetResult<Prisma.$ArticleDraftsPayload, S>
+
+  type ArticleDraftsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ArticleDraftsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ArticleDraftsCountAggregateInputType | true
+    }
+
+  export interface ArticleDraftsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ArticleDrafts'], meta: { name: 'ArticleDrafts' } }
+    /**
+     * Find zero or one ArticleDrafts that matches the filter.
+     * @param {ArticleDraftsFindUniqueArgs} args - Arguments to find a ArticleDrafts
+     * @example
+     * // Get one ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ArticleDraftsFindUniqueArgs>(args: SelectSubset<T, ArticleDraftsFindUniqueArgs<ExtArgs>>): Prisma__ArticleDraftsClient<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ArticleDrafts that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ArticleDraftsFindUniqueOrThrowArgs} args - Arguments to find a ArticleDrafts
+     * @example
+     * // Get one ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ArticleDraftsFindUniqueOrThrowArgs>(args: SelectSubset<T, ArticleDraftsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ArticleDraftsClient<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleDrafts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleDraftsFindFirstArgs} args - Arguments to find a ArticleDrafts
+     * @example
+     * // Get one ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ArticleDraftsFindFirstArgs>(args?: SelectSubset<T, ArticleDraftsFindFirstArgs<ExtArgs>>): Prisma__ArticleDraftsClient<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleDrafts that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleDraftsFindFirstOrThrowArgs} args - Arguments to find a ArticleDrafts
+     * @example
+     * // Get one ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ArticleDraftsFindFirstOrThrowArgs>(args?: SelectSubset<T, ArticleDraftsFindFirstOrThrowArgs<ExtArgs>>): Prisma__ArticleDraftsClient<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ArticleDrafts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleDraftsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.findMany()
+     * 
+     * // Get first 10 ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const articleDraftsWithIdOnly = await prisma.articleDrafts.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ArticleDraftsFindManyArgs>(args?: SelectSubset<T, ArticleDraftsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ArticleDrafts.
+     * @param {ArticleDraftsCreateArgs} args - Arguments to create a ArticleDrafts.
+     * @example
+     * // Create one ArticleDrafts
+     * const ArticleDrafts = await prisma.articleDrafts.create({
+     *   data: {
+     *     // ... data to create a ArticleDrafts
+     *   }
+     * })
+     * 
+     */
+    create<T extends ArticleDraftsCreateArgs>(args: SelectSubset<T, ArticleDraftsCreateArgs<ExtArgs>>): Prisma__ArticleDraftsClient<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ArticleDrafts.
+     * @param {ArticleDraftsCreateManyArgs} args - Arguments to create many ArticleDrafts.
+     * @example
+     * // Create many ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ArticleDraftsCreateManyArgs>(args?: SelectSubset<T, ArticleDraftsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ArticleDrafts and returns the data saved in the database.
+     * @param {ArticleDraftsCreateManyAndReturnArgs} args - Arguments to create many ArticleDrafts.
+     * @example
+     * // Create many ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ArticleDrafts and only return the `id`
+     * const articleDraftsWithIdOnly = await prisma.articleDrafts.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ArticleDraftsCreateManyAndReturnArgs>(args?: SelectSubset<T, ArticleDraftsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ArticleDrafts.
+     * @param {ArticleDraftsDeleteArgs} args - Arguments to delete one ArticleDrafts.
+     * @example
+     * // Delete one ArticleDrafts
+     * const ArticleDrafts = await prisma.articleDrafts.delete({
+     *   where: {
+     *     // ... filter to delete one ArticleDrafts
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ArticleDraftsDeleteArgs>(args: SelectSubset<T, ArticleDraftsDeleteArgs<ExtArgs>>): Prisma__ArticleDraftsClient<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ArticleDrafts.
+     * @param {ArticleDraftsUpdateArgs} args - Arguments to update one ArticleDrafts.
+     * @example
+     * // Update one ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ArticleDraftsUpdateArgs>(args: SelectSubset<T, ArticleDraftsUpdateArgs<ExtArgs>>): Prisma__ArticleDraftsClient<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ArticleDrafts.
+     * @param {ArticleDraftsDeleteManyArgs} args - Arguments to filter ArticleDrafts to delete.
+     * @example
+     * // Delete a few ArticleDrafts
+     * const { count } = await prisma.articleDrafts.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ArticleDraftsDeleteManyArgs>(args?: SelectSubset<T, ArticleDraftsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleDrafts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleDraftsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ArticleDraftsUpdateManyArgs>(args: SelectSubset<T, ArticleDraftsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleDrafts and returns the data updated in the database.
+     * @param {ArticleDraftsUpdateManyAndReturnArgs} args - Arguments to update many ArticleDrafts.
+     * @example
+     * // Update many ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ArticleDrafts and only return the `id`
+     * const articleDraftsWithIdOnly = await prisma.articleDrafts.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ArticleDraftsUpdateManyAndReturnArgs>(args: SelectSubset<T, ArticleDraftsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ArticleDrafts.
+     * @param {ArticleDraftsUpsertArgs} args - Arguments to update or create a ArticleDrafts.
+     * @example
+     * // Update or create a ArticleDrafts
+     * const articleDrafts = await prisma.articleDrafts.upsert({
+     *   create: {
+     *     // ... data to create a ArticleDrafts
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ArticleDrafts we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ArticleDraftsUpsertArgs>(args: SelectSubset<T, ArticleDraftsUpsertArgs<ExtArgs>>): Prisma__ArticleDraftsClient<$Result.GetResult<Prisma.$ArticleDraftsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ArticleDrafts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleDraftsCountArgs} args - Arguments to filter ArticleDrafts to count.
+     * @example
+     * // Count the number of ArticleDrafts
+     * const count = await prisma.articleDrafts.count({
+     *   where: {
+     *     // ... the filter for the ArticleDrafts we want to count
+     *   }
+     * })
+    **/
+    count<T extends ArticleDraftsCountArgs>(
+      args?: Subset<T, ArticleDraftsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ArticleDraftsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ArticleDrafts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleDraftsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ArticleDraftsAggregateArgs>(args: Subset<T, ArticleDraftsAggregateArgs>): Prisma.PrismaPromise<GetArticleDraftsAggregateType<T>>
+
+    /**
+     * Group by ArticleDrafts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleDraftsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ArticleDraftsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ArticleDraftsGroupByArgs['orderBy'] }
+        : { orderBy?: ArticleDraftsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ArticleDraftsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetArticleDraftsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ArticleDrafts model
+   */
+  readonly fields: ArticleDraftsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ArticleDrafts.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ArticleDraftsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    article<T extends ArticleDrafts$articleArgs<ExtArgs> = {}>(args?: Subset<T, ArticleDrafts$articleArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    variation<T extends ArticleDrafts$variationArgs<ExtArgs> = {}>(args?: Subset<T, ArticleDrafts$variationArgs<ExtArgs>>): Prisma__ArticleVariationsClient<$Result.GetResult<Prisma.$ArticleVariationsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ArticleDrafts model
+   */
+  interface ArticleDraftsFieldRefs {
+    readonly id: FieldRef<"ArticleDrafts", 'String'>
+    readonly ownerId: FieldRef<"ArticleDrafts", 'String'>
+    readonly articleId: FieldRef<"ArticleDrafts", 'String'>
+    readonly variationId: FieldRef<"ArticleDrafts", 'String'>
+    readonly slug: FieldRef<"ArticleDrafts", 'String'>
+    readonly title: FieldRef<"ArticleDrafts", 'String'>
+    readonly excerpt: FieldRef<"ArticleDrafts", 'String'>
+    readonly summary: FieldRef<"ArticleDrafts", 'String'>
+    readonly content: FieldRef<"ArticleDrafts", 'String'>
+    readonly status: FieldRef<"ArticleDrafts", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ArticleDrafts findUnique
+   */
+  export type ArticleDraftsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleDrafts to fetch.
+     */
+    where: ArticleDraftsWhereUniqueInput
+  }
+
+  /**
+   * ArticleDrafts findUniqueOrThrow
+   */
+  export type ArticleDraftsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleDrafts to fetch.
+     */
+    where: ArticleDraftsWhereUniqueInput
+  }
+
+  /**
+   * ArticleDrafts findFirst
+   */
+  export type ArticleDraftsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleDrafts to fetch.
+     */
+    where?: ArticleDraftsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleDrafts to fetch.
+     */
+    orderBy?: ArticleDraftsOrderByWithRelationInput | ArticleDraftsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleDrafts.
+     */
+    cursor?: ArticleDraftsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleDrafts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleDrafts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleDrafts.
+     */
+    distinct?: ArticleDraftsScalarFieldEnum | ArticleDraftsScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleDrafts findFirstOrThrow
+   */
+  export type ArticleDraftsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleDrafts to fetch.
+     */
+    where?: ArticleDraftsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleDrafts to fetch.
+     */
+    orderBy?: ArticleDraftsOrderByWithRelationInput | ArticleDraftsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleDrafts.
+     */
+    cursor?: ArticleDraftsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleDrafts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleDrafts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleDrafts.
+     */
+    distinct?: ArticleDraftsScalarFieldEnum | ArticleDraftsScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleDrafts findMany
+   */
+  export type ArticleDraftsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleDrafts to fetch.
+     */
+    where?: ArticleDraftsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleDrafts to fetch.
+     */
+    orderBy?: ArticleDraftsOrderByWithRelationInput | ArticleDraftsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ArticleDrafts.
+     */
+    cursor?: ArticleDraftsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleDrafts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleDrafts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleDrafts.
+     */
+    distinct?: ArticleDraftsScalarFieldEnum | ArticleDraftsScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleDrafts create
+   */
+  export type ArticleDraftsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ArticleDrafts.
+     */
+    data: XOR<ArticleDraftsCreateInput, ArticleDraftsUncheckedCreateInput>
+  }
+
+  /**
+   * ArticleDrafts createMany
+   */
+  export type ArticleDraftsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ArticleDrafts.
+     */
+    data: ArticleDraftsCreateManyInput | ArticleDraftsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ArticleDrafts createManyAndReturn
+   */
+  export type ArticleDraftsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * The data used to create many ArticleDrafts.
+     */
+    data: ArticleDraftsCreateManyInput | ArticleDraftsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleDrafts update
+   */
+  export type ArticleDraftsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ArticleDrafts.
+     */
+    data: XOR<ArticleDraftsUpdateInput, ArticleDraftsUncheckedUpdateInput>
+    /**
+     * Choose, which ArticleDrafts to update.
+     */
+    where: ArticleDraftsWhereUniqueInput
+  }
+
+  /**
+   * ArticleDrafts updateMany
+   */
+  export type ArticleDraftsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ArticleDrafts.
+     */
+    data: XOR<ArticleDraftsUpdateManyMutationInput, ArticleDraftsUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleDrafts to update
+     */
+    where?: ArticleDraftsWhereInput
+    /**
+     * Limit how many ArticleDrafts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleDrafts updateManyAndReturn
+   */
+  export type ArticleDraftsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * The data used to update ArticleDrafts.
+     */
+    data: XOR<ArticleDraftsUpdateManyMutationInput, ArticleDraftsUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleDrafts to update
+     */
+    where?: ArticleDraftsWhereInput
+    /**
+     * Limit how many ArticleDrafts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleDrafts upsert
+   */
+  export type ArticleDraftsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ArticleDrafts to update in case it exists.
+     */
+    where: ArticleDraftsWhereUniqueInput
+    /**
+     * In case the ArticleDrafts found by the `where` argument doesn't exist, create a new ArticleDrafts with this data.
+     */
+    create: XOR<ArticleDraftsCreateInput, ArticleDraftsUncheckedCreateInput>
+    /**
+     * In case the ArticleDrafts was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ArticleDraftsUpdateInput, ArticleDraftsUncheckedUpdateInput>
+  }
+
+  /**
+   * ArticleDrafts delete
+   */
+  export type ArticleDraftsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+    /**
+     * Filter which ArticleDrafts to delete.
+     */
+    where: ArticleDraftsWhereUniqueInput
+  }
+
+  /**
+   * ArticleDrafts deleteMany
+   */
+  export type ArticleDraftsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleDrafts to delete
+     */
+    where?: ArticleDraftsWhereInput
+    /**
+     * Limit how many ArticleDrafts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleDrafts.article
+   */
+  export type ArticleDrafts$articleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Article
+     */
+    select?: ArticleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Article
+     */
+    omit?: ArticleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleInclude<ExtArgs> | null
+    where?: ArticleWhereInput
+  }
+
+  /**
+   * ArticleDrafts.variation
+   */
+  export type ArticleDrafts$variationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleVariations
+     */
+    select?: ArticleVariationsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleVariations
+     */
+    omit?: ArticleVariationsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleVariationsInclude<ExtArgs> | null
+    where?: ArticleVariationsWhereInput
+  }
+
+  /**
+   * ArticleDrafts without action
+   */
+  export type ArticleDraftsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleDrafts
+     */
+    select?: ArticleDraftsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleDrafts
+     */
+    omit?: ArticleDraftsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleDraftsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ArticleTag
+   */
+
+  export type AggregateArticleTag = {
+    _count: ArticleTagCountAggregateOutputType | null
+    _min: ArticleTagMinAggregateOutputType | null
+    _max: ArticleTagMaxAggregateOutputType | null
+  }
+
+  export type ArticleTagMinAggregateOutputType = {
+    id: string | null
+    articleId: string | null
+    tagId: string | null
+  }
+
+  export type ArticleTagMaxAggregateOutputType = {
+    id: string | null
+    articleId: string | null
+    tagId: string | null
+  }
+
+  export type ArticleTagCountAggregateOutputType = {
+    id: number
+    articleId: number
+    tagId: number
+    _all: number
+  }
+
+
+  export type ArticleTagMinAggregateInputType = {
+    id?: true
+    articleId?: true
+    tagId?: true
+  }
+
+  export type ArticleTagMaxAggregateInputType = {
+    id?: true
+    articleId?: true
+    tagId?: true
+  }
+
+  export type ArticleTagCountAggregateInputType = {
+    id?: true
+    articleId?: true
+    tagId?: true
+    _all?: true
+  }
+
+  export type ArticleTagAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleTag to aggregate.
+     */
+    where?: ArticleTagWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleTags to fetch.
+     */
+    orderBy?: ArticleTagOrderByWithRelationInput | ArticleTagOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ArticleTagWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleTags from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleTags.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ArticleTags
+    **/
+    _count?: true | ArticleTagCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ArticleTagMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ArticleTagMaxAggregateInputType
+  }
+
+  export type GetArticleTagAggregateType<T extends ArticleTagAggregateArgs> = {
+        [P in keyof T & keyof AggregateArticleTag]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateArticleTag[P]>
+      : GetScalarType<T[P], AggregateArticleTag[P]>
+  }
+
+
+
+
+  export type ArticleTagGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleTagWhereInput
+    orderBy?: ArticleTagOrderByWithAggregationInput | ArticleTagOrderByWithAggregationInput[]
+    by: ArticleTagScalarFieldEnum[] | ArticleTagScalarFieldEnum
+    having?: ArticleTagScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ArticleTagCountAggregateInputType | true
+    _min?: ArticleTagMinAggregateInputType
+    _max?: ArticleTagMaxAggregateInputType
+  }
+
+  export type ArticleTagGroupByOutputType = {
+    id: string
+    articleId: string
+    tagId: string
+    _count: ArticleTagCountAggregateOutputType | null
+    _min: ArticleTagMinAggregateOutputType | null
+    _max: ArticleTagMaxAggregateOutputType | null
+  }
+
+  type GetArticleTagGroupByPayload<T extends ArticleTagGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ArticleTagGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ArticleTagGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ArticleTagGroupByOutputType[P]>
+            : GetScalarType<T[P], ArticleTagGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ArticleTagSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    articleId?: boolean
+    tagId?: boolean
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+    tag?: boolean | TagDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["articleTag"]>
+
+  export type ArticleTagSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    articleId?: boolean
+    tagId?: boolean
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+    tag?: boolean | TagDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["articleTag"]>
+
+  export type ArticleTagSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    articleId?: boolean
+    tagId?: boolean
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+    tag?: boolean | TagDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["articleTag"]>
+
+  export type ArticleTagSelectScalar = {
+    id?: boolean
+    articleId?: boolean
+    tagId?: boolean
+  }
+
+  export type ArticleTagOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "articleId" | "tagId", ExtArgs["result"]["articleTag"]>
+  export type ArticleTagInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+    tag?: boolean | TagDefaultArgs<ExtArgs>
+  }
+  export type ArticleTagIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+    tag?: boolean | TagDefaultArgs<ExtArgs>
+  }
+  export type ArticleTagIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
+    tag?: boolean | TagDefaultArgs<ExtArgs>
+  }
+
+  export type $ArticleTagPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ArticleTag"
+    objects: {
+      article: Prisma.$ArticlePayload<ExtArgs>
+      tag: Prisma.$TagPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      articleId: string
+      tagId: string
+    }, ExtArgs["result"]["articleTag"]>
+    composites: {}
+  }
+
+  type ArticleTagGetPayload<S extends boolean | null | undefined | ArticleTagDefaultArgs> = $Result.GetResult<Prisma.$ArticleTagPayload, S>
+
+  type ArticleTagCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ArticleTagFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ArticleTagCountAggregateInputType | true
+    }
+
+  export interface ArticleTagDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ArticleTag'], meta: { name: 'ArticleTag' } }
+    /**
+     * Find zero or one ArticleTag that matches the filter.
+     * @param {ArticleTagFindUniqueArgs} args - Arguments to find a ArticleTag
+     * @example
+     * // Get one ArticleTag
+     * const articleTag = await prisma.articleTag.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ArticleTagFindUniqueArgs>(args: SelectSubset<T, ArticleTagFindUniqueArgs<ExtArgs>>): Prisma__ArticleTagClient<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ArticleTag that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ArticleTagFindUniqueOrThrowArgs} args - Arguments to find a ArticleTag
+     * @example
+     * // Get one ArticleTag
+     * const articleTag = await prisma.articleTag.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ArticleTagFindUniqueOrThrowArgs>(args: SelectSubset<T, ArticleTagFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ArticleTagClient<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleTag that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleTagFindFirstArgs} args - Arguments to find a ArticleTag
+     * @example
+     * // Get one ArticleTag
+     * const articleTag = await prisma.articleTag.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ArticleTagFindFirstArgs>(args?: SelectSubset<T, ArticleTagFindFirstArgs<ExtArgs>>): Prisma__ArticleTagClient<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleTag that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleTagFindFirstOrThrowArgs} args - Arguments to find a ArticleTag
+     * @example
+     * // Get one ArticleTag
+     * const articleTag = await prisma.articleTag.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ArticleTagFindFirstOrThrowArgs>(args?: SelectSubset<T, ArticleTagFindFirstOrThrowArgs<ExtArgs>>): Prisma__ArticleTagClient<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ArticleTags that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleTagFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ArticleTags
+     * const articleTags = await prisma.articleTag.findMany()
+     * 
+     * // Get first 10 ArticleTags
+     * const articleTags = await prisma.articleTag.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const articleTagWithIdOnly = await prisma.articleTag.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ArticleTagFindManyArgs>(args?: SelectSubset<T, ArticleTagFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ArticleTag.
+     * @param {ArticleTagCreateArgs} args - Arguments to create a ArticleTag.
+     * @example
+     * // Create one ArticleTag
+     * const ArticleTag = await prisma.articleTag.create({
+     *   data: {
+     *     // ... data to create a ArticleTag
+     *   }
+     * })
+     * 
+     */
+    create<T extends ArticleTagCreateArgs>(args: SelectSubset<T, ArticleTagCreateArgs<ExtArgs>>): Prisma__ArticleTagClient<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ArticleTags.
+     * @param {ArticleTagCreateManyArgs} args - Arguments to create many ArticleTags.
+     * @example
+     * // Create many ArticleTags
+     * const articleTag = await prisma.articleTag.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ArticleTagCreateManyArgs>(args?: SelectSubset<T, ArticleTagCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ArticleTags and returns the data saved in the database.
+     * @param {ArticleTagCreateManyAndReturnArgs} args - Arguments to create many ArticleTags.
+     * @example
+     * // Create many ArticleTags
+     * const articleTag = await prisma.articleTag.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ArticleTags and only return the `id`
+     * const articleTagWithIdOnly = await prisma.articleTag.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ArticleTagCreateManyAndReturnArgs>(args?: SelectSubset<T, ArticleTagCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ArticleTag.
+     * @param {ArticleTagDeleteArgs} args - Arguments to delete one ArticleTag.
+     * @example
+     * // Delete one ArticleTag
+     * const ArticleTag = await prisma.articleTag.delete({
+     *   where: {
+     *     // ... filter to delete one ArticleTag
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ArticleTagDeleteArgs>(args: SelectSubset<T, ArticleTagDeleteArgs<ExtArgs>>): Prisma__ArticleTagClient<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ArticleTag.
+     * @param {ArticleTagUpdateArgs} args - Arguments to update one ArticleTag.
+     * @example
+     * // Update one ArticleTag
+     * const articleTag = await prisma.articleTag.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ArticleTagUpdateArgs>(args: SelectSubset<T, ArticleTagUpdateArgs<ExtArgs>>): Prisma__ArticleTagClient<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ArticleTags.
+     * @param {ArticleTagDeleteManyArgs} args - Arguments to filter ArticleTags to delete.
+     * @example
+     * // Delete a few ArticleTags
+     * const { count } = await prisma.articleTag.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ArticleTagDeleteManyArgs>(args?: SelectSubset<T, ArticleTagDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleTags.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleTagUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ArticleTags
+     * const articleTag = await prisma.articleTag.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ArticleTagUpdateManyArgs>(args: SelectSubset<T, ArticleTagUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleTags and returns the data updated in the database.
+     * @param {ArticleTagUpdateManyAndReturnArgs} args - Arguments to update many ArticleTags.
+     * @example
+     * // Update many ArticleTags
+     * const articleTag = await prisma.articleTag.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ArticleTags and only return the `id`
+     * const articleTagWithIdOnly = await prisma.articleTag.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ArticleTagUpdateManyAndReturnArgs>(args: SelectSubset<T, ArticleTagUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ArticleTag.
+     * @param {ArticleTagUpsertArgs} args - Arguments to update or create a ArticleTag.
+     * @example
+     * // Update or create a ArticleTag
+     * const articleTag = await prisma.articleTag.upsert({
+     *   create: {
+     *     // ... data to create a ArticleTag
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ArticleTag we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ArticleTagUpsertArgs>(args: SelectSubset<T, ArticleTagUpsertArgs<ExtArgs>>): Prisma__ArticleTagClient<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ArticleTags.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleTagCountArgs} args - Arguments to filter ArticleTags to count.
+     * @example
+     * // Count the number of ArticleTags
+     * const count = await prisma.articleTag.count({
+     *   where: {
+     *     // ... the filter for the ArticleTags we want to count
+     *   }
+     * })
+    **/
+    count<T extends ArticleTagCountArgs>(
+      args?: Subset<T, ArticleTagCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ArticleTagCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ArticleTag.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleTagAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ArticleTagAggregateArgs>(args: Subset<T, ArticleTagAggregateArgs>): Prisma.PrismaPromise<GetArticleTagAggregateType<T>>
+
+    /**
+     * Group by ArticleTag.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleTagGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ArticleTagGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ArticleTagGroupByArgs['orderBy'] }
+        : { orderBy?: ArticleTagGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ArticleTagGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetArticleTagGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ArticleTag model
+   */
+  readonly fields: ArticleTagFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ArticleTag.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ArticleTagClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    article<T extends ArticleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleDefaultArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tag<T extends TagDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TagDefaultArgs<ExtArgs>>): Prisma__TagClient<$Result.GetResult<Prisma.$TagPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ArticleTag model
+   */
+  interface ArticleTagFieldRefs {
+    readonly id: FieldRef<"ArticleTag", 'String'>
+    readonly articleId: FieldRef<"ArticleTag", 'String'>
+    readonly tagId: FieldRef<"ArticleTag", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ArticleTag findUnique
+   */
+  export type ArticleTagFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleTag to fetch.
+     */
+    where: ArticleTagWhereUniqueInput
+  }
+
+  /**
+   * ArticleTag findUniqueOrThrow
+   */
+  export type ArticleTagFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleTag to fetch.
+     */
+    where: ArticleTagWhereUniqueInput
+  }
+
+  /**
+   * ArticleTag findFirst
+   */
+  export type ArticleTagFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleTag to fetch.
+     */
+    where?: ArticleTagWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleTags to fetch.
+     */
+    orderBy?: ArticleTagOrderByWithRelationInput | ArticleTagOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleTags.
+     */
+    cursor?: ArticleTagWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleTags from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleTags.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleTags.
+     */
+    distinct?: ArticleTagScalarFieldEnum | ArticleTagScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleTag findFirstOrThrow
+   */
+  export type ArticleTagFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleTag to fetch.
+     */
+    where?: ArticleTagWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleTags to fetch.
+     */
+    orderBy?: ArticleTagOrderByWithRelationInput | ArticleTagOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleTags.
+     */
+    cursor?: ArticleTagWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleTags from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleTags.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleTags.
+     */
+    distinct?: ArticleTagScalarFieldEnum | ArticleTagScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleTag findMany
+   */
+  export type ArticleTagFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleTags to fetch.
+     */
+    where?: ArticleTagWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleTags to fetch.
+     */
+    orderBy?: ArticleTagOrderByWithRelationInput | ArticleTagOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ArticleTags.
+     */
+    cursor?: ArticleTagWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleTags from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleTags.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleTags.
+     */
+    distinct?: ArticleTagScalarFieldEnum | ArticleTagScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleTag create
+   */
+  export type ArticleTagCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ArticleTag.
+     */
+    data: XOR<ArticleTagCreateInput, ArticleTagUncheckedCreateInput>
+  }
+
+  /**
+   * ArticleTag createMany
+   */
+  export type ArticleTagCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ArticleTags.
+     */
+    data: ArticleTagCreateManyInput | ArticleTagCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ArticleTag createManyAndReturn
+   */
+  export type ArticleTagCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * The data used to create many ArticleTags.
+     */
+    data: ArticleTagCreateManyInput | ArticleTagCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleTag update
+   */
+  export type ArticleTagUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ArticleTag.
+     */
+    data: XOR<ArticleTagUpdateInput, ArticleTagUncheckedUpdateInput>
+    /**
+     * Choose, which ArticleTag to update.
+     */
+    where: ArticleTagWhereUniqueInput
+  }
+
+  /**
+   * ArticleTag updateMany
+   */
+  export type ArticleTagUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ArticleTags.
+     */
+    data: XOR<ArticleTagUpdateManyMutationInput, ArticleTagUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleTags to update
+     */
+    where?: ArticleTagWhereInput
+    /**
+     * Limit how many ArticleTags to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleTag updateManyAndReturn
+   */
+  export type ArticleTagUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * The data used to update ArticleTags.
+     */
+    data: XOR<ArticleTagUpdateManyMutationInput, ArticleTagUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleTags to update
+     */
+    where?: ArticleTagWhereInput
+    /**
+     * Limit how many ArticleTags to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleTag upsert
+   */
+  export type ArticleTagUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ArticleTag to update in case it exists.
+     */
+    where: ArticleTagWhereUniqueInput
+    /**
+     * In case the ArticleTag found by the `where` argument doesn't exist, create a new ArticleTag with this data.
+     */
+    create: XOR<ArticleTagCreateInput, ArticleTagUncheckedCreateInput>
+    /**
+     * In case the ArticleTag was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ArticleTagUpdateInput, ArticleTagUncheckedUpdateInput>
+  }
+
+  /**
+   * ArticleTag delete
+   */
+  export type ArticleTagDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagInclude<ExtArgs> | null
+    /**
+     * Filter which ArticleTag to delete.
+     */
+    where: ArticleTagWhereUniqueInput
+  }
+
+  /**
+   * ArticleTag deleteMany
+   */
+  export type ArticleTagDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleTags to delete
+     */
+    where?: ArticleTagWhereInput
+    /**
+     * Limit how many ArticleTags to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleTag without action
+   */
+  export type ArticleTagDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleTag
+     */
+    select?: ArticleTagSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleTag
+     */
+    omit?: ArticleTagOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleTagInclude<ExtArgs> | null
   }
 
 
@@ -2645,19 +6197,16 @@ export namespace Prisma {
   export type TagMinAggregateOutputType = {
     id: string | null
     name: string | null
-    slug: string | null
   }
 
   export type TagMaxAggregateOutputType = {
     id: string | null
     name: string | null
-    slug: string | null
   }
 
   export type TagCountAggregateOutputType = {
     id: number
     name: number
-    slug: number
     _all: number
   }
 
@@ -2665,19 +6214,16 @@ export namespace Prisma {
   export type TagMinAggregateInputType = {
     id?: true
     name?: true
-    slug?: true
   }
 
   export type TagMaxAggregateInputType = {
     id?: true
     name?: true
-    slug?: true
   }
 
   export type TagCountAggregateInputType = {
     id?: true
     name?: true
-    slug?: true
     _all?: true
   }
 
@@ -2756,7 +6302,6 @@ export namespace Prisma {
   export type TagGroupByOutputType = {
     id: string
     name: string
-    slug: string
     _count: TagCountAggregateOutputType | null
     _min: TagMinAggregateOutputType | null
     _max: TagMaxAggregateOutputType | null
@@ -2779,32 +6324,28 @@ export namespace Prisma {
   export type TagSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
-    slug?: boolean
-    postTags?: boolean | Tag$postTagsArgs<ExtArgs>
+    articles?: boolean | Tag$articlesArgs<ExtArgs>
     _count?: boolean | TagCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tag"]>
 
   export type TagSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
-    slug?: boolean
   }, ExtArgs["result"]["tag"]>
 
   export type TagSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
-    slug?: boolean
   }, ExtArgs["result"]["tag"]>
 
   export type TagSelectScalar = {
     id?: boolean
     name?: boolean
-    slug?: boolean
   }
 
-  export type TagOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "slug", ExtArgs["result"]["tag"]>
+  export type TagOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name", ExtArgs["result"]["tag"]>
   export type TagInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    postTags?: boolean | Tag$postTagsArgs<ExtArgs>
+    articles?: boolean | Tag$articlesArgs<ExtArgs>
     _count?: boolean | TagCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TagIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2813,12 +6354,11 @@ export namespace Prisma {
   export type $TagPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Tag"
     objects: {
-      postTags: Prisma.$PostTagPayload<ExtArgs>[]
+      articles: Prisma.$ArticleTagPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string
-      slug: string
     }, ExtArgs["result"]["tag"]>
     composites: {}
   }
@@ -3213,7 +6753,7 @@ export namespace Prisma {
    */
   export interface Prisma__TagClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    postTags<T extends Tag$postTagsArgs<ExtArgs> = {}>(args?: Subset<T, Tag$postTagsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    articles<T extends Tag$articlesArgs<ExtArgs> = {}>(args?: Subset<T, Tag$articlesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3245,7 +6785,6 @@ export namespace Prisma {
   interface TagFieldRefs {
     readonly id: FieldRef<"Tag", 'String'>
     readonly name: FieldRef<"Tag", 'String'>
-    readonly slug: FieldRef<"Tag", 'String'>
   }
     
 
@@ -3639,27 +7178,27 @@ export namespace Prisma {
   }
 
   /**
-   * Tag.postTags
+   * Tag.articles
    */
-  export type Tag$postTagsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Tag$articlesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the PostTag
+     * Select specific fields to fetch from the ArticleTag
      */
-    select?: PostTagSelect<ExtArgs> | null
+    select?: ArticleTagSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the PostTag
+     * Omit specific fields from the ArticleTag
      */
-    omit?: PostTagOmit<ExtArgs> | null
+    omit?: ArticleTagOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostTagInclude<ExtArgs> | null
-    where?: PostTagWhereInput
-    orderBy?: PostTagOrderByWithRelationInput | PostTagOrderByWithRelationInput[]
-    cursor?: PostTagWhereUniqueInput
+    include?: ArticleTagInclude<ExtArgs> | null
+    where?: ArticleTagWhereInput
+    orderBy?: ArticleTagOrderByWithRelationInput | ArticleTagOrderByWithRelationInput[]
+    cursor?: ArticleTagWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: PostTagScalarFieldEnum | PostTagScalarFieldEnum[]
+    distinct?: ArticleTagScalarFieldEnum | ArticleTagScalarFieldEnum[]
   }
 
   /**
@@ -3678,1085 +7217,6 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: TagInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model PostTag
-   */
-
-  export type AggregatePostTag = {
-    _count: PostTagCountAggregateOutputType | null
-    _avg: PostTagAvgAggregateOutputType | null
-    _sum: PostTagSumAggregateOutputType | null
-    _min: PostTagMinAggregateOutputType | null
-    _max: PostTagMaxAggregateOutputType | null
-  }
-
-  export type PostTagAvgAggregateOutputType = {
-    position: number | null
-  }
-
-  export type PostTagSumAggregateOutputType = {
-    position: number | null
-  }
-
-  export type PostTagMinAggregateOutputType = {
-    postId: string | null
-    tagId: string | null
-    position: number | null
-  }
-
-  export type PostTagMaxAggregateOutputType = {
-    postId: string | null
-    tagId: string | null
-    position: number | null
-  }
-
-  export type PostTagCountAggregateOutputType = {
-    postId: number
-    tagId: number
-    position: number
-    _all: number
-  }
-
-
-  export type PostTagAvgAggregateInputType = {
-    position?: true
-  }
-
-  export type PostTagSumAggregateInputType = {
-    position?: true
-  }
-
-  export type PostTagMinAggregateInputType = {
-    postId?: true
-    tagId?: true
-    position?: true
-  }
-
-  export type PostTagMaxAggregateInputType = {
-    postId?: true
-    tagId?: true
-    position?: true
-  }
-
-  export type PostTagCountAggregateInputType = {
-    postId?: true
-    tagId?: true
-    position?: true
-    _all?: true
-  }
-
-  export type PostTagAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which PostTag to aggregate.
-     */
-    where?: PostTagWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of PostTags to fetch.
-     */
-    orderBy?: PostTagOrderByWithRelationInput | PostTagOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: PostTagWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` PostTags from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` PostTags.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned PostTags
-    **/
-    _count?: true | PostTagCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: PostTagAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: PostTagSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: PostTagMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: PostTagMaxAggregateInputType
-  }
-
-  export type GetPostTagAggregateType<T extends PostTagAggregateArgs> = {
-        [P in keyof T & keyof AggregatePostTag]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregatePostTag[P]>
-      : GetScalarType<T[P], AggregatePostTag[P]>
-  }
-
-
-
-
-  export type PostTagGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PostTagWhereInput
-    orderBy?: PostTagOrderByWithAggregationInput | PostTagOrderByWithAggregationInput[]
-    by: PostTagScalarFieldEnum[] | PostTagScalarFieldEnum
-    having?: PostTagScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: PostTagCountAggregateInputType | true
-    _avg?: PostTagAvgAggregateInputType
-    _sum?: PostTagSumAggregateInputType
-    _min?: PostTagMinAggregateInputType
-    _max?: PostTagMaxAggregateInputType
-  }
-
-  export type PostTagGroupByOutputType = {
-    postId: string
-    tagId: string
-    position: number
-    _count: PostTagCountAggregateOutputType | null
-    _avg: PostTagAvgAggregateOutputType | null
-    _sum: PostTagSumAggregateOutputType | null
-    _min: PostTagMinAggregateOutputType | null
-    _max: PostTagMaxAggregateOutputType | null
-  }
-
-  type GetPostTagGroupByPayload<T extends PostTagGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<PostTagGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof PostTagGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], PostTagGroupByOutputType[P]>
-            : GetScalarType<T[P], PostTagGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type PostTagSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    postId?: boolean
-    tagId?: boolean
-    position?: boolean
-    post?: boolean | PostDefaultArgs<ExtArgs>
-    tag?: boolean | TagDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["postTag"]>
-
-  export type PostTagSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    postId?: boolean
-    tagId?: boolean
-    position?: boolean
-    post?: boolean | PostDefaultArgs<ExtArgs>
-    tag?: boolean | TagDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["postTag"]>
-
-  export type PostTagSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    postId?: boolean
-    tagId?: boolean
-    position?: boolean
-    post?: boolean | PostDefaultArgs<ExtArgs>
-    tag?: boolean | TagDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["postTag"]>
-
-  export type PostTagSelectScalar = {
-    postId?: boolean
-    tagId?: boolean
-    position?: boolean
-  }
-
-  export type PostTagOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"postId" | "tagId" | "position", ExtArgs["result"]["postTag"]>
-  export type PostTagInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    post?: boolean | PostDefaultArgs<ExtArgs>
-    tag?: boolean | TagDefaultArgs<ExtArgs>
-  }
-  export type PostTagIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    post?: boolean | PostDefaultArgs<ExtArgs>
-    tag?: boolean | TagDefaultArgs<ExtArgs>
-  }
-  export type PostTagIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    post?: boolean | PostDefaultArgs<ExtArgs>
-    tag?: boolean | TagDefaultArgs<ExtArgs>
-  }
-
-  export type $PostTagPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "PostTag"
-    objects: {
-      post: Prisma.$PostPayload<ExtArgs>
-      tag: Prisma.$TagPayload<ExtArgs>
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      postId: string
-      tagId: string
-      position: number
-    }, ExtArgs["result"]["postTag"]>
-    composites: {}
-  }
-
-  type PostTagGetPayload<S extends boolean | null | undefined | PostTagDefaultArgs> = $Result.GetResult<Prisma.$PostTagPayload, S>
-
-  type PostTagCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<PostTagFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: PostTagCountAggregateInputType | true
-    }
-
-  export interface PostTagDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PostTag'], meta: { name: 'PostTag' } }
-    /**
-     * Find zero or one PostTag that matches the filter.
-     * @param {PostTagFindUniqueArgs} args - Arguments to find a PostTag
-     * @example
-     * // Get one PostTag
-     * const postTag = await prisma.postTag.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends PostTagFindUniqueArgs>(args: SelectSubset<T, PostTagFindUniqueArgs<ExtArgs>>): Prisma__PostTagClient<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one PostTag that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {PostTagFindUniqueOrThrowArgs} args - Arguments to find a PostTag
-     * @example
-     * // Get one PostTag
-     * const postTag = await prisma.postTag.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends PostTagFindUniqueOrThrowArgs>(args: SelectSubset<T, PostTagFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PostTagClient<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first PostTag that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostTagFindFirstArgs} args - Arguments to find a PostTag
-     * @example
-     * // Get one PostTag
-     * const postTag = await prisma.postTag.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends PostTagFindFirstArgs>(args?: SelectSubset<T, PostTagFindFirstArgs<ExtArgs>>): Prisma__PostTagClient<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first PostTag that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostTagFindFirstOrThrowArgs} args - Arguments to find a PostTag
-     * @example
-     * // Get one PostTag
-     * const postTag = await prisma.postTag.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends PostTagFindFirstOrThrowArgs>(args?: SelectSubset<T, PostTagFindFirstOrThrowArgs<ExtArgs>>): Prisma__PostTagClient<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more PostTags that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostTagFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all PostTags
-     * const postTags = await prisma.postTag.findMany()
-     * 
-     * // Get first 10 PostTags
-     * const postTags = await prisma.postTag.findMany({ take: 10 })
-     * 
-     * // Only select the `postId`
-     * const postTagWithPostIdOnly = await prisma.postTag.findMany({ select: { postId: true } })
-     * 
-     */
-    findMany<T extends PostTagFindManyArgs>(args?: SelectSubset<T, PostTagFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a PostTag.
-     * @param {PostTagCreateArgs} args - Arguments to create a PostTag.
-     * @example
-     * // Create one PostTag
-     * const PostTag = await prisma.postTag.create({
-     *   data: {
-     *     // ... data to create a PostTag
-     *   }
-     * })
-     * 
-     */
-    create<T extends PostTagCreateArgs>(args: SelectSubset<T, PostTagCreateArgs<ExtArgs>>): Prisma__PostTagClient<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many PostTags.
-     * @param {PostTagCreateManyArgs} args - Arguments to create many PostTags.
-     * @example
-     * // Create many PostTags
-     * const postTag = await prisma.postTag.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends PostTagCreateManyArgs>(args?: SelectSubset<T, PostTagCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many PostTags and returns the data saved in the database.
-     * @param {PostTagCreateManyAndReturnArgs} args - Arguments to create many PostTags.
-     * @example
-     * // Create many PostTags
-     * const postTag = await prisma.postTag.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many PostTags and only return the `postId`
-     * const postTagWithPostIdOnly = await prisma.postTag.createManyAndReturn({
-     *   select: { postId: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends PostTagCreateManyAndReturnArgs>(args?: SelectSubset<T, PostTagCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a PostTag.
-     * @param {PostTagDeleteArgs} args - Arguments to delete one PostTag.
-     * @example
-     * // Delete one PostTag
-     * const PostTag = await prisma.postTag.delete({
-     *   where: {
-     *     // ... filter to delete one PostTag
-     *   }
-     * })
-     * 
-     */
-    delete<T extends PostTagDeleteArgs>(args: SelectSubset<T, PostTagDeleteArgs<ExtArgs>>): Prisma__PostTagClient<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one PostTag.
-     * @param {PostTagUpdateArgs} args - Arguments to update one PostTag.
-     * @example
-     * // Update one PostTag
-     * const postTag = await prisma.postTag.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends PostTagUpdateArgs>(args: SelectSubset<T, PostTagUpdateArgs<ExtArgs>>): Prisma__PostTagClient<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more PostTags.
-     * @param {PostTagDeleteManyArgs} args - Arguments to filter PostTags to delete.
-     * @example
-     * // Delete a few PostTags
-     * const { count } = await prisma.postTag.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends PostTagDeleteManyArgs>(args?: SelectSubset<T, PostTagDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more PostTags.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostTagUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many PostTags
-     * const postTag = await prisma.postTag.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends PostTagUpdateManyArgs>(args: SelectSubset<T, PostTagUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more PostTags and returns the data updated in the database.
-     * @param {PostTagUpdateManyAndReturnArgs} args - Arguments to update many PostTags.
-     * @example
-     * // Update many PostTags
-     * const postTag = await prisma.postTag.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more PostTags and only return the `postId`
-     * const postTagWithPostIdOnly = await prisma.postTag.updateManyAndReturn({
-     *   select: { postId: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends PostTagUpdateManyAndReturnArgs>(args: SelectSubset<T, PostTagUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one PostTag.
-     * @param {PostTagUpsertArgs} args - Arguments to update or create a PostTag.
-     * @example
-     * // Update or create a PostTag
-     * const postTag = await prisma.postTag.upsert({
-     *   create: {
-     *     // ... data to create a PostTag
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the PostTag we want to update
-     *   }
-     * })
-     */
-    upsert<T extends PostTagUpsertArgs>(args: SelectSubset<T, PostTagUpsertArgs<ExtArgs>>): Prisma__PostTagClient<$Result.GetResult<Prisma.$PostTagPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of PostTags.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostTagCountArgs} args - Arguments to filter PostTags to count.
-     * @example
-     * // Count the number of PostTags
-     * const count = await prisma.postTag.count({
-     *   where: {
-     *     // ... the filter for the PostTags we want to count
-     *   }
-     * })
-    **/
-    count<T extends PostTagCountArgs>(
-      args?: Subset<T, PostTagCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], PostTagCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a PostTag.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostTagAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends PostTagAggregateArgs>(args: Subset<T, PostTagAggregateArgs>): Prisma.PrismaPromise<GetPostTagAggregateType<T>>
-
-    /**
-     * Group by PostTag.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostTagGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends PostTagGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: PostTagGroupByArgs['orderBy'] }
-        : { orderBy?: PostTagGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, PostTagGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPostTagGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the PostTag model
-   */
-  readonly fields: PostTagFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for PostTag.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__PostTagClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    post<T extends PostDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PostDefaultArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    tag<T extends TagDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TagDefaultArgs<ExtArgs>>): Prisma__TagClient<$Result.GetResult<Prisma.$TagPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the PostTag model
-   */
-  interface PostTagFieldRefs {
-    readonly postId: FieldRef<"PostTag", 'String'>
-    readonly tagId: FieldRef<"PostTag", 'String'>
-    readonly position: FieldRef<"PostTag", 'Int'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * PostTag findUnique
-   */
-  export type PostTagFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagInclude<ExtArgs> | null
-    /**
-     * Filter, which PostTag to fetch.
-     */
-    where: PostTagWhereUniqueInput
-  }
-
-  /**
-   * PostTag findUniqueOrThrow
-   */
-  export type PostTagFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagInclude<ExtArgs> | null
-    /**
-     * Filter, which PostTag to fetch.
-     */
-    where: PostTagWhereUniqueInput
-  }
-
-  /**
-   * PostTag findFirst
-   */
-  export type PostTagFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagInclude<ExtArgs> | null
-    /**
-     * Filter, which PostTag to fetch.
-     */
-    where?: PostTagWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of PostTags to fetch.
-     */
-    orderBy?: PostTagOrderByWithRelationInput | PostTagOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for PostTags.
-     */
-    cursor?: PostTagWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` PostTags from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` PostTags.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of PostTags.
-     */
-    distinct?: PostTagScalarFieldEnum | PostTagScalarFieldEnum[]
-  }
-
-  /**
-   * PostTag findFirstOrThrow
-   */
-  export type PostTagFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagInclude<ExtArgs> | null
-    /**
-     * Filter, which PostTag to fetch.
-     */
-    where?: PostTagWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of PostTags to fetch.
-     */
-    orderBy?: PostTagOrderByWithRelationInput | PostTagOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for PostTags.
-     */
-    cursor?: PostTagWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` PostTags from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` PostTags.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of PostTags.
-     */
-    distinct?: PostTagScalarFieldEnum | PostTagScalarFieldEnum[]
-  }
-
-  /**
-   * PostTag findMany
-   */
-  export type PostTagFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagInclude<ExtArgs> | null
-    /**
-     * Filter, which PostTags to fetch.
-     */
-    where?: PostTagWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of PostTags to fetch.
-     */
-    orderBy?: PostTagOrderByWithRelationInput | PostTagOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing PostTags.
-     */
-    cursor?: PostTagWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` PostTags from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` PostTags.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of PostTags.
-     */
-    distinct?: PostTagScalarFieldEnum | PostTagScalarFieldEnum[]
-  }
-
-  /**
-   * PostTag create
-   */
-  export type PostTagCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagInclude<ExtArgs> | null
-    /**
-     * The data needed to create a PostTag.
-     */
-    data: XOR<PostTagCreateInput, PostTagUncheckedCreateInput>
-  }
-
-  /**
-   * PostTag createMany
-   */
-  export type PostTagCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many PostTags.
-     */
-    data: PostTagCreateManyInput | PostTagCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * PostTag createManyAndReturn
-   */
-  export type PostTagCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * The data used to create many PostTags.
-     */
-    data: PostTagCreateManyInput | PostTagCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * PostTag update
-   */
-  export type PostTagUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagInclude<ExtArgs> | null
-    /**
-     * The data needed to update a PostTag.
-     */
-    data: XOR<PostTagUpdateInput, PostTagUncheckedUpdateInput>
-    /**
-     * Choose, which PostTag to update.
-     */
-    where: PostTagWhereUniqueInput
-  }
-
-  /**
-   * PostTag updateMany
-   */
-  export type PostTagUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update PostTags.
-     */
-    data: XOR<PostTagUpdateManyMutationInput, PostTagUncheckedUpdateManyInput>
-    /**
-     * Filter which PostTags to update
-     */
-    where?: PostTagWhereInput
-    /**
-     * Limit how many PostTags to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * PostTag updateManyAndReturn
-   */
-  export type PostTagUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * The data used to update PostTags.
-     */
-    data: XOR<PostTagUpdateManyMutationInput, PostTagUncheckedUpdateManyInput>
-    /**
-     * Filter which PostTags to update
-     */
-    where?: PostTagWhereInput
-    /**
-     * Limit how many PostTags to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * PostTag upsert
-   */
-  export type PostTagUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagInclude<ExtArgs> | null
-    /**
-     * The filter to search for the PostTag to update in case it exists.
-     */
-    where: PostTagWhereUniqueInput
-    /**
-     * In case the PostTag found by the `where` argument doesn't exist, create a new PostTag with this data.
-     */
-    create: XOR<PostTagCreateInput, PostTagUncheckedCreateInput>
-    /**
-     * In case the PostTag was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<PostTagUpdateInput, PostTagUncheckedUpdateInput>
-  }
-
-  /**
-   * PostTag delete
-   */
-  export type PostTagDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagInclude<ExtArgs> | null
-    /**
-     * Filter which PostTag to delete.
-     */
-    where: PostTagWhereUniqueInput
-  }
-
-  /**
-   * PostTag deleteMany
-   */
-  export type PostTagDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which PostTags to delete
-     */
-    where?: PostTagWhereInput
-    /**
-     * Limit how many PostTags to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * PostTag without action
-   */
-  export type PostTagDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the PostTag
-     */
-    select?: PostTagSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the PostTag
-     */
-    omit?: PostTagOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PostTagInclude<ExtArgs> | null
   }
 
 
@@ -6950,7 +9410,7 @@ export namespace Prisma {
     alt?: boolean
     articleId?: boolean
     uploadedOn?: boolean
-    article?: boolean | PostDefaultArgs<ExtArgs>
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["media"]>
 
   export type MediaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -6959,7 +9419,7 @@ export namespace Prisma {
     alt?: boolean
     articleId?: boolean
     uploadedOn?: boolean
-    article?: boolean | PostDefaultArgs<ExtArgs>
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["media"]>
 
   export type MediaSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -6968,7 +9428,7 @@ export namespace Prisma {
     alt?: boolean
     articleId?: boolean
     uploadedOn?: boolean
-    article?: boolean | PostDefaultArgs<ExtArgs>
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["media"]>
 
   export type MediaSelectScalar = {
@@ -6981,19 +9441,19 @@ export namespace Prisma {
 
   export type MediaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "url" | "alt" | "articleId" | "uploadedOn", ExtArgs["result"]["media"]>
   export type MediaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    article?: boolean | PostDefaultArgs<ExtArgs>
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
   }
   export type MediaIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    article?: boolean | PostDefaultArgs<ExtArgs>
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
   }
   export type MediaIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    article?: boolean | PostDefaultArgs<ExtArgs>
+    article?: boolean | ArticleDefaultArgs<ExtArgs>
   }
 
   export type $MediaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Media"
     objects: {
-      article: Prisma.$PostPayload<ExtArgs>
+      article: Prisma.$ArticlePayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7395,7 +9855,7 @@ export namespace Prisma {
    */
   export interface Prisma__MediaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    article<T extends PostDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PostDefaultArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    article<T extends ArticleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleDefaultArgs<ExtArgs>>): Prisma__ArticleClient<$Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7863,41 +10323,66 @@ export namespace Prisma {
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-  export const PostScalarFieldEnum: {
+  export const ArticleScalarFieldEnum: {
     id: 'id',
-    title: 'title',
-    description: 'description',
-    post: 'post',
-    category: 'category',
-    draftedBy: 'draftedBy',
-    ownedBy: 'ownedBy',
-    publishedOn: 'publishedOn',
-    createdOn: 'createdOn',
-    updatedOn: 'updatedOn',
-    coverImage: 'coverImage',
-    imageHint: 'imageHint',
-    views: 'views'
+    accountId: 'accountId',
+    featuredImage: 'featuredImage',
+    originalLanguage: 'originalLanguage',
+    status: 'status',
+    lastUpdated: 'lastUpdated'
   };
 
-  export type PostScalarFieldEnum = (typeof PostScalarFieldEnum)[keyof typeof PostScalarFieldEnum]
+  export type ArticleScalarFieldEnum = (typeof ArticleScalarFieldEnum)[keyof typeof ArticleScalarFieldEnum]
+
+
+  export const ArticleVariationsScalarFieldEnum: {
+    id: 'id',
+    articleId: 'articleId',
+    language: 'language',
+    title: 'title',
+    slug: 'slug',
+    excerpt: 'excerpt',
+    summary: 'summary',
+    content: 'content',
+    status: 'status',
+    publishedOn: 'publishedOn',
+    lastUpdated: 'lastUpdated'
+  };
+
+  export type ArticleVariationsScalarFieldEnum = (typeof ArticleVariationsScalarFieldEnum)[keyof typeof ArticleVariationsScalarFieldEnum]
+
+
+  export const ArticleDraftsScalarFieldEnum: {
+    id: 'id',
+    ownerId: 'ownerId',
+    articleId: 'articleId',
+    variationId: 'variationId',
+    slug: 'slug',
+    title: 'title',
+    excerpt: 'excerpt',
+    summary: 'summary',
+    content: 'content',
+    status: 'status'
+  };
+
+  export type ArticleDraftsScalarFieldEnum = (typeof ArticleDraftsScalarFieldEnum)[keyof typeof ArticleDraftsScalarFieldEnum]
+
+
+  export const ArticleTagScalarFieldEnum: {
+    id: 'id',
+    articleId: 'articleId',
+    tagId: 'tagId'
+  };
+
+  export type ArticleTagScalarFieldEnum = (typeof ArticleTagScalarFieldEnum)[keyof typeof ArticleTagScalarFieldEnum]
 
 
   export const TagScalarFieldEnum: {
     id: 'id',
-    name: 'name',
-    slug: 'slug'
+    name: 'name'
   };
 
   export type TagScalarFieldEnum = (typeof TagScalarFieldEnum)[keyof typeof TagScalarFieldEnum]
-
-
-  export const PostTagScalarFieldEnum: {
-    postId: 'postId',
-    tagId: 'tagId',
-    position: 'position'
-  };
-
-  export type PostTagScalarFieldEnum = (typeof PostTagScalarFieldEnum)[keyof typeof PostTagScalarFieldEnum]
 
 
   export const AccountScalarFieldEnum: {
@@ -8004,156 +10489,328 @@ export namespace Prisma {
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
-
-
-  /**
-   * Reference to a field of type 'Float'
-   */
-  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float[]'
-   */
-  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
   /**
    * Deep Input Types
    */
 
 
-  export type PostWhereInput = {
-    AND?: PostWhereInput | PostWhereInput[]
-    OR?: PostWhereInput[]
-    NOT?: PostWhereInput | PostWhereInput[]
-    id?: StringFilter<"Post"> | string
-    title?: StringFilter<"Post"> | string
-    description?: StringFilter<"Post"> | string
-    post?: StringFilter<"Post"> | string
-    category?: StringFilter<"Post"> | string
-    draftedBy?: StringFilter<"Post"> | string
-    ownedBy?: StringFilter<"Post"> | string
-    publishedOn?: DateTimeNullableFilter<"Post"> | Date | string | null
-    createdOn?: DateTimeFilter<"Post"> | Date | string
-    updatedOn?: DateTimeFilter<"Post"> | Date | string
-    coverImage?: StringNullableFilter<"Post"> | string | null
-    imageHint?: StringNullableFilter<"Post"> | string | null
-    views?: IntFilter<"Post"> | number
+  export type ArticleWhereInput = {
+    AND?: ArticleWhereInput | ArticleWhereInput[]
+    OR?: ArticleWhereInput[]
+    NOT?: ArticleWhereInput | ArticleWhereInput[]
+    id?: UuidFilter<"Article"> | string
+    accountId?: StringFilter<"Article"> | string
+    featuredImage?: StringNullableFilter<"Article"> | string | null
+    originalLanguage?: StringFilter<"Article"> | string
+    status?: StringFilter<"Article"> | string
+    lastUpdated?: DateTimeFilter<"Article"> | Date | string
+    variations?: ArticleVariationsListRelationFilter
+    drafts?: ArticleDraftsListRelationFilter
+    tags?: ArticleTagListRelationFilter
     media?: MediaListRelationFilter
-    postTags?: PostTagListRelationFilter
   }
 
-  export type PostOrderByWithRelationInput = {
+  export type ArticleOrderByWithRelationInput = {
     id?: SortOrder
-    title?: SortOrder
-    description?: SortOrder
-    post?: SortOrder
-    category?: SortOrder
-    draftedBy?: SortOrder
-    ownedBy?: SortOrder
-    publishedOn?: SortOrderInput | SortOrder
-    createdOn?: SortOrder
-    updatedOn?: SortOrder
-    coverImage?: SortOrderInput | SortOrder
-    imageHint?: SortOrderInput | SortOrder
-    views?: SortOrder
+    accountId?: SortOrder
+    featuredImage?: SortOrderInput | SortOrder
+    originalLanguage?: SortOrder
+    status?: SortOrder
+    lastUpdated?: SortOrder
+    variations?: ArticleVariationsOrderByRelationAggregateInput
+    drafts?: ArticleDraftsOrderByRelationAggregateInput
+    tags?: ArticleTagOrderByRelationAggregateInput
     media?: MediaOrderByRelationAggregateInput
-    postTags?: PostTagOrderByRelationAggregateInput
   }
 
-  export type PostWhereUniqueInput = Prisma.AtLeast<{
+  export type ArticleWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: PostWhereInput | PostWhereInput[]
-    OR?: PostWhereInput[]
-    NOT?: PostWhereInput | PostWhereInput[]
-    title?: StringFilter<"Post"> | string
-    description?: StringFilter<"Post"> | string
-    post?: StringFilter<"Post"> | string
-    category?: StringFilter<"Post"> | string
-    draftedBy?: StringFilter<"Post"> | string
-    ownedBy?: StringFilter<"Post"> | string
-    publishedOn?: DateTimeNullableFilter<"Post"> | Date | string | null
-    createdOn?: DateTimeFilter<"Post"> | Date | string
-    updatedOn?: DateTimeFilter<"Post"> | Date | string
-    coverImage?: StringNullableFilter<"Post"> | string | null
-    imageHint?: StringNullableFilter<"Post"> | string | null
-    views?: IntFilter<"Post"> | number
+    AND?: ArticleWhereInput | ArticleWhereInput[]
+    OR?: ArticleWhereInput[]
+    NOT?: ArticleWhereInput | ArticleWhereInput[]
+    accountId?: StringFilter<"Article"> | string
+    featuredImage?: StringNullableFilter<"Article"> | string | null
+    originalLanguage?: StringFilter<"Article"> | string
+    status?: StringFilter<"Article"> | string
+    lastUpdated?: DateTimeFilter<"Article"> | Date | string
+    variations?: ArticleVariationsListRelationFilter
+    drafts?: ArticleDraftsListRelationFilter
+    tags?: ArticleTagListRelationFilter
     media?: MediaListRelationFilter
-    postTags?: PostTagListRelationFilter
   }, "id">
 
-  export type PostOrderByWithAggregationInput = {
+  export type ArticleOrderByWithAggregationInput = {
     id?: SortOrder
-    title?: SortOrder
-    description?: SortOrder
-    post?: SortOrder
-    category?: SortOrder
-    draftedBy?: SortOrder
-    ownedBy?: SortOrder
-    publishedOn?: SortOrderInput | SortOrder
-    createdOn?: SortOrder
-    updatedOn?: SortOrder
-    coverImage?: SortOrderInput | SortOrder
-    imageHint?: SortOrderInput | SortOrder
-    views?: SortOrder
-    _count?: PostCountOrderByAggregateInput
-    _avg?: PostAvgOrderByAggregateInput
-    _max?: PostMaxOrderByAggregateInput
-    _min?: PostMinOrderByAggregateInput
-    _sum?: PostSumOrderByAggregateInput
+    accountId?: SortOrder
+    featuredImage?: SortOrderInput | SortOrder
+    originalLanguage?: SortOrder
+    status?: SortOrder
+    lastUpdated?: SortOrder
+    _count?: ArticleCountOrderByAggregateInput
+    _max?: ArticleMaxOrderByAggregateInput
+    _min?: ArticleMinOrderByAggregateInput
   }
 
-  export type PostScalarWhereWithAggregatesInput = {
-    AND?: PostScalarWhereWithAggregatesInput | PostScalarWhereWithAggregatesInput[]
-    OR?: PostScalarWhereWithAggregatesInput[]
-    NOT?: PostScalarWhereWithAggregatesInput | PostScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Post"> | string
-    title?: StringWithAggregatesFilter<"Post"> | string
-    description?: StringWithAggregatesFilter<"Post"> | string
-    post?: StringWithAggregatesFilter<"Post"> | string
-    category?: StringWithAggregatesFilter<"Post"> | string
-    draftedBy?: StringWithAggregatesFilter<"Post"> | string
-    ownedBy?: StringWithAggregatesFilter<"Post"> | string
-    publishedOn?: DateTimeNullableWithAggregatesFilter<"Post"> | Date | string | null
-    createdOn?: DateTimeWithAggregatesFilter<"Post"> | Date | string
-    updatedOn?: DateTimeWithAggregatesFilter<"Post"> | Date | string
-    coverImage?: StringNullableWithAggregatesFilter<"Post"> | string | null
-    imageHint?: StringNullableWithAggregatesFilter<"Post"> | string | null
-    views?: IntWithAggregatesFilter<"Post"> | number
+  export type ArticleScalarWhereWithAggregatesInput = {
+    AND?: ArticleScalarWhereWithAggregatesInput | ArticleScalarWhereWithAggregatesInput[]
+    OR?: ArticleScalarWhereWithAggregatesInput[]
+    NOT?: ArticleScalarWhereWithAggregatesInput | ArticleScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"Article"> | string
+    accountId?: StringWithAggregatesFilter<"Article"> | string
+    featuredImage?: StringNullableWithAggregatesFilter<"Article"> | string | null
+    originalLanguage?: StringWithAggregatesFilter<"Article"> | string
+    status?: StringWithAggregatesFilter<"Article"> | string
+    lastUpdated?: DateTimeWithAggregatesFilter<"Article"> | Date | string
+  }
+
+  export type ArticleVariationsWhereInput = {
+    AND?: ArticleVariationsWhereInput | ArticleVariationsWhereInput[]
+    OR?: ArticleVariationsWhereInput[]
+    NOT?: ArticleVariationsWhereInput | ArticleVariationsWhereInput[]
+    id?: UuidFilter<"ArticleVariations"> | string
+    articleId?: UuidFilter<"ArticleVariations"> | string
+    language?: StringFilter<"ArticleVariations"> | string
+    title?: StringFilter<"ArticleVariations"> | string
+    slug?: StringFilter<"ArticleVariations"> | string
+    excerpt?: StringNullableFilter<"ArticleVariations"> | string | null
+    summary?: StringNullableFilter<"ArticleVariations"> | string | null
+    content?: StringFilter<"ArticleVariations"> | string
+    status?: StringFilter<"ArticleVariations"> | string
+    publishedOn?: DateTimeNullableFilter<"ArticleVariations"> | Date | string | null
+    lastUpdated?: DateTimeFilter<"ArticleVariations"> | Date | string
+    article?: XOR<ArticleScalarRelationFilter, ArticleWhereInput>
+    drafts?: ArticleDraftsListRelationFilter
+  }
+
+  export type ArticleVariationsOrderByWithRelationInput = {
+    id?: SortOrder
+    articleId?: SortOrder
+    language?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrderInput | SortOrder
+    summary?: SortOrderInput | SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    publishedOn?: SortOrderInput | SortOrder
+    lastUpdated?: SortOrder
+    article?: ArticleOrderByWithRelationInput
+    drafts?: ArticleDraftsOrderByRelationAggregateInput
+  }
+
+  export type ArticleVariationsWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    language_slug?: ArticleVariationsLanguageSlugCompoundUniqueInput
+    AND?: ArticleVariationsWhereInput | ArticleVariationsWhereInput[]
+    OR?: ArticleVariationsWhereInput[]
+    NOT?: ArticleVariationsWhereInput | ArticleVariationsWhereInput[]
+    articleId?: UuidFilter<"ArticleVariations"> | string
+    language?: StringFilter<"ArticleVariations"> | string
+    title?: StringFilter<"ArticleVariations"> | string
+    slug?: StringFilter<"ArticleVariations"> | string
+    excerpt?: StringNullableFilter<"ArticleVariations"> | string | null
+    summary?: StringNullableFilter<"ArticleVariations"> | string | null
+    content?: StringFilter<"ArticleVariations"> | string
+    status?: StringFilter<"ArticleVariations"> | string
+    publishedOn?: DateTimeNullableFilter<"ArticleVariations"> | Date | string | null
+    lastUpdated?: DateTimeFilter<"ArticleVariations"> | Date | string
+    article?: XOR<ArticleScalarRelationFilter, ArticleWhereInput>
+    drafts?: ArticleDraftsListRelationFilter
+  }, "id" | "language_slug">
+
+  export type ArticleVariationsOrderByWithAggregationInput = {
+    id?: SortOrder
+    articleId?: SortOrder
+    language?: SortOrder
+    title?: SortOrder
+    slug?: SortOrder
+    excerpt?: SortOrderInput | SortOrder
+    summary?: SortOrderInput | SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    publishedOn?: SortOrderInput | SortOrder
+    lastUpdated?: SortOrder
+    _count?: ArticleVariationsCountOrderByAggregateInput
+    _max?: ArticleVariationsMaxOrderByAggregateInput
+    _min?: ArticleVariationsMinOrderByAggregateInput
+  }
+
+  export type ArticleVariationsScalarWhereWithAggregatesInput = {
+    AND?: ArticleVariationsScalarWhereWithAggregatesInput | ArticleVariationsScalarWhereWithAggregatesInput[]
+    OR?: ArticleVariationsScalarWhereWithAggregatesInput[]
+    NOT?: ArticleVariationsScalarWhereWithAggregatesInput | ArticleVariationsScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"ArticleVariations"> | string
+    articleId?: UuidWithAggregatesFilter<"ArticleVariations"> | string
+    language?: StringWithAggregatesFilter<"ArticleVariations"> | string
+    title?: StringWithAggregatesFilter<"ArticleVariations"> | string
+    slug?: StringWithAggregatesFilter<"ArticleVariations"> | string
+    excerpt?: StringNullableWithAggregatesFilter<"ArticleVariations"> | string | null
+    summary?: StringNullableWithAggregatesFilter<"ArticleVariations"> | string | null
+    content?: StringWithAggregatesFilter<"ArticleVariations"> | string
+    status?: StringWithAggregatesFilter<"ArticleVariations"> | string
+    publishedOn?: DateTimeNullableWithAggregatesFilter<"ArticleVariations"> | Date | string | null
+    lastUpdated?: DateTimeWithAggregatesFilter<"ArticleVariations"> | Date | string
+  }
+
+  export type ArticleDraftsWhereInput = {
+    AND?: ArticleDraftsWhereInput | ArticleDraftsWhereInput[]
+    OR?: ArticleDraftsWhereInput[]
+    NOT?: ArticleDraftsWhereInput | ArticleDraftsWhereInput[]
+    id?: UuidFilter<"ArticleDrafts"> | string
+    ownerId?: StringFilter<"ArticleDrafts"> | string
+    articleId?: UuidNullableFilter<"ArticleDrafts"> | string | null
+    variationId?: UuidNullableFilter<"ArticleDrafts"> | string | null
+    slug?: StringFilter<"ArticleDrafts"> | string
+    title?: StringFilter<"ArticleDrafts"> | string
+    excerpt?: StringNullableFilter<"ArticleDrafts"> | string | null
+    summary?: StringNullableFilter<"ArticleDrafts"> | string | null
+    content?: StringFilter<"ArticleDrafts"> | string
+    status?: StringFilter<"ArticleDrafts"> | string
+    article?: XOR<ArticleNullableScalarRelationFilter, ArticleWhereInput> | null
+    variation?: XOR<ArticleVariationsNullableScalarRelationFilter, ArticleVariationsWhereInput> | null
+  }
+
+  export type ArticleDraftsOrderByWithRelationInput = {
+    id?: SortOrder
+    ownerId?: SortOrder
+    articleId?: SortOrderInput | SortOrder
+    variationId?: SortOrderInput | SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    excerpt?: SortOrderInput | SortOrder
+    summary?: SortOrderInput | SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    article?: ArticleOrderByWithRelationInput
+    variation?: ArticleVariationsOrderByWithRelationInput
+  }
+
+  export type ArticleDraftsWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ArticleDraftsWhereInput | ArticleDraftsWhereInput[]
+    OR?: ArticleDraftsWhereInput[]
+    NOT?: ArticleDraftsWhereInput | ArticleDraftsWhereInput[]
+    ownerId?: StringFilter<"ArticleDrafts"> | string
+    articleId?: UuidNullableFilter<"ArticleDrafts"> | string | null
+    variationId?: UuidNullableFilter<"ArticleDrafts"> | string | null
+    slug?: StringFilter<"ArticleDrafts"> | string
+    title?: StringFilter<"ArticleDrafts"> | string
+    excerpt?: StringNullableFilter<"ArticleDrafts"> | string | null
+    summary?: StringNullableFilter<"ArticleDrafts"> | string | null
+    content?: StringFilter<"ArticleDrafts"> | string
+    status?: StringFilter<"ArticleDrafts"> | string
+    article?: XOR<ArticleNullableScalarRelationFilter, ArticleWhereInput> | null
+    variation?: XOR<ArticleVariationsNullableScalarRelationFilter, ArticleVariationsWhereInput> | null
+  }, "id">
+
+  export type ArticleDraftsOrderByWithAggregationInput = {
+    id?: SortOrder
+    ownerId?: SortOrder
+    articleId?: SortOrderInput | SortOrder
+    variationId?: SortOrderInput | SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    excerpt?: SortOrderInput | SortOrder
+    summary?: SortOrderInput | SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    _count?: ArticleDraftsCountOrderByAggregateInput
+    _max?: ArticleDraftsMaxOrderByAggregateInput
+    _min?: ArticleDraftsMinOrderByAggregateInput
+  }
+
+  export type ArticleDraftsScalarWhereWithAggregatesInput = {
+    AND?: ArticleDraftsScalarWhereWithAggregatesInput | ArticleDraftsScalarWhereWithAggregatesInput[]
+    OR?: ArticleDraftsScalarWhereWithAggregatesInput[]
+    NOT?: ArticleDraftsScalarWhereWithAggregatesInput | ArticleDraftsScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"ArticleDrafts"> | string
+    ownerId?: StringWithAggregatesFilter<"ArticleDrafts"> | string
+    articleId?: UuidNullableWithAggregatesFilter<"ArticleDrafts"> | string | null
+    variationId?: UuidNullableWithAggregatesFilter<"ArticleDrafts"> | string | null
+    slug?: StringWithAggregatesFilter<"ArticleDrafts"> | string
+    title?: StringWithAggregatesFilter<"ArticleDrafts"> | string
+    excerpt?: StringNullableWithAggregatesFilter<"ArticleDrafts"> | string | null
+    summary?: StringNullableWithAggregatesFilter<"ArticleDrafts"> | string | null
+    content?: StringWithAggregatesFilter<"ArticleDrafts"> | string
+    status?: StringWithAggregatesFilter<"ArticleDrafts"> | string
+  }
+
+  export type ArticleTagWhereInput = {
+    AND?: ArticleTagWhereInput | ArticleTagWhereInput[]
+    OR?: ArticleTagWhereInput[]
+    NOT?: ArticleTagWhereInput | ArticleTagWhereInput[]
+    id?: UuidFilter<"ArticleTag"> | string
+    articleId?: UuidFilter<"ArticleTag"> | string
+    tagId?: UuidFilter<"ArticleTag"> | string
+    article?: XOR<ArticleScalarRelationFilter, ArticleWhereInput>
+    tag?: XOR<TagScalarRelationFilter, TagWhereInput>
+  }
+
+  export type ArticleTagOrderByWithRelationInput = {
+    id?: SortOrder
+    articleId?: SortOrder
+    tagId?: SortOrder
+    article?: ArticleOrderByWithRelationInput
+    tag?: TagOrderByWithRelationInput
+  }
+
+  export type ArticleTagWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    articleId_tagId?: ArticleTagArticleIdTagIdCompoundUniqueInput
+    AND?: ArticleTagWhereInput | ArticleTagWhereInput[]
+    OR?: ArticleTagWhereInput[]
+    NOT?: ArticleTagWhereInput | ArticleTagWhereInput[]
+    articleId?: UuidFilter<"ArticleTag"> | string
+    tagId?: UuidFilter<"ArticleTag"> | string
+    article?: XOR<ArticleScalarRelationFilter, ArticleWhereInput>
+    tag?: XOR<TagScalarRelationFilter, TagWhereInput>
+  }, "id" | "articleId_tagId">
+
+  export type ArticleTagOrderByWithAggregationInput = {
+    id?: SortOrder
+    articleId?: SortOrder
+    tagId?: SortOrder
+    _count?: ArticleTagCountOrderByAggregateInput
+    _max?: ArticleTagMaxOrderByAggregateInput
+    _min?: ArticleTagMinOrderByAggregateInput
+  }
+
+  export type ArticleTagScalarWhereWithAggregatesInput = {
+    AND?: ArticleTagScalarWhereWithAggregatesInput | ArticleTagScalarWhereWithAggregatesInput[]
+    OR?: ArticleTagScalarWhereWithAggregatesInput[]
+    NOT?: ArticleTagScalarWhereWithAggregatesInput | ArticleTagScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"ArticleTag"> | string
+    articleId?: UuidWithAggregatesFilter<"ArticleTag"> | string
+    tagId?: UuidWithAggregatesFilter<"ArticleTag"> | string
   }
 
   export type TagWhereInput = {
     AND?: TagWhereInput | TagWhereInput[]
     OR?: TagWhereInput[]
     NOT?: TagWhereInput | TagWhereInput[]
-    id?: StringFilter<"Tag"> | string
+    id?: UuidFilter<"Tag"> | string
     name?: StringFilter<"Tag"> | string
-    slug?: StringFilter<"Tag"> | string
-    postTags?: PostTagListRelationFilter
+    articles?: ArticleTagListRelationFilter
   }
 
   export type TagOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrder
-    slug?: SortOrder
-    postTags?: PostTagOrderByRelationAggregateInput
+    articles?: ArticleTagOrderByRelationAggregateInput
   }
 
   export type TagWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     name?: string
-    slug?: string
     AND?: TagWhereInput | TagWhereInput[]
     OR?: TagWhereInput[]
     NOT?: TagWhereInput | TagWhereInput[]
-    postTags?: PostTagListRelationFilter
-  }, "id" | "slug" | "name">
+    articles?: ArticleTagListRelationFilter
+  }, "id" | "name">
 
   export type TagOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
-    slug?: SortOrder
     _count?: TagCountOrderByAggregateInput
     _max?: TagMaxOrderByAggregateInput
     _min?: TagMinOrderByAggregateInput
@@ -8163,61 +10820,8 @@ export namespace Prisma {
     AND?: TagScalarWhereWithAggregatesInput | TagScalarWhereWithAggregatesInput[]
     OR?: TagScalarWhereWithAggregatesInput[]
     NOT?: TagScalarWhereWithAggregatesInput | TagScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Tag"> | string
+    id?: UuidWithAggregatesFilter<"Tag"> | string
     name?: StringWithAggregatesFilter<"Tag"> | string
-    slug?: StringWithAggregatesFilter<"Tag"> | string
-  }
-
-  export type PostTagWhereInput = {
-    AND?: PostTagWhereInput | PostTagWhereInput[]
-    OR?: PostTagWhereInput[]
-    NOT?: PostTagWhereInput | PostTagWhereInput[]
-    postId?: StringFilter<"PostTag"> | string
-    tagId?: StringFilter<"PostTag"> | string
-    position?: IntFilter<"PostTag"> | number
-    post?: XOR<PostScalarRelationFilter, PostWhereInput>
-    tag?: XOR<TagScalarRelationFilter, TagWhereInput>
-  }
-
-  export type PostTagOrderByWithRelationInput = {
-    postId?: SortOrder
-    tagId?: SortOrder
-    position?: SortOrder
-    post?: PostOrderByWithRelationInput
-    tag?: TagOrderByWithRelationInput
-  }
-
-  export type PostTagWhereUniqueInput = Prisma.AtLeast<{
-    postId_position?: PostTagPostIdPositionCompoundUniqueInput
-    postId_tagId?: PostTagPostIdTagIdCompoundUniqueInput
-    AND?: PostTagWhereInput | PostTagWhereInput[]
-    OR?: PostTagWhereInput[]
-    NOT?: PostTagWhereInput | PostTagWhereInput[]
-    postId?: StringFilter<"PostTag"> | string
-    tagId?: StringFilter<"PostTag"> | string
-    position?: IntFilter<"PostTag"> | number
-    post?: XOR<PostScalarRelationFilter, PostWhereInput>
-    tag?: XOR<TagScalarRelationFilter, TagWhereInput>
-  }, "postId_tagId" | "postId_position">
-
-  export type PostTagOrderByWithAggregationInput = {
-    postId?: SortOrder
-    tagId?: SortOrder
-    position?: SortOrder
-    _count?: PostTagCountOrderByAggregateInput
-    _avg?: PostTagAvgOrderByAggregateInput
-    _max?: PostTagMaxOrderByAggregateInput
-    _min?: PostTagMinOrderByAggregateInput
-    _sum?: PostTagSumOrderByAggregateInput
-  }
-
-  export type PostTagScalarWhereWithAggregatesInput = {
-    AND?: PostTagScalarWhereWithAggregatesInput | PostTagScalarWhereWithAggregatesInput[]
-    OR?: PostTagScalarWhereWithAggregatesInput[]
-    NOT?: PostTagScalarWhereWithAggregatesInput | PostTagScalarWhereWithAggregatesInput[]
-    postId?: StringWithAggregatesFilter<"PostTag"> | string
-    tagId?: StringWithAggregatesFilter<"PostTag"> | string
-    position?: IntWithAggregatesFilter<"PostTag"> | number
   }
 
   export type AccountWhereInput = {
@@ -8341,9 +10945,9 @@ export namespace Prisma {
     id?: StringFilter<"Media"> | string
     url?: StringFilter<"Media"> | string
     alt?: StringFilter<"Media"> | string
-    articleId?: StringFilter<"Media"> | string
+    articleId?: UuidFilter<"Media"> | string
     uploadedOn?: DateTimeFilter<"Media"> | Date | string
-    article?: XOR<PostScalarRelationFilter, PostWhereInput>
+    article?: XOR<ArticleScalarRelationFilter, ArticleWhereInput>
   }
 
   export type MediaOrderByWithRelationInput = {
@@ -8352,7 +10956,7 @@ export namespace Prisma {
     alt?: SortOrder
     articleId?: SortOrder
     uploadedOn?: SortOrder
-    article?: PostOrderByWithRelationInput
+    article?: ArticleOrderByWithRelationInput
   }
 
   export type MediaWhereUniqueInput = Prisma.AtLeast<{
@@ -8362,9 +10966,9 @@ export namespace Prisma {
     NOT?: MediaWhereInput | MediaWhereInput[]
     url?: StringFilter<"Media"> | string
     alt?: StringFilter<"Media"> | string
-    articleId?: StringFilter<"Media"> | string
+    articleId?: UuidFilter<"Media"> | string
     uploadedOn?: DateTimeFilter<"Media"> | Date | string
-    article?: XOR<PostScalarRelationFilter, PostWhereInput>
+    article?: XOR<ArticleScalarRelationFilter, ArticleWhereInput>
   }, "id">
 
   export type MediaOrderByWithAggregationInput = {
@@ -8385,214 +10989,356 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Media"> | string
     url?: StringWithAggregatesFilter<"Media"> | string
     alt?: StringWithAggregatesFilter<"Media"> | string
-    articleId?: StringWithAggregatesFilter<"Media"> | string
+    articleId?: UuidWithAggregatesFilter<"Media"> | string
     uploadedOn?: DateTimeWithAggregatesFilter<"Media"> | Date | string
   }
 
-  export type PostCreateInput = {
+  export type ArticleCreateInput = {
     id?: string
-    title: string
-    description?: string
-    post: string
-    category?: string
-    draftedBy: string
-    ownedBy: string
-    publishedOn?: Date | string | null
-    createdOn?: Date | string
-    updatedOn?: Date | string
-    coverImage?: string | null
-    imageHint?: string | null
-    views?: number
+    accountId: string
+    featuredImage?: string | null
+    originalLanguage?: string
+    status?: string
+    lastUpdated?: Date | string
+    variations?: ArticleVariationsCreateNestedManyWithoutArticleInput
+    drafts?: ArticleDraftsCreateNestedManyWithoutArticleInput
+    tags?: ArticleTagCreateNestedManyWithoutArticleInput
     media?: MediaCreateNestedManyWithoutArticleInput
-    postTags?: PostTagCreateNestedManyWithoutPostInput
   }
 
-  export type PostUncheckedCreateInput = {
+  export type ArticleUncheckedCreateInput = {
     id?: string
-    title: string
-    description?: string
-    post: string
-    category?: string
-    draftedBy: string
-    ownedBy: string
-    publishedOn?: Date | string | null
-    createdOn?: Date | string
-    updatedOn?: Date | string
-    coverImage?: string | null
-    imageHint?: string | null
-    views?: number
+    accountId: string
+    featuredImage?: string | null
+    originalLanguage?: string
+    status?: string
+    lastUpdated?: Date | string
+    variations?: ArticleVariationsUncheckedCreateNestedManyWithoutArticleInput
+    drafts?: ArticleDraftsUncheckedCreateNestedManyWithoutArticleInput
+    tags?: ArticleTagUncheckedCreateNestedManyWithoutArticleInput
     media?: MediaUncheckedCreateNestedManyWithoutArticleInput
-    postTags?: PostTagUncheckedCreateNestedManyWithoutPostInput
   }
 
-  export type PostUpdateInput = {
+  export type ArticleUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    post?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
-    draftedBy?: StringFieldUpdateOperationsInput | string
-    ownedBy?: StringFieldUpdateOperationsInput | string
-    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    imageHint?: NullableStringFieldUpdateOperationsInput | string | null
-    views?: IntFieldUpdateOperationsInput | number
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    variations?: ArticleVariationsUpdateManyWithoutArticleNestedInput
+    drafts?: ArticleDraftsUpdateManyWithoutArticleNestedInput
+    tags?: ArticleTagUpdateManyWithoutArticleNestedInput
     media?: MediaUpdateManyWithoutArticleNestedInput
-    postTags?: PostTagUpdateManyWithoutPostNestedInput
   }
 
-  export type PostUncheckedUpdateInput = {
+  export type ArticleUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    post?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
-    draftedBy?: StringFieldUpdateOperationsInput | string
-    ownedBy?: StringFieldUpdateOperationsInput | string
-    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    imageHint?: NullableStringFieldUpdateOperationsInput | string | null
-    views?: IntFieldUpdateOperationsInput | number
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    variations?: ArticleVariationsUncheckedUpdateManyWithoutArticleNestedInput
+    drafts?: ArticleDraftsUncheckedUpdateManyWithoutArticleNestedInput
+    tags?: ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
     media?: MediaUncheckedUpdateManyWithoutArticleNestedInput
-    postTags?: PostTagUncheckedUpdateManyWithoutPostNestedInput
   }
 
-  export type PostCreateManyInput = {
+  export type ArticleCreateManyInput = {
     id?: string
+    accountId: string
+    featuredImage?: string | null
+    originalLanguage?: string
+    status?: string
+    lastUpdated?: Date | string
+  }
+
+  export type ArticleUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArticleUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArticleVariationsCreateInput = {
+    id?: string
+    language: string
     title: string
-    description?: string
-    post: string
-    category?: string
-    draftedBy: string
-    ownedBy: string
+    slug: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
     publishedOn?: Date | string | null
-    createdOn?: Date | string
-    updatedOn?: Date | string
-    coverImage?: string | null
-    imageHint?: string | null
-    views?: number
+    lastUpdated?: Date | string
+    article: ArticleCreateNestedOneWithoutVariationsInput
+    drafts?: ArticleDraftsCreateNestedManyWithoutVariationInput
   }
 
-  export type PostUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    post?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
-    draftedBy?: StringFieldUpdateOperationsInput | string
-    ownedBy?: StringFieldUpdateOperationsInput | string
-    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    imageHint?: NullableStringFieldUpdateOperationsInput | string | null
-    views?: IntFieldUpdateOperationsInput | number
+  export type ArticleVariationsUncheckedCreateInput = {
+    id?: string
+    articleId: string
+    language: string
+    title: string
+    slug: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+    publishedOn?: Date | string | null
+    lastUpdated?: Date | string
+    drafts?: ArticleDraftsUncheckedCreateNestedManyWithoutVariationInput
   }
 
-  export type PostUncheckedUpdateManyInput = {
+  export type ArticleVariationsUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    post?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
-    draftedBy?: StringFieldUpdateOperationsInput | string
-    ownedBy?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
     publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    imageHint?: NullableStringFieldUpdateOperationsInput | string | null
-    views?: IntFieldUpdateOperationsInput | number
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    article?: ArticleUpdateOneRequiredWithoutVariationsNestedInput
+    drafts?: ArticleDraftsUpdateManyWithoutVariationNestedInput
+  }
+
+  export type ArticleVariationsUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    articleId?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    drafts?: ArticleDraftsUncheckedUpdateManyWithoutVariationNestedInput
+  }
+
+  export type ArticleVariationsCreateManyInput = {
+    id?: string
+    articleId: string
+    language: string
+    title: string
+    slug: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+    publishedOn?: Date | string | null
+    lastUpdated?: Date | string
+  }
+
+  export type ArticleVariationsUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArticleVariationsUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    articleId?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArticleDraftsCreateInput = {
+    id?: string
+    ownerId: string
+    slug: string
+    title: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+    article?: ArticleCreateNestedOneWithoutDraftsInput
+    variation?: ArticleVariationsCreateNestedOneWithoutDraftsInput
+  }
+
+  export type ArticleDraftsUncheckedCreateInput = {
+    id?: string
+    ownerId: string
+    articleId?: string | null
+    variationId?: string | null
+    slug: string
+    title: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+  }
+
+  export type ArticleDraftsUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    article?: ArticleUpdateOneWithoutDraftsNestedInput
+    variation?: ArticleVariationsUpdateOneWithoutDraftsNestedInput
+  }
+
+  export type ArticleDraftsUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    articleId?: NullableStringFieldUpdateOperationsInput | string | null
+    variationId?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ArticleDraftsCreateManyInput = {
+    id?: string
+    ownerId: string
+    articleId?: string | null
+    variationId?: string | null
+    slug: string
+    title: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+  }
+
+  export type ArticleDraftsUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ArticleDraftsUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    articleId?: NullableStringFieldUpdateOperationsInput | string | null
+    variationId?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ArticleTagCreateInput = {
+    id?: string
+    article: ArticleCreateNestedOneWithoutTagsInput
+    tag: TagCreateNestedOneWithoutArticlesInput
+  }
+
+  export type ArticleTagUncheckedCreateInput = {
+    id?: string
+    articleId: string
+    tagId: string
+  }
+
+  export type ArticleTagUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    article?: ArticleUpdateOneRequiredWithoutTagsNestedInput
+    tag?: TagUpdateOneRequiredWithoutArticlesNestedInput
+  }
+
+  export type ArticleTagUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    articleId?: StringFieldUpdateOperationsInput | string
+    tagId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ArticleTagCreateManyInput = {
+    id?: string
+    articleId: string
+    tagId: string
+  }
+
+  export type ArticleTagUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ArticleTagUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    articleId?: StringFieldUpdateOperationsInput | string
+    tagId?: StringFieldUpdateOperationsInput | string
   }
 
   export type TagCreateInput = {
     id?: string
     name: string
-    slug: string
-    postTags?: PostTagCreateNestedManyWithoutTagInput
+    articles?: ArticleTagCreateNestedManyWithoutTagInput
   }
 
   export type TagUncheckedCreateInput = {
     id?: string
     name: string
-    slug: string
-    postTags?: PostTagUncheckedCreateNestedManyWithoutTagInput
+    articles?: ArticleTagUncheckedCreateNestedManyWithoutTagInput
   }
 
   export type TagUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    postTags?: PostTagUpdateManyWithoutTagNestedInput
+    articles?: ArticleTagUpdateManyWithoutTagNestedInput
   }
 
   export type TagUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    postTags?: PostTagUncheckedUpdateManyWithoutTagNestedInput
+    articles?: ArticleTagUncheckedUpdateManyWithoutTagNestedInput
   }
 
   export type TagCreateManyInput = {
     id?: string
     name: string
-    slug: string
   }
 
   export type TagUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
   }
 
   export type TagUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type PostTagCreateInput = {
-    position?: number
-    post: PostCreateNestedOneWithoutPostTagsInput
-    tag: TagCreateNestedOneWithoutPostTagsInput
-  }
-
-  export type PostTagUncheckedCreateInput = {
-    postId: string
-    tagId: string
-    position?: number
-  }
-
-  export type PostTagUpdateInput = {
-    position?: IntFieldUpdateOperationsInput | number
-    post?: PostUpdateOneRequiredWithoutPostTagsNestedInput
-    tag?: TagUpdateOneRequiredWithoutPostTagsNestedInput
-  }
-
-  export type PostTagUncheckedUpdateInput = {
-    postId?: StringFieldUpdateOperationsInput | string
-    tagId?: StringFieldUpdateOperationsInput | string
-    position?: IntFieldUpdateOperationsInput | number
-  }
-
-  export type PostTagCreateManyInput = {
-    postId: string
-    tagId: string
-    position?: number
-  }
-
-  export type PostTagUpdateManyMutationInput = {
-    position?: IntFieldUpdateOperationsInput | number
-  }
-
-  export type PostTagUncheckedUpdateManyInput = {
-    postId?: StringFieldUpdateOperationsInput | string
-    tagId?: StringFieldUpdateOperationsInput | string
-    position?: IntFieldUpdateOperationsInput | number
   }
 
   export type AccountCreateInput = {
@@ -8726,7 +11472,7 @@ export namespace Prisma {
     url: string
     alt: string
     uploadedOn?: Date | string
-    article: PostCreateNestedOneWithoutMediaInput
+    article: ArticleCreateNestedOneWithoutMediaInput
   }
 
   export type MediaUncheckedCreateInput = {
@@ -8742,7 +11488,7 @@ export namespace Prisma {
     url?: StringFieldUpdateOperationsInput | string
     alt?: StringFieldUpdateOperationsInput | string
     uploadedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    article?: PostUpdateOneRequiredWithoutMediaNestedInput
+    article?: ArticleUpdateOneRequiredWithoutMediaNestedInput
   }
 
   export type MediaUncheckedUpdateInput = {
@@ -8776,6 +11522,18 @@ export namespace Prisma {
     uploadedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type UuidFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidFilter<$PrismaModel> | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -8789,28 +11547,6 @@ export namespace Prisma {
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     mode?: QueryMode
     not?: NestedStringFilter<$PrismaModel> | string
-  }
-
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type DateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
@@ -8828,15 +11564,33 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+  export type DateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type ArticleVariationsListRelationFilter = {
+    every?: ArticleVariationsWhereInput
+    some?: ArticleVariationsWhereInput
+    none?: ArticleVariationsWhereInput
+  }
+
+  export type ArticleDraftsListRelationFilter = {
+    every?: ArticleDraftsWhereInput
+    some?: ArticleDraftsWhereInput
+    none?: ArticleDraftsWhereInput
+  }
+
+  export type ArticleTagListRelationFilter = {
+    every?: ArticleTagWhereInput
+    some?: ArticleTagWhereInput
+    none?: ArticleTagWhereInput
   }
 
   export type MediaListRelationFilter = {
@@ -8845,79 +11599,67 @@ export namespace Prisma {
     none?: MediaWhereInput
   }
 
-  export type PostTagListRelationFilter = {
-    every?: PostTagWhereInput
-    some?: PostTagWhereInput
-    none?: PostTagWhereInput
-  }
-
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type ArticleVariationsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ArticleDraftsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ArticleTagOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type MediaOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
-  export type PostTagOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type PostCountOrderByAggregateInput = {
+  export type ArticleCountOrderByAggregateInput = {
     id?: SortOrder
-    title?: SortOrder
-    description?: SortOrder
-    post?: SortOrder
-    category?: SortOrder
-    draftedBy?: SortOrder
-    ownedBy?: SortOrder
-    publishedOn?: SortOrder
-    createdOn?: SortOrder
-    updatedOn?: SortOrder
-    coverImage?: SortOrder
-    imageHint?: SortOrder
-    views?: SortOrder
+    accountId?: SortOrder
+    featuredImage?: SortOrder
+    originalLanguage?: SortOrder
+    status?: SortOrder
+    lastUpdated?: SortOrder
   }
 
-  export type PostAvgOrderByAggregateInput = {
-    views?: SortOrder
-  }
-
-  export type PostMaxOrderByAggregateInput = {
+  export type ArticleMaxOrderByAggregateInput = {
     id?: SortOrder
-    title?: SortOrder
-    description?: SortOrder
-    post?: SortOrder
-    category?: SortOrder
-    draftedBy?: SortOrder
-    ownedBy?: SortOrder
-    publishedOn?: SortOrder
-    createdOn?: SortOrder
-    updatedOn?: SortOrder
-    coverImage?: SortOrder
-    imageHint?: SortOrder
-    views?: SortOrder
+    accountId?: SortOrder
+    featuredImage?: SortOrder
+    originalLanguage?: SortOrder
+    status?: SortOrder
+    lastUpdated?: SortOrder
   }
 
-  export type PostMinOrderByAggregateInput = {
+  export type ArticleMinOrderByAggregateInput = {
     id?: SortOrder
-    title?: SortOrder
-    description?: SortOrder
-    post?: SortOrder
-    category?: SortOrder
-    draftedBy?: SortOrder
-    ownedBy?: SortOrder
-    publishedOn?: SortOrder
-    createdOn?: SortOrder
-    updatedOn?: SortOrder
-    coverImage?: SortOrder
-    imageHint?: SortOrder
-    views?: SortOrder
+    accountId?: SortOrder
+    featuredImage?: SortOrder
+    originalLanguage?: SortOrder
+    status?: SortOrder
+    lastUpdated?: SortOrder
   }
 
-  export type PostSumOrderByAggregateInput = {
-    views?: SortOrder
+  export type UuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -8938,34 +11680,6 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
-  }
-
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
   export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -8984,43 +11698,171 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
     _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type TagCountOrderByAggregateInput = {
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type ArticleScalarRelationFilter = {
+    is?: ArticleWhereInput
+    isNot?: ArticleWhereInput
+  }
+
+  export type ArticleVariationsLanguageSlugCompoundUniqueInput = {
+    language: string
+    slug: string
+  }
+
+  export type ArticleVariationsCountOrderByAggregateInput = {
     id?: SortOrder
-    name?: SortOrder
+    articleId?: SortOrder
+    language?: SortOrder
+    title?: SortOrder
     slug?: SortOrder
+    excerpt?: SortOrder
+    summary?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    publishedOn?: SortOrder
+    lastUpdated?: SortOrder
   }
 
-  export type TagMaxOrderByAggregateInput = {
+  export type ArticleVariationsMaxOrderByAggregateInput = {
     id?: SortOrder
-    name?: SortOrder
+    articleId?: SortOrder
+    language?: SortOrder
+    title?: SortOrder
     slug?: SortOrder
+    excerpt?: SortOrder
+    summary?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    publishedOn?: SortOrder
+    lastUpdated?: SortOrder
   }
 
-  export type TagMinOrderByAggregateInput = {
+  export type ArticleVariationsMinOrderByAggregateInput = {
     id?: SortOrder
-    name?: SortOrder
+    articleId?: SortOrder
+    language?: SortOrder
+    title?: SortOrder
     slug?: SortOrder
+    excerpt?: SortOrder
+    summary?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    publishedOn?: SortOrder
+    lastUpdated?: SortOrder
   }
 
-  export type PostScalarRelationFilter = {
-    is?: PostWhereInput
-    isNot?: PostWhereInput
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type UuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type ArticleNullableScalarRelationFilter = {
+    is?: ArticleWhereInput | null
+    isNot?: ArticleWhereInput | null
+  }
+
+  export type ArticleVariationsNullableScalarRelationFilter = {
+    is?: ArticleVariationsWhereInput | null
+    isNot?: ArticleVariationsWhereInput | null
+  }
+
+  export type ArticleDraftsCountOrderByAggregateInput = {
+    id?: SortOrder
+    ownerId?: SortOrder
+    articleId?: SortOrder
+    variationId?: SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    excerpt?: SortOrder
+    summary?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+  }
+
+  export type ArticleDraftsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    ownerId?: SortOrder
+    articleId?: SortOrder
+    variationId?: SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    excerpt?: SortOrder
+    summary?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+  }
+
+  export type ArticleDraftsMinOrderByAggregateInput = {
+    id?: SortOrder
+    ownerId?: SortOrder
+    articleId?: SortOrder
+    variationId?: SortOrder
+    slug?: SortOrder
+    title?: SortOrder
+    excerpt?: SortOrder
+    summary?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+  }
+
+  export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type TagScalarRelationFilter = {
@@ -9028,40 +11870,42 @@ export namespace Prisma {
     isNot?: TagWhereInput
   }
 
-  export type PostTagPostIdPositionCompoundUniqueInput = {
-    postId: string
-    position: number
-  }
-
-  export type PostTagPostIdTagIdCompoundUniqueInput = {
-    postId: string
+  export type ArticleTagArticleIdTagIdCompoundUniqueInput = {
+    articleId: string
     tagId: string
   }
 
-  export type PostTagCountOrderByAggregateInput = {
-    postId?: SortOrder
+  export type ArticleTagCountOrderByAggregateInput = {
+    id?: SortOrder
+    articleId?: SortOrder
     tagId?: SortOrder
-    position?: SortOrder
   }
 
-  export type PostTagAvgOrderByAggregateInput = {
-    position?: SortOrder
-  }
-
-  export type PostTagMaxOrderByAggregateInput = {
-    postId?: SortOrder
+  export type ArticleTagMaxOrderByAggregateInput = {
+    id?: SortOrder
+    articleId?: SortOrder
     tagId?: SortOrder
-    position?: SortOrder
   }
 
-  export type PostTagMinOrderByAggregateInput = {
-    postId?: SortOrder
+  export type ArticleTagMinOrderByAggregateInput = {
+    id?: SortOrder
+    articleId?: SortOrder
     tagId?: SortOrder
-    position?: SortOrder
   }
 
-  export type PostTagSumOrderByAggregateInput = {
-    position?: SortOrder
+  export type TagCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+  }
+
+  export type TagMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+  }
+
+  export type TagMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
   }
 
   export type AccountCountOrderByAggregateInput = {
@@ -9142,6 +11986,27 @@ export namespace Prisma {
     uploadedOn?: SortOrder
   }
 
+  export type ArticleVariationsCreateNestedManyWithoutArticleInput = {
+    create?: XOR<ArticleVariationsCreateWithoutArticleInput, ArticleVariationsUncheckedCreateWithoutArticleInput> | ArticleVariationsCreateWithoutArticleInput[] | ArticleVariationsUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleVariationsCreateOrConnectWithoutArticleInput | ArticleVariationsCreateOrConnectWithoutArticleInput[]
+    createMany?: ArticleVariationsCreateManyArticleInputEnvelope
+    connect?: ArticleVariationsWhereUniqueInput | ArticleVariationsWhereUniqueInput[]
+  }
+
+  export type ArticleDraftsCreateNestedManyWithoutArticleInput = {
+    create?: XOR<ArticleDraftsCreateWithoutArticleInput, ArticleDraftsUncheckedCreateWithoutArticleInput> | ArticleDraftsCreateWithoutArticleInput[] | ArticleDraftsUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleDraftsCreateOrConnectWithoutArticleInput | ArticleDraftsCreateOrConnectWithoutArticleInput[]
+    createMany?: ArticleDraftsCreateManyArticleInputEnvelope
+    connect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+  }
+
+  export type ArticleTagCreateNestedManyWithoutArticleInput = {
+    create?: XOR<ArticleTagCreateWithoutArticleInput, ArticleTagUncheckedCreateWithoutArticleInput> | ArticleTagCreateWithoutArticleInput[] | ArticleTagUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleTagCreateOrConnectWithoutArticleInput | ArticleTagCreateOrConnectWithoutArticleInput[]
+    createMany?: ArticleTagCreateManyArticleInputEnvelope
+    connect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+  }
+
   export type MediaCreateNestedManyWithoutArticleInput = {
     create?: XOR<MediaCreateWithoutArticleInput, MediaUncheckedCreateWithoutArticleInput> | MediaCreateWithoutArticleInput[] | MediaUncheckedCreateWithoutArticleInput[]
     connectOrCreate?: MediaCreateOrConnectWithoutArticleInput | MediaCreateOrConnectWithoutArticleInput[]
@@ -9149,11 +12014,25 @@ export namespace Prisma {
     connect?: MediaWhereUniqueInput | MediaWhereUniqueInput[]
   }
 
-  export type PostTagCreateNestedManyWithoutPostInput = {
-    create?: XOR<PostTagCreateWithoutPostInput, PostTagUncheckedCreateWithoutPostInput> | PostTagCreateWithoutPostInput[] | PostTagUncheckedCreateWithoutPostInput[]
-    connectOrCreate?: PostTagCreateOrConnectWithoutPostInput | PostTagCreateOrConnectWithoutPostInput[]
-    createMany?: PostTagCreateManyPostInputEnvelope
-    connect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
+  export type ArticleVariationsUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<ArticleVariationsCreateWithoutArticleInput, ArticleVariationsUncheckedCreateWithoutArticleInput> | ArticleVariationsCreateWithoutArticleInput[] | ArticleVariationsUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleVariationsCreateOrConnectWithoutArticleInput | ArticleVariationsCreateOrConnectWithoutArticleInput[]
+    createMany?: ArticleVariationsCreateManyArticleInputEnvelope
+    connect?: ArticleVariationsWhereUniqueInput | ArticleVariationsWhereUniqueInput[]
+  }
+
+  export type ArticleDraftsUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<ArticleDraftsCreateWithoutArticleInput, ArticleDraftsUncheckedCreateWithoutArticleInput> | ArticleDraftsCreateWithoutArticleInput[] | ArticleDraftsUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleDraftsCreateOrConnectWithoutArticleInput | ArticleDraftsCreateOrConnectWithoutArticleInput[]
+    createMany?: ArticleDraftsCreateManyArticleInputEnvelope
+    connect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+  }
+
+  export type ArticleTagUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<ArticleTagCreateWithoutArticleInput, ArticleTagUncheckedCreateWithoutArticleInput> | ArticleTagCreateWithoutArticleInput[] | ArticleTagUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleTagCreateOrConnectWithoutArticleInput | ArticleTagCreateOrConnectWithoutArticleInput[]
+    createMany?: ArticleTagCreateManyArticleInputEnvelope
+    connect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
   }
 
   export type MediaUncheckedCreateNestedManyWithoutArticleInput = {
@@ -9163,35 +12042,58 @@ export namespace Prisma {
     connect?: MediaWhereUniqueInput | MediaWhereUniqueInput[]
   }
 
-  export type PostTagUncheckedCreateNestedManyWithoutPostInput = {
-    create?: XOR<PostTagCreateWithoutPostInput, PostTagUncheckedCreateWithoutPostInput> | PostTagCreateWithoutPostInput[] | PostTagUncheckedCreateWithoutPostInput[]
-    connectOrCreate?: PostTagCreateOrConnectWithoutPostInput | PostTagCreateOrConnectWithoutPostInput[]
-    createMany?: PostTagCreateManyPostInputEnvelope
-    connect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-  }
-
   export type StringFieldUpdateOperationsInput = {
     set?: string
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
-  }
-
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
     set?: string | null
   }
 
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type ArticleVariationsUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<ArticleVariationsCreateWithoutArticleInput, ArticleVariationsUncheckedCreateWithoutArticleInput> | ArticleVariationsCreateWithoutArticleInput[] | ArticleVariationsUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleVariationsCreateOrConnectWithoutArticleInput | ArticleVariationsCreateOrConnectWithoutArticleInput[]
+    upsert?: ArticleVariationsUpsertWithWhereUniqueWithoutArticleInput | ArticleVariationsUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: ArticleVariationsCreateManyArticleInputEnvelope
+    set?: ArticleVariationsWhereUniqueInput | ArticleVariationsWhereUniqueInput[]
+    disconnect?: ArticleVariationsWhereUniqueInput | ArticleVariationsWhereUniqueInput[]
+    delete?: ArticleVariationsWhereUniqueInput | ArticleVariationsWhereUniqueInput[]
+    connect?: ArticleVariationsWhereUniqueInput | ArticleVariationsWhereUniqueInput[]
+    update?: ArticleVariationsUpdateWithWhereUniqueWithoutArticleInput | ArticleVariationsUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: ArticleVariationsUpdateManyWithWhereWithoutArticleInput | ArticleVariationsUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: ArticleVariationsScalarWhereInput | ArticleVariationsScalarWhereInput[]
+  }
+
+  export type ArticleDraftsUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<ArticleDraftsCreateWithoutArticleInput, ArticleDraftsUncheckedCreateWithoutArticleInput> | ArticleDraftsCreateWithoutArticleInput[] | ArticleDraftsUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleDraftsCreateOrConnectWithoutArticleInput | ArticleDraftsCreateOrConnectWithoutArticleInput[]
+    upsert?: ArticleDraftsUpsertWithWhereUniqueWithoutArticleInput | ArticleDraftsUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: ArticleDraftsCreateManyArticleInputEnvelope
+    set?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    disconnect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    delete?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    connect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    update?: ArticleDraftsUpdateWithWhereUniqueWithoutArticleInput | ArticleDraftsUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: ArticleDraftsUpdateManyWithWhereWithoutArticleInput | ArticleDraftsUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: ArticleDraftsScalarWhereInput | ArticleDraftsScalarWhereInput[]
+  }
+
+  export type ArticleTagUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<ArticleTagCreateWithoutArticleInput, ArticleTagUncheckedCreateWithoutArticleInput> | ArticleTagCreateWithoutArticleInput[] | ArticleTagUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleTagCreateOrConnectWithoutArticleInput | ArticleTagCreateOrConnectWithoutArticleInput[]
+    upsert?: ArticleTagUpsertWithWhereUniqueWithoutArticleInput | ArticleTagUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: ArticleTagCreateManyArticleInputEnvelope
+    set?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    disconnect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    delete?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    connect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    update?: ArticleTagUpdateWithWhereUniqueWithoutArticleInput | ArticleTagUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: ArticleTagUpdateManyWithWhereWithoutArticleInput | ArticleTagUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: ArticleTagScalarWhereInput | ArticleTagScalarWhereInput[]
   }
 
   export type MediaUpdateManyWithoutArticleNestedInput = {
@@ -9208,18 +12110,46 @@ export namespace Prisma {
     deleteMany?: MediaScalarWhereInput | MediaScalarWhereInput[]
   }
 
-  export type PostTagUpdateManyWithoutPostNestedInput = {
-    create?: XOR<PostTagCreateWithoutPostInput, PostTagUncheckedCreateWithoutPostInput> | PostTagCreateWithoutPostInput[] | PostTagUncheckedCreateWithoutPostInput[]
-    connectOrCreate?: PostTagCreateOrConnectWithoutPostInput | PostTagCreateOrConnectWithoutPostInput[]
-    upsert?: PostTagUpsertWithWhereUniqueWithoutPostInput | PostTagUpsertWithWhereUniqueWithoutPostInput[]
-    createMany?: PostTagCreateManyPostInputEnvelope
-    set?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    disconnect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    delete?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    connect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    update?: PostTagUpdateWithWhereUniqueWithoutPostInput | PostTagUpdateWithWhereUniqueWithoutPostInput[]
-    updateMany?: PostTagUpdateManyWithWhereWithoutPostInput | PostTagUpdateManyWithWhereWithoutPostInput[]
-    deleteMany?: PostTagScalarWhereInput | PostTagScalarWhereInput[]
+  export type ArticleVariationsUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<ArticleVariationsCreateWithoutArticleInput, ArticleVariationsUncheckedCreateWithoutArticleInput> | ArticleVariationsCreateWithoutArticleInput[] | ArticleVariationsUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleVariationsCreateOrConnectWithoutArticleInput | ArticleVariationsCreateOrConnectWithoutArticleInput[]
+    upsert?: ArticleVariationsUpsertWithWhereUniqueWithoutArticleInput | ArticleVariationsUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: ArticleVariationsCreateManyArticleInputEnvelope
+    set?: ArticleVariationsWhereUniqueInput | ArticleVariationsWhereUniqueInput[]
+    disconnect?: ArticleVariationsWhereUniqueInput | ArticleVariationsWhereUniqueInput[]
+    delete?: ArticleVariationsWhereUniqueInput | ArticleVariationsWhereUniqueInput[]
+    connect?: ArticleVariationsWhereUniqueInput | ArticleVariationsWhereUniqueInput[]
+    update?: ArticleVariationsUpdateWithWhereUniqueWithoutArticleInput | ArticleVariationsUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: ArticleVariationsUpdateManyWithWhereWithoutArticleInput | ArticleVariationsUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: ArticleVariationsScalarWhereInput | ArticleVariationsScalarWhereInput[]
+  }
+
+  export type ArticleDraftsUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<ArticleDraftsCreateWithoutArticleInput, ArticleDraftsUncheckedCreateWithoutArticleInput> | ArticleDraftsCreateWithoutArticleInput[] | ArticleDraftsUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleDraftsCreateOrConnectWithoutArticleInput | ArticleDraftsCreateOrConnectWithoutArticleInput[]
+    upsert?: ArticleDraftsUpsertWithWhereUniqueWithoutArticleInput | ArticleDraftsUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: ArticleDraftsCreateManyArticleInputEnvelope
+    set?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    disconnect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    delete?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    connect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    update?: ArticleDraftsUpdateWithWhereUniqueWithoutArticleInput | ArticleDraftsUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: ArticleDraftsUpdateManyWithWhereWithoutArticleInput | ArticleDraftsUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: ArticleDraftsScalarWhereInput | ArticleDraftsScalarWhereInput[]
+  }
+
+  export type ArticleTagUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<ArticleTagCreateWithoutArticleInput, ArticleTagUncheckedCreateWithoutArticleInput> | ArticleTagCreateWithoutArticleInput[] | ArticleTagUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleTagCreateOrConnectWithoutArticleInput | ArticleTagCreateOrConnectWithoutArticleInput[]
+    upsert?: ArticleTagUpsertWithWhereUniqueWithoutArticleInput | ArticleTagUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: ArticleTagCreateManyArticleInputEnvelope
+    set?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    disconnect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    delete?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    connect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    update?: ArticleTagUpdateWithWhereUniqueWithoutArticleInput | ArticleTagUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: ArticleTagUpdateManyWithWhereWithoutArticleInput | ArticleTagUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: ArticleTagScalarWhereInput | ArticleTagScalarWhereInput[]
   }
 
   export type MediaUncheckedUpdateManyWithoutArticleNestedInput = {
@@ -9236,102 +12166,191 @@ export namespace Prisma {
     deleteMany?: MediaScalarWhereInput | MediaScalarWhereInput[]
   }
 
-  export type PostTagUncheckedUpdateManyWithoutPostNestedInput = {
-    create?: XOR<PostTagCreateWithoutPostInput, PostTagUncheckedCreateWithoutPostInput> | PostTagCreateWithoutPostInput[] | PostTagUncheckedCreateWithoutPostInput[]
-    connectOrCreate?: PostTagCreateOrConnectWithoutPostInput | PostTagCreateOrConnectWithoutPostInput[]
-    upsert?: PostTagUpsertWithWhereUniqueWithoutPostInput | PostTagUpsertWithWhereUniqueWithoutPostInput[]
-    createMany?: PostTagCreateManyPostInputEnvelope
-    set?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    disconnect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    delete?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    connect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    update?: PostTagUpdateWithWhereUniqueWithoutPostInput | PostTagUpdateWithWhereUniqueWithoutPostInput[]
-    updateMany?: PostTagUpdateManyWithWhereWithoutPostInput | PostTagUpdateManyWithWhereWithoutPostInput[]
-    deleteMany?: PostTagScalarWhereInput | PostTagScalarWhereInput[]
+  export type ArticleCreateNestedOneWithoutVariationsInput = {
+    create?: XOR<ArticleCreateWithoutVariationsInput, ArticleUncheckedCreateWithoutVariationsInput>
+    connectOrCreate?: ArticleCreateOrConnectWithoutVariationsInput
+    connect?: ArticleWhereUniqueInput
   }
 
-  export type PostTagCreateNestedManyWithoutTagInput = {
-    create?: XOR<PostTagCreateWithoutTagInput, PostTagUncheckedCreateWithoutTagInput> | PostTagCreateWithoutTagInput[] | PostTagUncheckedCreateWithoutTagInput[]
-    connectOrCreate?: PostTagCreateOrConnectWithoutTagInput | PostTagCreateOrConnectWithoutTagInput[]
-    createMany?: PostTagCreateManyTagInputEnvelope
-    connect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
+  export type ArticleDraftsCreateNestedManyWithoutVariationInput = {
+    create?: XOR<ArticleDraftsCreateWithoutVariationInput, ArticleDraftsUncheckedCreateWithoutVariationInput> | ArticleDraftsCreateWithoutVariationInput[] | ArticleDraftsUncheckedCreateWithoutVariationInput[]
+    connectOrCreate?: ArticleDraftsCreateOrConnectWithoutVariationInput | ArticleDraftsCreateOrConnectWithoutVariationInput[]
+    createMany?: ArticleDraftsCreateManyVariationInputEnvelope
+    connect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
   }
 
-  export type PostTagUncheckedCreateNestedManyWithoutTagInput = {
-    create?: XOR<PostTagCreateWithoutTagInput, PostTagUncheckedCreateWithoutTagInput> | PostTagCreateWithoutTagInput[] | PostTagUncheckedCreateWithoutTagInput[]
-    connectOrCreate?: PostTagCreateOrConnectWithoutTagInput | PostTagCreateOrConnectWithoutTagInput[]
-    createMany?: PostTagCreateManyTagInputEnvelope
-    connect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
+  export type ArticleDraftsUncheckedCreateNestedManyWithoutVariationInput = {
+    create?: XOR<ArticleDraftsCreateWithoutVariationInput, ArticleDraftsUncheckedCreateWithoutVariationInput> | ArticleDraftsCreateWithoutVariationInput[] | ArticleDraftsUncheckedCreateWithoutVariationInput[]
+    connectOrCreate?: ArticleDraftsCreateOrConnectWithoutVariationInput | ArticleDraftsCreateOrConnectWithoutVariationInput[]
+    createMany?: ArticleDraftsCreateManyVariationInputEnvelope
+    connect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
   }
 
-  export type PostTagUpdateManyWithoutTagNestedInput = {
-    create?: XOR<PostTagCreateWithoutTagInput, PostTagUncheckedCreateWithoutTagInput> | PostTagCreateWithoutTagInput[] | PostTagUncheckedCreateWithoutTagInput[]
-    connectOrCreate?: PostTagCreateOrConnectWithoutTagInput | PostTagCreateOrConnectWithoutTagInput[]
-    upsert?: PostTagUpsertWithWhereUniqueWithoutTagInput | PostTagUpsertWithWhereUniqueWithoutTagInput[]
-    createMany?: PostTagCreateManyTagInputEnvelope
-    set?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    disconnect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    delete?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    connect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    update?: PostTagUpdateWithWhereUniqueWithoutTagInput | PostTagUpdateWithWhereUniqueWithoutTagInput[]
-    updateMany?: PostTagUpdateManyWithWhereWithoutTagInput | PostTagUpdateManyWithWhereWithoutTagInput[]
-    deleteMany?: PostTagScalarWhereInput | PostTagScalarWhereInput[]
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
-  export type PostTagUncheckedUpdateManyWithoutTagNestedInput = {
-    create?: XOR<PostTagCreateWithoutTagInput, PostTagUncheckedCreateWithoutTagInput> | PostTagCreateWithoutTagInput[] | PostTagUncheckedCreateWithoutTagInput[]
-    connectOrCreate?: PostTagCreateOrConnectWithoutTagInput | PostTagCreateOrConnectWithoutTagInput[]
-    upsert?: PostTagUpsertWithWhereUniqueWithoutTagInput | PostTagUpsertWithWhereUniqueWithoutTagInput[]
-    createMany?: PostTagCreateManyTagInputEnvelope
-    set?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    disconnect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    delete?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    connect?: PostTagWhereUniqueInput | PostTagWhereUniqueInput[]
-    update?: PostTagUpdateWithWhereUniqueWithoutTagInput | PostTagUpdateWithWhereUniqueWithoutTagInput[]
-    updateMany?: PostTagUpdateManyWithWhereWithoutTagInput | PostTagUpdateManyWithWhereWithoutTagInput[]
-    deleteMany?: PostTagScalarWhereInput | PostTagScalarWhereInput[]
+  export type ArticleUpdateOneRequiredWithoutVariationsNestedInput = {
+    create?: XOR<ArticleCreateWithoutVariationsInput, ArticleUncheckedCreateWithoutVariationsInput>
+    connectOrCreate?: ArticleCreateOrConnectWithoutVariationsInput
+    upsert?: ArticleUpsertWithoutVariationsInput
+    connect?: ArticleWhereUniqueInput
+    update?: XOR<XOR<ArticleUpdateToOneWithWhereWithoutVariationsInput, ArticleUpdateWithoutVariationsInput>, ArticleUncheckedUpdateWithoutVariationsInput>
   }
 
-  export type PostCreateNestedOneWithoutPostTagsInput = {
-    create?: XOR<PostCreateWithoutPostTagsInput, PostUncheckedCreateWithoutPostTagsInput>
-    connectOrCreate?: PostCreateOrConnectWithoutPostTagsInput
-    connect?: PostWhereUniqueInput
+  export type ArticleDraftsUpdateManyWithoutVariationNestedInput = {
+    create?: XOR<ArticleDraftsCreateWithoutVariationInput, ArticleDraftsUncheckedCreateWithoutVariationInput> | ArticleDraftsCreateWithoutVariationInput[] | ArticleDraftsUncheckedCreateWithoutVariationInput[]
+    connectOrCreate?: ArticleDraftsCreateOrConnectWithoutVariationInput | ArticleDraftsCreateOrConnectWithoutVariationInput[]
+    upsert?: ArticleDraftsUpsertWithWhereUniqueWithoutVariationInput | ArticleDraftsUpsertWithWhereUniqueWithoutVariationInput[]
+    createMany?: ArticleDraftsCreateManyVariationInputEnvelope
+    set?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    disconnect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    delete?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    connect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    update?: ArticleDraftsUpdateWithWhereUniqueWithoutVariationInput | ArticleDraftsUpdateWithWhereUniqueWithoutVariationInput[]
+    updateMany?: ArticleDraftsUpdateManyWithWhereWithoutVariationInput | ArticleDraftsUpdateManyWithWhereWithoutVariationInput[]
+    deleteMany?: ArticleDraftsScalarWhereInput | ArticleDraftsScalarWhereInput[]
   }
 
-  export type TagCreateNestedOneWithoutPostTagsInput = {
-    create?: XOR<TagCreateWithoutPostTagsInput, TagUncheckedCreateWithoutPostTagsInput>
-    connectOrCreate?: TagCreateOrConnectWithoutPostTagsInput
+  export type ArticleDraftsUncheckedUpdateManyWithoutVariationNestedInput = {
+    create?: XOR<ArticleDraftsCreateWithoutVariationInput, ArticleDraftsUncheckedCreateWithoutVariationInput> | ArticleDraftsCreateWithoutVariationInput[] | ArticleDraftsUncheckedCreateWithoutVariationInput[]
+    connectOrCreate?: ArticleDraftsCreateOrConnectWithoutVariationInput | ArticleDraftsCreateOrConnectWithoutVariationInput[]
+    upsert?: ArticleDraftsUpsertWithWhereUniqueWithoutVariationInput | ArticleDraftsUpsertWithWhereUniqueWithoutVariationInput[]
+    createMany?: ArticleDraftsCreateManyVariationInputEnvelope
+    set?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    disconnect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    delete?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    connect?: ArticleDraftsWhereUniqueInput | ArticleDraftsWhereUniqueInput[]
+    update?: ArticleDraftsUpdateWithWhereUniqueWithoutVariationInput | ArticleDraftsUpdateWithWhereUniqueWithoutVariationInput[]
+    updateMany?: ArticleDraftsUpdateManyWithWhereWithoutVariationInput | ArticleDraftsUpdateManyWithWhereWithoutVariationInput[]
+    deleteMany?: ArticleDraftsScalarWhereInput | ArticleDraftsScalarWhereInput[]
+  }
+
+  export type ArticleCreateNestedOneWithoutDraftsInput = {
+    create?: XOR<ArticleCreateWithoutDraftsInput, ArticleUncheckedCreateWithoutDraftsInput>
+    connectOrCreate?: ArticleCreateOrConnectWithoutDraftsInput
+    connect?: ArticleWhereUniqueInput
+  }
+
+  export type ArticleVariationsCreateNestedOneWithoutDraftsInput = {
+    create?: XOR<ArticleVariationsCreateWithoutDraftsInput, ArticleVariationsUncheckedCreateWithoutDraftsInput>
+    connectOrCreate?: ArticleVariationsCreateOrConnectWithoutDraftsInput
+    connect?: ArticleVariationsWhereUniqueInput
+  }
+
+  export type ArticleUpdateOneWithoutDraftsNestedInput = {
+    create?: XOR<ArticleCreateWithoutDraftsInput, ArticleUncheckedCreateWithoutDraftsInput>
+    connectOrCreate?: ArticleCreateOrConnectWithoutDraftsInput
+    upsert?: ArticleUpsertWithoutDraftsInput
+    disconnect?: ArticleWhereInput | boolean
+    delete?: ArticleWhereInput | boolean
+    connect?: ArticleWhereUniqueInput
+    update?: XOR<XOR<ArticleUpdateToOneWithWhereWithoutDraftsInput, ArticleUpdateWithoutDraftsInput>, ArticleUncheckedUpdateWithoutDraftsInput>
+  }
+
+  export type ArticleVariationsUpdateOneWithoutDraftsNestedInput = {
+    create?: XOR<ArticleVariationsCreateWithoutDraftsInput, ArticleVariationsUncheckedCreateWithoutDraftsInput>
+    connectOrCreate?: ArticleVariationsCreateOrConnectWithoutDraftsInput
+    upsert?: ArticleVariationsUpsertWithoutDraftsInput
+    disconnect?: ArticleVariationsWhereInput | boolean
+    delete?: ArticleVariationsWhereInput | boolean
+    connect?: ArticleVariationsWhereUniqueInput
+    update?: XOR<XOR<ArticleVariationsUpdateToOneWithWhereWithoutDraftsInput, ArticleVariationsUpdateWithoutDraftsInput>, ArticleVariationsUncheckedUpdateWithoutDraftsInput>
+  }
+
+  export type ArticleCreateNestedOneWithoutTagsInput = {
+    create?: XOR<ArticleCreateWithoutTagsInput, ArticleUncheckedCreateWithoutTagsInput>
+    connectOrCreate?: ArticleCreateOrConnectWithoutTagsInput
+    connect?: ArticleWhereUniqueInput
+  }
+
+  export type TagCreateNestedOneWithoutArticlesInput = {
+    create?: XOR<TagCreateWithoutArticlesInput, TagUncheckedCreateWithoutArticlesInput>
+    connectOrCreate?: TagCreateOrConnectWithoutArticlesInput
     connect?: TagWhereUniqueInput
   }
 
-  export type PostUpdateOneRequiredWithoutPostTagsNestedInput = {
-    create?: XOR<PostCreateWithoutPostTagsInput, PostUncheckedCreateWithoutPostTagsInput>
-    connectOrCreate?: PostCreateOrConnectWithoutPostTagsInput
-    upsert?: PostUpsertWithoutPostTagsInput
-    connect?: PostWhereUniqueInput
-    update?: XOR<XOR<PostUpdateToOneWithWhereWithoutPostTagsInput, PostUpdateWithoutPostTagsInput>, PostUncheckedUpdateWithoutPostTagsInput>
+  export type ArticleUpdateOneRequiredWithoutTagsNestedInput = {
+    create?: XOR<ArticleCreateWithoutTagsInput, ArticleUncheckedCreateWithoutTagsInput>
+    connectOrCreate?: ArticleCreateOrConnectWithoutTagsInput
+    upsert?: ArticleUpsertWithoutTagsInput
+    connect?: ArticleWhereUniqueInput
+    update?: XOR<XOR<ArticleUpdateToOneWithWhereWithoutTagsInput, ArticleUpdateWithoutTagsInput>, ArticleUncheckedUpdateWithoutTagsInput>
   }
 
-  export type TagUpdateOneRequiredWithoutPostTagsNestedInput = {
-    create?: XOR<TagCreateWithoutPostTagsInput, TagUncheckedCreateWithoutPostTagsInput>
-    connectOrCreate?: TagCreateOrConnectWithoutPostTagsInput
-    upsert?: TagUpsertWithoutPostTagsInput
+  export type TagUpdateOneRequiredWithoutArticlesNestedInput = {
+    create?: XOR<TagCreateWithoutArticlesInput, TagUncheckedCreateWithoutArticlesInput>
+    connectOrCreate?: TagCreateOrConnectWithoutArticlesInput
+    upsert?: TagUpsertWithoutArticlesInput
     connect?: TagWhereUniqueInput
-    update?: XOR<XOR<TagUpdateToOneWithWhereWithoutPostTagsInput, TagUpdateWithoutPostTagsInput>, TagUncheckedUpdateWithoutPostTagsInput>
+    update?: XOR<XOR<TagUpdateToOneWithWhereWithoutArticlesInput, TagUpdateWithoutArticlesInput>, TagUncheckedUpdateWithoutArticlesInput>
   }
 
-  export type PostCreateNestedOneWithoutMediaInput = {
-    create?: XOR<PostCreateWithoutMediaInput, PostUncheckedCreateWithoutMediaInput>
-    connectOrCreate?: PostCreateOrConnectWithoutMediaInput
-    connect?: PostWhereUniqueInput
+  export type ArticleTagCreateNestedManyWithoutTagInput = {
+    create?: XOR<ArticleTagCreateWithoutTagInput, ArticleTagUncheckedCreateWithoutTagInput> | ArticleTagCreateWithoutTagInput[] | ArticleTagUncheckedCreateWithoutTagInput[]
+    connectOrCreate?: ArticleTagCreateOrConnectWithoutTagInput | ArticleTagCreateOrConnectWithoutTagInput[]
+    createMany?: ArticleTagCreateManyTagInputEnvelope
+    connect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
   }
 
-  export type PostUpdateOneRequiredWithoutMediaNestedInput = {
-    create?: XOR<PostCreateWithoutMediaInput, PostUncheckedCreateWithoutMediaInput>
-    connectOrCreate?: PostCreateOrConnectWithoutMediaInput
-    upsert?: PostUpsertWithoutMediaInput
-    connect?: PostWhereUniqueInput
-    update?: XOR<XOR<PostUpdateToOneWithWhereWithoutMediaInput, PostUpdateWithoutMediaInput>, PostUncheckedUpdateWithoutMediaInput>
+  export type ArticleTagUncheckedCreateNestedManyWithoutTagInput = {
+    create?: XOR<ArticleTagCreateWithoutTagInput, ArticleTagUncheckedCreateWithoutTagInput> | ArticleTagCreateWithoutTagInput[] | ArticleTagUncheckedCreateWithoutTagInput[]
+    connectOrCreate?: ArticleTagCreateOrConnectWithoutTagInput | ArticleTagCreateOrConnectWithoutTagInput[]
+    createMany?: ArticleTagCreateManyTagInputEnvelope
+    connect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+  }
+
+  export type ArticleTagUpdateManyWithoutTagNestedInput = {
+    create?: XOR<ArticleTagCreateWithoutTagInput, ArticleTagUncheckedCreateWithoutTagInput> | ArticleTagCreateWithoutTagInput[] | ArticleTagUncheckedCreateWithoutTagInput[]
+    connectOrCreate?: ArticleTagCreateOrConnectWithoutTagInput | ArticleTagCreateOrConnectWithoutTagInput[]
+    upsert?: ArticleTagUpsertWithWhereUniqueWithoutTagInput | ArticleTagUpsertWithWhereUniqueWithoutTagInput[]
+    createMany?: ArticleTagCreateManyTagInputEnvelope
+    set?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    disconnect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    delete?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    connect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    update?: ArticleTagUpdateWithWhereUniqueWithoutTagInput | ArticleTagUpdateWithWhereUniqueWithoutTagInput[]
+    updateMany?: ArticleTagUpdateManyWithWhereWithoutTagInput | ArticleTagUpdateManyWithWhereWithoutTagInput[]
+    deleteMany?: ArticleTagScalarWhereInput | ArticleTagScalarWhereInput[]
+  }
+
+  export type ArticleTagUncheckedUpdateManyWithoutTagNestedInput = {
+    create?: XOR<ArticleTagCreateWithoutTagInput, ArticleTagUncheckedCreateWithoutTagInput> | ArticleTagCreateWithoutTagInput[] | ArticleTagUncheckedCreateWithoutTagInput[]
+    connectOrCreate?: ArticleTagCreateOrConnectWithoutTagInput | ArticleTagCreateOrConnectWithoutTagInput[]
+    upsert?: ArticleTagUpsertWithWhereUniqueWithoutTagInput | ArticleTagUpsertWithWhereUniqueWithoutTagInput[]
+    createMany?: ArticleTagCreateManyTagInputEnvelope
+    set?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    disconnect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    delete?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    connect?: ArticleTagWhereUniqueInput | ArticleTagWhereUniqueInput[]
+    update?: ArticleTagUpdateWithWhereUniqueWithoutTagInput | ArticleTagUpdateWithWhereUniqueWithoutTagInput[]
+    updateMany?: ArticleTagUpdateManyWithWhereWithoutTagInput | ArticleTagUpdateManyWithWhereWithoutTagInput[]
+    deleteMany?: ArticleTagScalarWhereInput | ArticleTagScalarWhereInput[]
+  }
+
+  export type ArticleCreateNestedOneWithoutMediaInput = {
+    create?: XOR<ArticleCreateWithoutMediaInput, ArticleUncheckedCreateWithoutMediaInput>
+    connectOrCreate?: ArticleCreateOrConnectWithoutMediaInput
+    connect?: ArticleWhereUniqueInput
+  }
+
+  export type ArticleUpdateOneRequiredWithoutMediaNestedInput = {
+    create?: XOR<ArticleCreateWithoutMediaInput, ArticleUncheckedCreateWithoutMediaInput>
+    connectOrCreate?: ArticleCreateOrConnectWithoutMediaInput
+    upsert?: ArticleUpsertWithoutMediaInput
+    connect?: ArticleWhereUniqueInput
+    update?: XOR<XOR<ArticleUpdateToOneWithWhereWithoutMediaInput, ArticleUpdateWithoutMediaInput>, ArticleUncheckedUpdateWithoutMediaInput>
+  }
+
+  export type NestedUuidFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidFilter<$PrismaModel> | string
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -9348,15 +12367,18 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
@@ -9370,18 +12392,18 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type NestedStringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+  export type NestedUuidWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
     gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+    not?: NestedUuidWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -9412,18 +12434,21 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type NestedIntNullableFilter<$PrismaModel = never> = {
@@ -9451,7 +12476,32 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedUuidNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -9459,40 +12509,113 @@ export namespace Prisma {
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
     gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
+  export type ArticleVariationsCreateWithoutArticleInput = {
+    id?: string
+    language: string
+    title: string
+    slug: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+    publishedOn?: Date | string | null
+    lastUpdated?: Date | string
+    drafts?: ArticleDraftsCreateNestedManyWithoutVariationInput
   }
 
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
+  export type ArticleVariationsUncheckedCreateWithoutArticleInput = {
+    id?: string
+    language: string
+    title: string
+    slug: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+    publishedOn?: Date | string | null
+    lastUpdated?: Date | string
+    drafts?: ArticleDraftsUncheckedCreateNestedManyWithoutVariationInput
+  }
+
+  export type ArticleVariationsCreateOrConnectWithoutArticleInput = {
+    where: ArticleVariationsWhereUniqueInput
+    create: XOR<ArticleVariationsCreateWithoutArticleInput, ArticleVariationsUncheckedCreateWithoutArticleInput>
+  }
+
+  export type ArticleVariationsCreateManyArticleInputEnvelope = {
+    data: ArticleVariationsCreateManyArticleInput | ArticleVariationsCreateManyArticleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleDraftsCreateWithoutArticleInput = {
+    id?: string
+    ownerId: string
+    slug: string
+    title: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+    variation?: ArticleVariationsCreateNestedOneWithoutDraftsInput
+  }
+
+  export type ArticleDraftsUncheckedCreateWithoutArticleInput = {
+    id?: string
+    ownerId: string
+    variationId?: string | null
+    slug: string
+    title: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+  }
+
+  export type ArticleDraftsCreateOrConnectWithoutArticleInput = {
+    where: ArticleDraftsWhereUniqueInput
+    create: XOR<ArticleDraftsCreateWithoutArticleInput, ArticleDraftsUncheckedCreateWithoutArticleInput>
+  }
+
+  export type ArticleDraftsCreateManyArticleInputEnvelope = {
+    data: ArticleDraftsCreateManyArticleInput | ArticleDraftsCreateManyArticleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleTagCreateWithoutArticleInput = {
+    id?: string
+    tag: TagCreateNestedOneWithoutArticlesInput
+  }
+
+  export type ArticleTagUncheckedCreateWithoutArticleInput = {
+    id?: string
+    tagId: string
+  }
+
+  export type ArticleTagCreateOrConnectWithoutArticleInput = {
+    where: ArticleTagWhereUniqueInput
+    create: XOR<ArticleTagCreateWithoutArticleInput, ArticleTagUncheckedCreateWithoutArticleInput>
+  }
+
+  export type ArticleTagCreateManyArticleInputEnvelope = {
+    data: ArticleTagCreateManyArticleInput | ArticleTagCreateManyArticleInput[]
+    skipDuplicates?: boolean
   }
 
   export type MediaCreateWithoutArticleInput = {
@@ -9519,24 +12642,94 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type PostTagCreateWithoutPostInput = {
-    position?: number
-    tag: TagCreateNestedOneWithoutPostTagsInput
+  export type ArticleVariationsUpsertWithWhereUniqueWithoutArticleInput = {
+    where: ArticleVariationsWhereUniqueInput
+    update: XOR<ArticleVariationsUpdateWithoutArticleInput, ArticleVariationsUncheckedUpdateWithoutArticleInput>
+    create: XOR<ArticleVariationsCreateWithoutArticleInput, ArticleVariationsUncheckedCreateWithoutArticleInput>
   }
 
-  export type PostTagUncheckedCreateWithoutPostInput = {
-    tagId: string
-    position?: number
+  export type ArticleVariationsUpdateWithWhereUniqueWithoutArticleInput = {
+    where: ArticleVariationsWhereUniqueInput
+    data: XOR<ArticleVariationsUpdateWithoutArticleInput, ArticleVariationsUncheckedUpdateWithoutArticleInput>
   }
 
-  export type PostTagCreateOrConnectWithoutPostInput = {
-    where: PostTagWhereUniqueInput
-    create: XOR<PostTagCreateWithoutPostInput, PostTagUncheckedCreateWithoutPostInput>
+  export type ArticleVariationsUpdateManyWithWhereWithoutArticleInput = {
+    where: ArticleVariationsScalarWhereInput
+    data: XOR<ArticleVariationsUpdateManyMutationInput, ArticleVariationsUncheckedUpdateManyWithoutArticleInput>
   }
 
-  export type PostTagCreateManyPostInputEnvelope = {
-    data: PostTagCreateManyPostInput | PostTagCreateManyPostInput[]
-    skipDuplicates?: boolean
+  export type ArticleVariationsScalarWhereInput = {
+    AND?: ArticleVariationsScalarWhereInput | ArticleVariationsScalarWhereInput[]
+    OR?: ArticleVariationsScalarWhereInput[]
+    NOT?: ArticleVariationsScalarWhereInput | ArticleVariationsScalarWhereInput[]
+    id?: UuidFilter<"ArticleVariations"> | string
+    articleId?: UuidFilter<"ArticleVariations"> | string
+    language?: StringFilter<"ArticleVariations"> | string
+    title?: StringFilter<"ArticleVariations"> | string
+    slug?: StringFilter<"ArticleVariations"> | string
+    excerpt?: StringNullableFilter<"ArticleVariations"> | string | null
+    summary?: StringNullableFilter<"ArticleVariations"> | string | null
+    content?: StringFilter<"ArticleVariations"> | string
+    status?: StringFilter<"ArticleVariations"> | string
+    publishedOn?: DateTimeNullableFilter<"ArticleVariations"> | Date | string | null
+    lastUpdated?: DateTimeFilter<"ArticleVariations"> | Date | string
+  }
+
+  export type ArticleDraftsUpsertWithWhereUniqueWithoutArticleInput = {
+    where: ArticleDraftsWhereUniqueInput
+    update: XOR<ArticleDraftsUpdateWithoutArticleInput, ArticleDraftsUncheckedUpdateWithoutArticleInput>
+    create: XOR<ArticleDraftsCreateWithoutArticleInput, ArticleDraftsUncheckedCreateWithoutArticleInput>
+  }
+
+  export type ArticleDraftsUpdateWithWhereUniqueWithoutArticleInput = {
+    where: ArticleDraftsWhereUniqueInput
+    data: XOR<ArticleDraftsUpdateWithoutArticleInput, ArticleDraftsUncheckedUpdateWithoutArticleInput>
+  }
+
+  export type ArticleDraftsUpdateManyWithWhereWithoutArticleInput = {
+    where: ArticleDraftsScalarWhereInput
+    data: XOR<ArticleDraftsUpdateManyMutationInput, ArticleDraftsUncheckedUpdateManyWithoutArticleInput>
+  }
+
+  export type ArticleDraftsScalarWhereInput = {
+    AND?: ArticleDraftsScalarWhereInput | ArticleDraftsScalarWhereInput[]
+    OR?: ArticleDraftsScalarWhereInput[]
+    NOT?: ArticleDraftsScalarWhereInput | ArticleDraftsScalarWhereInput[]
+    id?: UuidFilter<"ArticleDrafts"> | string
+    ownerId?: StringFilter<"ArticleDrafts"> | string
+    articleId?: UuidNullableFilter<"ArticleDrafts"> | string | null
+    variationId?: UuidNullableFilter<"ArticleDrafts"> | string | null
+    slug?: StringFilter<"ArticleDrafts"> | string
+    title?: StringFilter<"ArticleDrafts"> | string
+    excerpt?: StringNullableFilter<"ArticleDrafts"> | string | null
+    summary?: StringNullableFilter<"ArticleDrafts"> | string | null
+    content?: StringFilter<"ArticleDrafts"> | string
+    status?: StringFilter<"ArticleDrafts"> | string
+  }
+
+  export type ArticleTagUpsertWithWhereUniqueWithoutArticleInput = {
+    where: ArticleTagWhereUniqueInput
+    update: XOR<ArticleTagUpdateWithoutArticleInput, ArticleTagUncheckedUpdateWithoutArticleInput>
+    create: XOR<ArticleTagCreateWithoutArticleInput, ArticleTagUncheckedCreateWithoutArticleInput>
+  }
+
+  export type ArticleTagUpdateWithWhereUniqueWithoutArticleInput = {
+    where: ArticleTagWhereUniqueInput
+    data: XOR<ArticleTagUpdateWithoutArticleInput, ArticleTagUncheckedUpdateWithoutArticleInput>
+  }
+
+  export type ArticleTagUpdateManyWithWhereWithoutArticleInput = {
+    where: ArticleTagScalarWhereInput
+    data: XOR<ArticleTagUpdateManyMutationInput, ArticleTagUncheckedUpdateManyWithoutArticleInput>
+  }
+
+  export type ArticleTagScalarWhereInput = {
+    AND?: ArticleTagScalarWhereInput | ArticleTagScalarWhereInput[]
+    OR?: ArticleTagScalarWhereInput[]
+    NOT?: ArticleTagScalarWhereInput | ArticleTagScalarWhereInput[]
+    id?: UuidFilter<"ArticleTag"> | string
+    articleId?: UuidFilter<"ArticleTag"> | string
+    tagId?: UuidFilter<"ArticleTag"> | string
   }
 
   export type MediaUpsertWithWhereUniqueWithoutArticleInput = {
@@ -9562,277 +12755,488 @@ export namespace Prisma {
     id?: StringFilter<"Media"> | string
     url?: StringFilter<"Media"> | string
     alt?: StringFilter<"Media"> | string
-    articleId?: StringFilter<"Media"> | string
+    articleId?: UuidFilter<"Media"> | string
     uploadedOn?: DateTimeFilter<"Media"> | Date | string
   }
 
-  export type PostTagUpsertWithWhereUniqueWithoutPostInput = {
-    where: PostTagWhereUniqueInput
-    update: XOR<PostTagUpdateWithoutPostInput, PostTagUncheckedUpdateWithoutPostInput>
-    create: XOR<PostTagCreateWithoutPostInput, PostTagUncheckedCreateWithoutPostInput>
-  }
-
-  export type PostTagUpdateWithWhereUniqueWithoutPostInput = {
-    where: PostTagWhereUniqueInput
-    data: XOR<PostTagUpdateWithoutPostInput, PostTagUncheckedUpdateWithoutPostInput>
-  }
-
-  export type PostTagUpdateManyWithWhereWithoutPostInput = {
-    where: PostTagScalarWhereInput
-    data: XOR<PostTagUpdateManyMutationInput, PostTagUncheckedUpdateManyWithoutPostInput>
-  }
-
-  export type PostTagScalarWhereInput = {
-    AND?: PostTagScalarWhereInput | PostTagScalarWhereInput[]
-    OR?: PostTagScalarWhereInput[]
-    NOT?: PostTagScalarWhereInput | PostTagScalarWhereInput[]
-    postId?: StringFilter<"PostTag"> | string
-    tagId?: StringFilter<"PostTag"> | string
-    position?: IntFilter<"PostTag"> | number
-  }
-
-  export type PostTagCreateWithoutTagInput = {
-    position?: number
-    post: PostCreateNestedOneWithoutPostTagsInput
-  }
-
-  export type PostTagUncheckedCreateWithoutTagInput = {
-    postId: string
-    position?: number
-  }
-
-  export type PostTagCreateOrConnectWithoutTagInput = {
-    where: PostTagWhereUniqueInput
-    create: XOR<PostTagCreateWithoutTagInput, PostTagUncheckedCreateWithoutTagInput>
-  }
-
-  export type PostTagCreateManyTagInputEnvelope = {
-    data: PostTagCreateManyTagInput | PostTagCreateManyTagInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type PostTagUpsertWithWhereUniqueWithoutTagInput = {
-    where: PostTagWhereUniqueInput
-    update: XOR<PostTagUpdateWithoutTagInput, PostTagUncheckedUpdateWithoutTagInput>
-    create: XOR<PostTagCreateWithoutTagInput, PostTagUncheckedCreateWithoutTagInput>
-  }
-
-  export type PostTagUpdateWithWhereUniqueWithoutTagInput = {
-    where: PostTagWhereUniqueInput
-    data: XOR<PostTagUpdateWithoutTagInput, PostTagUncheckedUpdateWithoutTagInput>
-  }
-
-  export type PostTagUpdateManyWithWhereWithoutTagInput = {
-    where: PostTagScalarWhereInput
-    data: XOR<PostTagUpdateManyMutationInput, PostTagUncheckedUpdateManyWithoutTagInput>
-  }
-
-  export type PostCreateWithoutPostTagsInput = {
+  export type ArticleCreateWithoutVariationsInput = {
     id?: string
-    title: string
-    description?: string
-    post: string
-    category?: string
-    draftedBy: string
-    ownedBy: string
-    publishedOn?: Date | string | null
-    createdOn?: Date | string
-    updatedOn?: Date | string
-    coverImage?: string | null
-    imageHint?: string | null
-    views?: number
+    accountId: string
+    featuredImage?: string | null
+    originalLanguage?: string
+    status?: string
+    lastUpdated?: Date | string
+    drafts?: ArticleDraftsCreateNestedManyWithoutArticleInput
+    tags?: ArticleTagCreateNestedManyWithoutArticleInput
     media?: MediaCreateNestedManyWithoutArticleInput
   }
 
-  export type PostUncheckedCreateWithoutPostTagsInput = {
+  export type ArticleUncheckedCreateWithoutVariationsInput = {
     id?: string
-    title: string
-    description?: string
-    post: string
-    category?: string
-    draftedBy: string
-    ownedBy: string
-    publishedOn?: Date | string | null
-    createdOn?: Date | string
-    updatedOn?: Date | string
-    coverImage?: string | null
-    imageHint?: string | null
-    views?: number
+    accountId: string
+    featuredImage?: string | null
+    originalLanguage?: string
+    status?: string
+    lastUpdated?: Date | string
+    drafts?: ArticleDraftsUncheckedCreateNestedManyWithoutArticleInput
+    tags?: ArticleTagUncheckedCreateNestedManyWithoutArticleInput
     media?: MediaUncheckedCreateNestedManyWithoutArticleInput
   }
 
-  export type PostCreateOrConnectWithoutPostTagsInput = {
-    where: PostWhereUniqueInput
-    create: XOR<PostCreateWithoutPostTagsInput, PostUncheckedCreateWithoutPostTagsInput>
+  export type ArticleCreateOrConnectWithoutVariationsInput = {
+    where: ArticleWhereUniqueInput
+    create: XOR<ArticleCreateWithoutVariationsInput, ArticleUncheckedCreateWithoutVariationsInput>
   }
 
-  export type TagCreateWithoutPostTagsInput = {
+  export type ArticleDraftsCreateWithoutVariationInput = {
     id?: string
-    name: string
+    ownerId: string
     slug: string
+    title: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+    article?: ArticleCreateNestedOneWithoutDraftsInput
   }
 
-  export type TagUncheckedCreateWithoutPostTagsInput = {
+  export type ArticleDraftsUncheckedCreateWithoutVariationInput = {
     id?: string
-    name: string
+    ownerId: string
+    articleId?: string | null
     slug: string
+    title: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
   }
 
-  export type TagCreateOrConnectWithoutPostTagsInput = {
-    where: TagWhereUniqueInput
-    create: XOR<TagCreateWithoutPostTagsInput, TagUncheckedCreateWithoutPostTagsInput>
+  export type ArticleDraftsCreateOrConnectWithoutVariationInput = {
+    where: ArticleDraftsWhereUniqueInput
+    create: XOR<ArticleDraftsCreateWithoutVariationInput, ArticleDraftsUncheckedCreateWithoutVariationInput>
   }
 
-  export type PostUpsertWithoutPostTagsInput = {
-    update: XOR<PostUpdateWithoutPostTagsInput, PostUncheckedUpdateWithoutPostTagsInput>
-    create: XOR<PostCreateWithoutPostTagsInput, PostUncheckedCreateWithoutPostTagsInput>
-    where?: PostWhereInput
+  export type ArticleDraftsCreateManyVariationInputEnvelope = {
+    data: ArticleDraftsCreateManyVariationInput | ArticleDraftsCreateManyVariationInput[]
+    skipDuplicates?: boolean
   }
 
-  export type PostUpdateToOneWithWhereWithoutPostTagsInput = {
-    where?: PostWhereInput
-    data: XOR<PostUpdateWithoutPostTagsInput, PostUncheckedUpdateWithoutPostTagsInput>
+  export type ArticleUpsertWithoutVariationsInput = {
+    update: XOR<ArticleUpdateWithoutVariationsInput, ArticleUncheckedUpdateWithoutVariationsInput>
+    create: XOR<ArticleCreateWithoutVariationsInput, ArticleUncheckedCreateWithoutVariationsInput>
+    where?: ArticleWhereInput
   }
 
-  export type PostUpdateWithoutPostTagsInput = {
+  export type ArticleUpdateToOneWithWhereWithoutVariationsInput = {
+    where?: ArticleWhereInput
+    data: XOR<ArticleUpdateWithoutVariationsInput, ArticleUncheckedUpdateWithoutVariationsInput>
+  }
+
+  export type ArticleUpdateWithoutVariationsInput = {
     id?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    post?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
-    draftedBy?: StringFieldUpdateOperationsInput | string
-    ownedBy?: StringFieldUpdateOperationsInput | string
-    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    imageHint?: NullableStringFieldUpdateOperationsInput | string | null
-    views?: IntFieldUpdateOperationsInput | number
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    drafts?: ArticleDraftsUpdateManyWithoutArticleNestedInput
+    tags?: ArticleTagUpdateManyWithoutArticleNestedInput
     media?: MediaUpdateManyWithoutArticleNestedInput
   }
 
-  export type PostUncheckedUpdateWithoutPostTagsInput = {
+  export type ArticleUncheckedUpdateWithoutVariationsInput = {
     id?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    post?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
-    draftedBy?: StringFieldUpdateOperationsInput | string
-    ownedBy?: StringFieldUpdateOperationsInput | string
-    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    imageHint?: NullableStringFieldUpdateOperationsInput | string | null
-    views?: IntFieldUpdateOperationsInput | number
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    drafts?: ArticleDraftsUncheckedUpdateManyWithoutArticleNestedInput
+    tags?: ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
     media?: MediaUncheckedUpdateManyWithoutArticleNestedInput
   }
 
-  export type TagUpsertWithoutPostTagsInput = {
-    update: XOR<TagUpdateWithoutPostTagsInput, TagUncheckedUpdateWithoutPostTagsInput>
-    create: XOR<TagCreateWithoutPostTagsInput, TagUncheckedCreateWithoutPostTagsInput>
+  export type ArticleDraftsUpsertWithWhereUniqueWithoutVariationInput = {
+    where: ArticleDraftsWhereUniqueInput
+    update: XOR<ArticleDraftsUpdateWithoutVariationInput, ArticleDraftsUncheckedUpdateWithoutVariationInput>
+    create: XOR<ArticleDraftsCreateWithoutVariationInput, ArticleDraftsUncheckedCreateWithoutVariationInput>
+  }
+
+  export type ArticleDraftsUpdateWithWhereUniqueWithoutVariationInput = {
+    where: ArticleDraftsWhereUniqueInput
+    data: XOR<ArticleDraftsUpdateWithoutVariationInput, ArticleDraftsUncheckedUpdateWithoutVariationInput>
+  }
+
+  export type ArticleDraftsUpdateManyWithWhereWithoutVariationInput = {
+    where: ArticleDraftsScalarWhereInput
+    data: XOR<ArticleDraftsUpdateManyMutationInput, ArticleDraftsUncheckedUpdateManyWithoutVariationInput>
+  }
+
+  export type ArticleCreateWithoutDraftsInput = {
+    id?: string
+    accountId: string
+    featuredImage?: string | null
+    originalLanguage?: string
+    status?: string
+    lastUpdated?: Date | string
+    variations?: ArticleVariationsCreateNestedManyWithoutArticleInput
+    tags?: ArticleTagCreateNestedManyWithoutArticleInput
+    media?: MediaCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleUncheckedCreateWithoutDraftsInput = {
+    id?: string
+    accountId: string
+    featuredImage?: string | null
+    originalLanguage?: string
+    status?: string
+    lastUpdated?: Date | string
+    variations?: ArticleVariationsUncheckedCreateNestedManyWithoutArticleInput
+    tags?: ArticleTagUncheckedCreateNestedManyWithoutArticleInput
+    media?: MediaUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleCreateOrConnectWithoutDraftsInput = {
+    where: ArticleWhereUniqueInput
+    create: XOR<ArticleCreateWithoutDraftsInput, ArticleUncheckedCreateWithoutDraftsInput>
+  }
+
+  export type ArticleVariationsCreateWithoutDraftsInput = {
+    id?: string
+    language: string
+    title: string
+    slug: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+    publishedOn?: Date | string | null
+    lastUpdated?: Date | string
+    article: ArticleCreateNestedOneWithoutVariationsInput
+  }
+
+  export type ArticleVariationsUncheckedCreateWithoutDraftsInput = {
+    id?: string
+    articleId: string
+    language: string
+    title: string
+    slug: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
+    publishedOn?: Date | string | null
+    lastUpdated?: Date | string
+  }
+
+  export type ArticleVariationsCreateOrConnectWithoutDraftsInput = {
+    where: ArticleVariationsWhereUniqueInput
+    create: XOR<ArticleVariationsCreateWithoutDraftsInput, ArticleVariationsUncheckedCreateWithoutDraftsInput>
+  }
+
+  export type ArticleUpsertWithoutDraftsInput = {
+    update: XOR<ArticleUpdateWithoutDraftsInput, ArticleUncheckedUpdateWithoutDraftsInput>
+    create: XOR<ArticleCreateWithoutDraftsInput, ArticleUncheckedCreateWithoutDraftsInput>
+    where?: ArticleWhereInput
+  }
+
+  export type ArticleUpdateToOneWithWhereWithoutDraftsInput = {
+    where?: ArticleWhereInput
+    data: XOR<ArticleUpdateWithoutDraftsInput, ArticleUncheckedUpdateWithoutDraftsInput>
+  }
+
+  export type ArticleUpdateWithoutDraftsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    variations?: ArticleVariationsUpdateManyWithoutArticleNestedInput
+    tags?: ArticleTagUpdateManyWithoutArticleNestedInput
+    media?: MediaUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleUncheckedUpdateWithoutDraftsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    variations?: ArticleVariationsUncheckedUpdateManyWithoutArticleNestedInput
+    tags?: ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
+    media?: MediaUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleVariationsUpsertWithoutDraftsInput = {
+    update: XOR<ArticleVariationsUpdateWithoutDraftsInput, ArticleVariationsUncheckedUpdateWithoutDraftsInput>
+    create: XOR<ArticleVariationsCreateWithoutDraftsInput, ArticleVariationsUncheckedCreateWithoutDraftsInput>
+    where?: ArticleVariationsWhereInput
+  }
+
+  export type ArticleVariationsUpdateToOneWithWhereWithoutDraftsInput = {
+    where?: ArticleVariationsWhereInput
+    data: XOR<ArticleVariationsUpdateWithoutDraftsInput, ArticleVariationsUncheckedUpdateWithoutDraftsInput>
+  }
+
+  export type ArticleVariationsUpdateWithoutDraftsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    article?: ArticleUpdateOneRequiredWithoutVariationsNestedInput
+  }
+
+  export type ArticleVariationsUncheckedUpdateWithoutDraftsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    articleId?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArticleCreateWithoutTagsInput = {
+    id?: string
+    accountId: string
+    featuredImage?: string | null
+    originalLanguage?: string
+    status?: string
+    lastUpdated?: Date | string
+    variations?: ArticleVariationsCreateNestedManyWithoutArticleInput
+    drafts?: ArticleDraftsCreateNestedManyWithoutArticleInput
+    media?: MediaCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleUncheckedCreateWithoutTagsInput = {
+    id?: string
+    accountId: string
+    featuredImage?: string | null
+    originalLanguage?: string
+    status?: string
+    lastUpdated?: Date | string
+    variations?: ArticleVariationsUncheckedCreateNestedManyWithoutArticleInput
+    drafts?: ArticleDraftsUncheckedCreateNestedManyWithoutArticleInput
+    media?: MediaUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleCreateOrConnectWithoutTagsInput = {
+    where: ArticleWhereUniqueInput
+    create: XOR<ArticleCreateWithoutTagsInput, ArticleUncheckedCreateWithoutTagsInput>
+  }
+
+  export type TagCreateWithoutArticlesInput = {
+    id?: string
+    name: string
+  }
+
+  export type TagUncheckedCreateWithoutArticlesInput = {
+    id?: string
+    name: string
+  }
+
+  export type TagCreateOrConnectWithoutArticlesInput = {
+    where: TagWhereUniqueInput
+    create: XOR<TagCreateWithoutArticlesInput, TagUncheckedCreateWithoutArticlesInput>
+  }
+
+  export type ArticleUpsertWithoutTagsInput = {
+    update: XOR<ArticleUpdateWithoutTagsInput, ArticleUncheckedUpdateWithoutTagsInput>
+    create: XOR<ArticleCreateWithoutTagsInput, ArticleUncheckedCreateWithoutTagsInput>
+    where?: ArticleWhereInput
+  }
+
+  export type ArticleUpdateToOneWithWhereWithoutTagsInput = {
+    where?: ArticleWhereInput
+    data: XOR<ArticleUpdateWithoutTagsInput, ArticleUncheckedUpdateWithoutTagsInput>
+  }
+
+  export type ArticleUpdateWithoutTagsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    variations?: ArticleVariationsUpdateManyWithoutArticleNestedInput
+    drafts?: ArticleDraftsUpdateManyWithoutArticleNestedInput
+    media?: MediaUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleUncheckedUpdateWithoutTagsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    variations?: ArticleVariationsUncheckedUpdateManyWithoutArticleNestedInput
+    drafts?: ArticleDraftsUncheckedUpdateManyWithoutArticleNestedInput
+    media?: MediaUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type TagUpsertWithoutArticlesInput = {
+    update: XOR<TagUpdateWithoutArticlesInput, TagUncheckedUpdateWithoutArticlesInput>
+    create: XOR<TagCreateWithoutArticlesInput, TagUncheckedCreateWithoutArticlesInput>
     where?: TagWhereInput
   }
 
-  export type TagUpdateToOneWithWhereWithoutPostTagsInput = {
+  export type TagUpdateToOneWithWhereWithoutArticlesInput = {
     where?: TagWhereInput
-    data: XOR<TagUpdateWithoutPostTagsInput, TagUncheckedUpdateWithoutPostTagsInput>
+    data: XOR<TagUpdateWithoutArticlesInput, TagUncheckedUpdateWithoutArticlesInput>
   }
 
-  export type TagUpdateWithoutPostTagsInput = {
+  export type TagUpdateWithoutArticlesInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
   }
 
-  export type TagUncheckedUpdateWithoutPostTagsInput = {
+  export type TagUncheckedUpdateWithoutArticlesInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
   }
 
-  export type PostCreateWithoutMediaInput = {
+  export type ArticleTagCreateWithoutTagInput = {
     id?: string
-    title: string
-    description?: string
-    post: string
-    category?: string
-    draftedBy: string
-    ownedBy: string
-    publishedOn?: Date | string | null
-    createdOn?: Date | string
-    updatedOn?: Date | string
-    coverImage?: string | null
-    imageHint?: string | null
-    views?: number
-    postTags?: PostTagCreateNestedManyWithoutPostInput
+    article: ArticleCreateNestedOneWithoutTagsInput
   }
 
-  export type PostUncheckedCreateWithoutMediaInput = {
+  export type ArticleTagUncheckedCreateWithoutTagInput = {
     id?: string
+    articleId: string
+  }
+
+  export type ArticleTagCreateOrConnectWithoutTagInput = {
+    where: ArticleTagWhereUniqueInput
+    create: XOR<ArticleTagCreateWithoutTagInput, ArticleTagUncheckedCreateWithoutTagInput>
+  }
+
+  export type ArticleTagCreateManyTagInputEnvelope = {
+    data: ArticleTagCreateManyTagInput | ArticleTagCreateManyTagInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleTagUpsertWithWhereUniqueWithoutTagInput = {
+    where: ArticleTagWhereUniqueInput
+    update: XOR<ArticleTagUpdateWithoutTagInput, ArticleTagUncheckedUpdateWithoutTagInput>
+    create: XOR<ArticleTagCreateWithoutTagInput, ArticleTagUncheckedCreateWithoutTagInput>
+  }
+
+  export type ArticleTagUpdateWithWhereUniqueWithoutTagInput = {
+    where: ArticleTagWhereUniqueInput
+    data: XOR<ArticleTagUpdateWithoutTagInput, ArticleTagUncheckedUpdateWithoutTagInput>
+  }
+
+  export type ArticleTagUpdateManyWithWhereWithoutTagInput = {
+    where: ArticleTagScalarWhereInput
+    data: XOR<ArticleTagUpdateManyMutationInput, ArticleTagUncheckedUpdateManyWithoutTagInput>
+  }
+
+  export type ArticleCreateWithoutMediaInput = {
+    id?: string
+    accountId: string
+    featuredImage?: string | null
+    originalLanguage?: string
+    status?: string
+    lastUpdated?: Date | string
+    variations?: ArticleVariationsCreateNestedManyWithoutArticleInput
+    drafts?: ArticleDraftsCreateNestedManyWithoutArticleInput
+    tags?: ArticleTagCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleUncheckedCreateWithoutMediaInput = {
+    id?: string
+    accountId: string
+    featuredImage?: string | null
+    originalLanguage?: string
+    status?: string
+    lastUpdated?: Date | string
+    variations?: ArticleVariationsUncheckedCreateNestedManyWithoutArticleInput
+    drafts?: ArticleDraftsUncheckedCreateNestedManyWithoutArticleInput
+    tags?: ArticleTagUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleCreateOrConnectWithoutMediaInput = {
+    where: ArticleWhereUniqueInput
+    create: XOR<ArticleCreateWithoutMediaInput, ArticleUncheckedCreateWithoutMediaInput>
+  }
+
+  export type ArticleUpsertWithoutMediaInput = {
+    update: XOR<ArticleUpdateWithoutMediaInput, ArticleUncheckedUpdateWithoutMediaInput>
+    create: XOR<ArticleCreateWithoutMediaInput, ArticleUncheckedCreateWithoutMediaInput>
+    where?: ArticleWhereInput
+  }
+
+  export type ArticleUpdateToOneWithWhereWithoutMediaInput = {
+    where?: ArticleWhereInput
+    data: XOR<ArticleUpdateWithoutMediaInput, ArticleUncheckedUpdateWithoutMediaInput>
+  }
+
+  export type ArticleUpdateWithoutMediaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    variations?: ArticleVariationsUpdateManyWithoutArticleNestedInput
+    drafts?: ArticleDraftsUpdateManyWithoutArticleNestedInput
+    tags?: ArticleTagUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleUncheckedUpdateWithoutMediaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    featuredImage?: NullableStringFieldUpdateOperationsInput | string | null
+    originalLanguage?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    variations?: ArticleVariationsUncheckedUpdateManyWithoutArticleNestedInput
+    drafts?: ArticleDraftsUncheckedUpdateManyWithoutArticleNestedInput
+    tags?: ArticleTagUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleVariationsCreateManyArticleInput = {
+    id?: string
+    language: string
     title: string
-    description?: string
-    post: string
-    category?: string
-    draftedBy: string
-    ownedBy: string
+    slug: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
     publishedOn?: Date | string | null
-    createdOn?: Date | string
-    updatedOn?: Date | string
-    coverImage?: string | null
-    imageHint?: string | null
-    views?: number
-    postTags?: PostTagUncheckedCreateNestedManyWithoutPostInput
+    lastUpdated?: Date | string
   }
 
-  export type PostCreateOrConnectWithoutMediaInput = {
-    where: PostWhereUniqueInput
-    create: XOR<PostCreateWithoutMediaInput, PostUncheckedCreateWithoutMediaInput>
+  export type ArticleDraftsCreateManyArticleInput = {
+    id?: string
+    ownerId: string
+    variationId?: string | null
+    slug: string
+    title: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
   }
 
-  export type PostUpsertWithoutMediaInput = {
-    update: XOR<PostUpdateWithoutMediaInput, PostUncheckedUpdateWithoutMediaInput>
-    create: XOR<PostCreateWithoutMediaInput, PostUncheckedCreateWithoutMediaInput>
-    where?: PostWhereInput
-  }
-
-  export type PostUpdateToOneWithWhereWithoutMediaInput = {
-    where?: PostWhereInput
-    data: XOR<PostUpdateWithoutMediaInput, PostUncheckedUpdateWithoutMediaInput>
-  }
-
-  export type PostUpdateWithoutMediaInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    post?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
-    draftedBy?: StringFieldUpdateOperationsInput | string
-    ownedBy?: StringFieldUpdateOperationsInput | string
-    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    imageHint?: NullableStringFieldUpdateOperationsInput | string | null
-    views?: IntFieldUpdateOperationsInput | number
-    postTags?: PostTagUpdateManyWithoutPostNestedInput
-  }
-
-  export type PostUncheckedUpdateWithoutMediaInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    post?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
-    draftedBy?: StringFieldUpdateOperationsInput | string
-    ownedBy?: StringFieldUpdateOperationsInput | string
-    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    coverImage?: NullableStringFieldUpdateOperationsInput | string | null
-    imageHint?: NullableStringFieldUpdateOperationsInput | string | null
-    views?: IntFieldUpdateOperationsInput | number
-    postTags?: PostTagUncheckedUpdateManyWithoutPostNestedInput
+  export type ArticleTagCreateManyArticleInput = {
+    id?: string
+    tagId: string
   }
 
   export type MediaCreateManyArticleInput = {
@@ -9842,9 +13246,96 @@ export namespace Prisma {
     uploadedOn?: Date | string
   }
 
-  export type PostTagCreateManyPostInput = {
-    tagId: string
-    position?: number
+  export type ArticleVariationsUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    drafts?: ArticleDraftsUpdateManyWithoutVariationNestedInput
+  }
+
+  export type ArticleVariationsUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+    drafts?: ArticleDraftsUncheckedUpdateManyWithoutVariationNestedInput
+  }
+
+  export type ArticleVariationsUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    publishedOn?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastUpdated?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArticleDraftsUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    variation?: ArticleVariationsUpdateOneWithoutDraftsNestedInput
+  }
+
+  export type ArticleDraftsUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    variationId?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ArticleDraftsUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    variationId?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ArticleTagUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tag?: TagUpdateOneRequiredWithoutArticlesNestedInput
+  }
+
+  export type ArticleTagUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tagId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ArticleTagUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tagId?: StringFieldUpdateOperationsInput | string
   }
 
   export type MediaUpdateWithoutArticleInput = {
@@ -9868,39 +13359,72 @@ export namespace Prisma {
     uploadedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type PostTagUpdateWithoutPostInput = {
-    position?: IntFieldUpdateOperationsInput | number
-    tag?: TagUpdateOneRequiredWithoutPostTagsNestedInput
+  export type ArticleDraftsCreateManyVariationInput = {
+    id?: string
+    ownerId: string
+    articleId?: string | null
+    slug: string
+    title: string
+    excerpt?: string | null
+    summary?: string | null
+    content: string
+    status?: string
   }
 
-  export type PostTagUncheckedUpdateWithoutPostInput = {
-    tagId?: StringFieldUpdateOperationsInput | string
-    position?: IntFieldUpdateOperationsInput | number
+  export type ArticleDraftsUpdateWithoutVariationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    article?: ArticleUpdateOneWithoutDraftsNestedInput
   }
 
-  export type PostTagUncheckedUpdateManyWithoutPostInput = {
-    tagId?: StringFieldUpdateOperationsInput | string
-    position?: IntFieldUpdateOperationsInput | number
+  export type ArticleDraftsUncheckedUpdateWithoutVariationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    articleId?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
   }
 
-  export type PostTagCreateManyTagInput = {
-    postId: string
-    position?: number
+  export type ArticleDraftsUncheckedUpdateManyWithoutVariationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: StringFieldUpdateOperationsInput | string
+    articleId?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    excerpt?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
   }
 
-  export type PostTagUpdateWithoutTagInput = {
-    position?: IntFieldUpdateOperationsInput | number
-    post?: PostUpdateOneRequiredWithoutPostTagsNestedInput
+  export type ArticleTagCreateManyTagInput = {
+    id?: string
+    articleId: string
   }
 
-  export type PostTagUncheckedUpdateWithoutTagInput = {
-    postId?: StringFieldUpdateOperationsInput | string
-    position?: IntFieldUpdateOperationsInput | number
+  export type ArticleTagUpdateWithoutTagInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    article?: ArticleUpdateOneRequiredWithoutTagsNestedInput
   }
 
-  export type PostTagUncheckedUpdateManyWithoutTagInput = {
-    postId?: StringFieldUpdateOperationsInput | string
-    position?: IntFieldUpdateOperationsInput | number
+  export type ArticleTagUncheckedUpdateWithoutTagInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    articleId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ArticleTagUncheckedUpdateManyWithoutTagInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    articleId?: StringFieldUpdateOperationsInput | string
   }
 
 

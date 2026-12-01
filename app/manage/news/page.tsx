@@ -12,13 +12,13 @@ import {
 } from '@neup/components/ui/card';
 import { Badge } from '@neup/components/ui/badge';
 import { format } from 'date-fns';
-import type { Post } from "@/types";
-import { listPosts } from "@/lib/db";
+import type { ArticleView } from "@/types";
+import { listManagedArticles } from "@/lib/db";
 
 export const dynamic = 'force-dynamic';
 
 async function getArticles() {
-    return listPosts();
+    return listManagedArticles({ limit: 100, offset: 0 });
 }
 
 export default async function ManageNewsPage() {
@@ -36,14 +36,14 @@ export default async function ManageNewsPage() {
       </DashboardHeader>
       <div className="mt-8 grid gap-6 grid-cols-1">
         {posts.map((post) => (
-          <Card key={post.id}>
+          <Card key={post.slug}>
             <CardHeader>
               <div className="space-y-2">
-                <Badge variant="outline" className="w-fit">{post.category}</Badge>
-                <Link href={`/manage/news/${post.id}`}>
+                {post.tags[0] ? <Badge variant="outline" className="w-fit">{post.tags[0]}</Badge> : null}
+                <Link href={`/manage/news/${post.slug}`}>
                   <CardTitle className="hover:underline cursor-pointer">{post.title}</CardTitle>
                 </Link>
-                <CardDescription>{post.description}</CardDescription>
+                <CardDescription>{post.excerpt}</CardDescription>
               </div>
             </CardHeader>
             <CardFooter className="text-xs text-muted-foreground flex items-center gap-4">
@@ -54,7 +54,7 @@ export default async function ManageNewsPage() {
               >
                 {post.publishedOn ? "Published" : "Draft"}
               </Badge>
-              <span>Created on {format(post.createdOn, 'PPP')}</span>
+              <span>Updated on {format(post.lastUpdated, 'PPP')}</span>
               {post.publishedOn && <span>Published on {format(post.publishedOn, 'PPP')}</span>}
             </CardFooter>
           </Card>

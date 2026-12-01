@@ -2,12 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { createNews, listManagedNews, type NewsPost } from '@/lib/news/api';
+import { createNews, listManagedNews, type NewsArticle } from '@/lib/news/api';
 
 // Keep article creation and newsroom management in a secondary profile destination.
 export default function NewsroomScreen() {
   const router = useRouter();
-  const [posts, setPosts] = useState<NewsPost[]>([]);
+  const [posts, setPosts] = useState<NewsArticle[]>([]);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [loading, setLoading] = useState(true);
@@ -19,7 +19,7 @@ export default function NewsroomScreen() {
     setLoading(true);
     setError('');
     try {
-      setPosts((await listManagedNews('all')).posts);
+      setPosts((await listManagedNews('all')).articles);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Could not load newsroom stories.');
     } finally {
@@ -37,7 +37,7 @@ export default function NewsroomScreen() {
     }
     setSaving(true);
     try {
-      await createNews({ title: title.trim(), post: body.trim(), description: body.trim().slice(0, 160), category: 'General' }, publish);
+      await createNews({ title: title.trim(), content: body.trim(), excerpt: body.trim().slice(0, 160), language: 'en' }, publish);
       setTitle('');
       setBody('');
       await refresh();
@@ -59,7 +59,7 @@ export default function NewsroomScreen() {
       </View>
       <FlatList
         data={posts}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.slug}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         refreshing={loading}
@@ -83,8 +83,8 @@ export default function NewsroomScreen() {
         )}
         ListEmptyComponent={loading ? <ActivityIndicator color="#557D54" style={styles.loading} /> : <Text style={styles.empty}>Your stories will appear here.</Text>}
         renderItem={({ item }) => (
-          <Pressable onPress={() => router.push(`/article/${encodeURIComponent(item.id)}`)} style={styles.storyRow}>
-            <View style={styles.storyCopy}><Text numberOfLines={2} style={styles.storyTitle}>{item.title}</Text><Text style={styles.storyStatus}>{item.publishedOn ? 'Published' : 'Draft'} · {item.category}</Text></View>
+          <Pressable onPress={() => router.push(`/article/${encodeURIComponent(item.slug)}`)} style={styles.storyRow}>
+            <View style={styles.storyCopy}><Text numberOfLines={2} style={styles.storyTitle}>{item.title}</Text><Text style={styles.storyStatus}>{item.status === 'published' ? 'Published' : 'Draft'} · {item.language.toUpperCase()}</Text></View>
             <Text style={styles.chevron}>›</Text>
           </Pressable>
         )}
