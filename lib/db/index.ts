@@ -2,6 +2,7 @@ import { Prisma, prisma } from '@neup/core/database/prisma';
 import { getAccountBasics } from '@neup/logica/account/lookup';
 import type { ArticleView, Source } from '@/types';
 import { extractDescription } from '@/lib/news-content';
+import { normalizeNonbreakingSpaces } from '@/lib/news-content/normalize';
 
 const articleInclude = Prisma.validator<Prisma.ArticleInclude>()({
   variations: { orderBy: [{ language: 'asc' }, { lastUpdated: 'desc' }] },
@@ -250,8 +251,10 @@ export async function createArticle(input: {
 }) {
   const language = input.language || 'en';
   const status = input.publish ? 'published' : 'draft';
-  const excerpt = input.excerpt ?? extractDescription(input.content);
-  const summary = input.summary ?? excerpt;
+  const title = normalizeNonbreakingSpaces(input.title);
+  const content = normalizeNonbreakingSpaces(input.content);
+  const excerpt = input.excerpt == null ? extractDescription(content) : normalizeNonbreakingSpaces(input.excerpt);
+  const summary = input.summary == null ? excerpt : normalizeNonbreakingSpaces(input.summary);
   const article = await prisma.$transaction(async tx => {
     const created = await tx.article.create({
       data: {
@@ -265,11 +268,11 @@ export async function createArticle(input: {
       data: {
         articleId: created.id,
         language,
-        title: input.title,
-        slug: `${slugify(input.title)}-${created.id}`,
+        title,
+        slug: `${slugify(title)}-${created.id}`,
         excerpt,
-        summary: excerpt,
-        content: input.content,
+        summary,
+        content,
         status,
         publishedOn: input.publish ? input.publishedOn ?? new Date() : null,
       },
@@ -282,10 +285,10 @@ export async function createArticle(input: {
           articleId: created.id,
           variationId: variation.id,
           slug: variation.slug,
-          title: variation.title,
+          title,
           excerpt,
           summary,
-          content: input.content,
+          content,
           status: 'draft',
         },
       });
@@ -313,10 +316,10 @@ export async function updateArticle(slug: string, input: {
     if (!article) return null;
     const variation = article.variations.find(item => item.language === article.originalLanguage) ?? article.variations[0];
     if (!variation) return null;
-    const title = input.title ?? variation.title;
-    const content = input.content ?? variation.content;
-    const excerpt = input.excerpt ?? (input.content !== undefined ? extractDescription(input.content) : variation.excerpt);
-    const summary = input.summary ?? excerpt;
+    const title = input.title === undefined ? variation.title : normalizeNonbreakingSpaces(input.title);
+    const content = input.content === undefined ? variation.content : normalizeNonbreakingSpaces(input.content);
+    const excerpt = input.excerpt == null ? (input.content !== undefined ? extractDescription(content) : variation.excerpt) : normalizeNonbreakingSpaces(input.excerpt);
+    const summary = input.summary == null ? excerpt : normalizeNonbreakingSpaces(input.summary);
     const status = input.publish === true ? 'published' : input.publish === false ? 'draft' : article.status;
     const publishedOn = input.publish === true ? input.publishedOn ?? variation.publishedOn ?? new Date() : input.publish === false ? null : variation.publishedOn;
     const slug = `${slugify(title)}-${article.id}`;

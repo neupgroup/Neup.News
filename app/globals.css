@@ -4,6 +4,12 @@
 
 body {
   font-family: var(--font-sans), sans-serif;
+  font-weight: 400;
+}
+
+.app-shell-header {
+  background-color: #fff;
+  box-shadow: 0 2px 12px rgb(15 23 42 / 0.08);
 }
 
 @layer base {
@@ -11,7 +17,7 @@ body {
     --site-header-height: 4rem;
     --layer-content: 0;
     --layer-sidebar: 20;
-    --background: 240 4.8% 95.9%;
+    --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
@@ -19,9 +25,9 @@ body {
     --popover-foreground: 240 10% 3.9%;
     --primary: 204 80% 58%;
     --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 4.8% 95.9%;
+    --secondary: 0 0% 98%;
     --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
+    --muted: 0 0% 97%;
     --muted-foreground: 240 3.8% 46.1%;
     --accent: 240 4.8% 95.9%;
     --accent-foreground: 240 5.9% 10%;

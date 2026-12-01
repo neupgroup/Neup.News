@@ -143,7 +143,7 @@ export default async function ProfilePage() {
 
   if (profile.state === 'signed_out') {
     return (
-      <main className="container mx-auto flex min-h-[60vh] max-w-4xl flex-col items-center justify-center px-4 text-center">
+      <main className="mx-auto flex min-h-[60vh] w-full max-w-[1440px] flex-col items-center justify-center px-4 text-center sm:px-6 md:px-8">
         <h1 className="text-3xl font-bold">Your profile</h1>
         <p className="mt-3 max-w-md text-muted-foreground">Sign in with NeupID to view your profile information.</p>
         <Button asChild className="mt-6"><Link href="/manage">Sign in</Link></Button>
@@ -153,7 +153,7 @@ export default async function ProfilePage() {
 
   if (profile.state === 'unavailable') {
     return (
-      <main className="container mx-auto flex min-h-[60vh] max-w-4xl flex-col items-center justify-center px-4 text-center">
+      <main className="mx-auto flex min-h-[60vh] w-full max-w-[1440px] flex-col items-center justify-center px-4 text-center sm:px-6 md:px-8">
         <h1 className="text-3xl font-bold">Profile unavailable</h1>
         <p className="mt-3 max-w-md text-muted-foreground">Neup account could not refresh your profile right now. Please try again shortly.</p>
       </main>
@@ -166,7 +166,8 @@ export default async function ProfilePage() {
   const neupId = account.neupId || '';
 
   return (
-    <main className="container mx-auto min-h-[60vh] w-full max-w-4xl px-4 py-8">
+    <main className="mx-auto min-h-[60vh] w-full max-w-[1440px] px-4 py-8 sm:px-6 md:px-8">
+      <div className="mx-auto max-w-4xl">
       <ProfileHeader
         avatarUrl={account.displayImage}
         name={displayName}
@@ -194,6 +195,7 @@ export default async function ProfilePage() {
           </div>
         </CardContent>
       </Card>
+      </div>
     </main>
   );
 }

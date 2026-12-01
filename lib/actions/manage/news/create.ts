@@ -6,6 +6,7 @@ import { logMedia } from './media';
 import { createArticle as createArticleRecord } from '@/lib/db';
 import { extractImagesFromHtml } from '@/lib/news-content';
 import { ensureAccount } from '@neup/shared/account/self';
+import { normalizeNonbreakingSpaces } from '@/lib/news-content/normalize';
 
 async function processAndLogImages(content: string, articleSlug: string, articleTitle: string) {
     const imagePromises = extractImagesFromHtml(content, articleTitle).map(image =>
@@ -34,7 +35,11 @@ export async function createArticle(data: {
         const account = await ensureAccount();
         if (!account) return { success: false, message: 'Sign in with a NeupID account to create articles.' };
 
-        const { title, content, excerpt, summary, featuredImage, language, tags, publish } = data;
+        const title = normalizeNonbreakingSpaces(data.title);
+        const content = normalizeNonbreakingSpaces(data.content);
+        const excerpt = data.excerpt ? normalizeNonbreakingSpaces(data.excerpt) : data.excerpt;
+        const summary = data.summary ? normalizeNonbreakingSpaces(data.summary) : data.summary;
+        const { featuredImage, language, tags, publish } = data;
 
         if (!title) {
             return { success: false, message: 'Article must have a title.' };

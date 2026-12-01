@@ -26,7 +26,7 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <main className="flex-1 w-full container mx-auto px-4 py-8">
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-8 sm:px-6 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-8">
           <div className="lg:col-span-2 space-y-8">
             <NewsSections topStories={topStories} />
@@ -47,7 +47,7 @@ export default async function Home() {
                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2 2Z" /><path d="M15 2v20" /><path d="M15 7h-5" /></svg>
                        <p className="text-xs text-muted-foreground">{article.author?.name ?? 'Unknown Author'}</p>
                        </div>
-                       <p className="font-semibold leading-snug group-hover:underline cursor-pointer">{article.title}</p>
+                       <p className="text-lg font-normal leading-snug tracking-tight group-hover:underline cursor-pointer">{article.title}</p>
                     </div>
                     {article.featuredImage && (
                     <div className="relative h-20 w-20 flex-shrink-0 rounded-lg overflow-hidden">

@@ -48,7 +48,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
     
     return (
         <div className="flex flex-col min-h-screen bg-background">
-            <main className="flex-1 w-full container mx-auto px-4 py-8">
+            <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-8 sm:px-6 md:px-8">
                 <h1 className="text-3xl font-bold mb-6">{topicName}</h1>
                 {articles.length === 0 ? (
                     <p className="text-muted-foreground">No articles found for this topic.</p>

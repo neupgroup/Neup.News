@@ -3,6 +3,7 @@ import {NextResponse} from 'next/server';
 import { deleteArticle, getArticleBySlug, updateArticle as updateArticleRecord } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
 import { ensureAccount } from '@neup/shared/account/self';
+import { normalizeNonbreakingSpaces } from '@/lib/news-content/normalize';
 
 // Read the account token from the bridge request before synchronizing the account.
 function getAuthToken(request: Request): string | null {
@@ -78,10 +79,10 @@ export async function PUT(
 
     const { publish } = body;
     const updatedSlug = await updateArticleRecord(slug, {
-      title: body.title,
-      content: body.content,
-      excerpt: body.excerpt,
-      summary: body.summary,
+      title: typeof body.title === 'string' ? normalizeNonbreakingSpaces(body.title) : body.title,
+      content: typeof body.content === 'string' ? normalizeNonbreakingSpaces(body.content) : body.content,
+      excerpt: typeof body.excerpt === 'string' ? normalizeNonbreakingSpaces(body.excerpt) : body.excerpt,
+      summary: typeof body.summary === 'string' ? normalizeNonbreakingSpaces(body.summary) : body.summary,
       tags: body.tags,
       accountId: account.id,
       featuredImage: body.featuredImage,

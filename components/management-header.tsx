@@ -18,7 +18,7 @@ export async function ManagementHeader() {
   const account = await ensureAccount();
 
   return (
-      <div className="container flex h-16 items-center justify-between py-4">
+      <div className="flex h-full w-full items-center justify-between">
         <Link href="/manage" className="flex items-center gap-2">
           <Newspaper className="h-7 w-7 text-primary" />
           <h1 className="text-2xl font-bold text-foreground">

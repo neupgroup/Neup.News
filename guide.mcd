@@ -1,8 +1,0 @@
-we're seeing this error:
-Set EXPO_PUBLIC_NEWS_API_URL to your Neup>News site URL.
-
-never show this kind of the erroor on the application.
-
-if there's any problem, we shall use some other packages to log these erorrs.
-
-remove this kind of error, and for now just log and save in 

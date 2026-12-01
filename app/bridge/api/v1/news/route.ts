@@ -3,6 +3,7 @@ import {NextResponse} from 'next/server';
 import { createArticle as createArticleRecord, getArticleBySlug } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
 import { ensureAccount } from '@neup/shared/account/self';
+import { normalizeNonbreakingSpaces } from '@/lib/news-content/normalize';
 
 // Read the account token from the bridge request before synchronizing the account.
 function getAuthToken(request: Request): string | null {
@@ -24,16 +25,11 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const {
-      title,
-      content,
-      excerpt,
-      summary,
-      tags,
-      language,
-      publish,
-      featuredImage,
-    } = body;
+    const title = typeof body.title === 'string' ? normalizeNonbreakingSpaces(body.title) : body.title;
+    const content = typeof body.content === 'string' ? normalizeNonbreakingSpaces(body.content) : body.content;
+    const excerpt = typeof body.excerpt === 'string' ? normalizeNonbreakingSpaces(body.excerpt) : body.excerpt;
+    const summary = typeof body.summary === 'string' ? normalizeNonbreakingSpaces(body.summary) : body.summary;
+    const { tags, language, publish, featuredImage } = body;
 
     if (!title || !content) {
       return NextResponse.json(

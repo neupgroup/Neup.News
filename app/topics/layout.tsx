@@ -1,7 +1,13 @@
 import type { ReactNode } from 'react';
-import SitePageLayout from '@/components/site-page-layout';
+import { HeaderV1 } from '@neup/components/layout/header.v1';
+import { Header } from '@/components/header';
 
-// Apply the shared public site shell to every topics route.
+// Render the shared package header across every topics route.
 export default function TopicsLayout({ children }: { children: ReactNode }) {
-  return <SitePageLayout>{children}</SitePageLayout>;
+  return (
+    <>
+      <HeaderV1><Header /></HeaderV1>
+      {children}
+    </>
+  );
 }
