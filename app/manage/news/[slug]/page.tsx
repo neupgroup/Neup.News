@@ -13,7 +13,7 @@ import { getArticleBySlug } from "@/lib/db";
 export const dynamic = 'force-dynamic';
 
 async function getArticle(slug: string): Promise<ArticleView | null> {
-    return getArticleBySlug(slug);
+    return getArticleBySlug(slug, true);
 }
 
 
@@ -76,11 +76,11 @@ export default async function ViewNewsPage({ params }: { params: Promise<{ slug:
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">Author</span>
-                                <span>{article.accountId}</span>
+                                <span>{article.author?.name ?? 'Unknown Author'}</span>
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">Publisher</span>
-                                <span>{article.accountId}</span>
+                                <span>{article.author?.name ?? 'Unknown Author'}</span>
                             </div>
                             <div className="flex justify-between">
                                 <span className="text-muted-foreground">Created</span>

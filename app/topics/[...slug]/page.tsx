@@ -57,7 +57,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                         {articles.map(article => (
                             <Link key={article.slug} href={`/story/${article.slug}`} className="group grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
                                 <div className="md:col-span-3">
-                                    <p className="text-sm text-muted-foreground mb-2">{article.accountId}</p>
+                                    <p className="text-sm text-muted-foreground mb-2">{article.author?.name ?? 'Unknown Author'}</p>
                                     <h2 className="text-xl font-semibold group-hover:underline">{article.title}</h2>
                                     <p className="text-muted-foreground mt-2 hidden md:block">{article.excerpt?.substring(0, 150)}...</p>
                                 </div>

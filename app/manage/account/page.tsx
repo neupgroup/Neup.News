@@ -5,6 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup
 import { Avatar, AvatarFallback, AvatarImage } from '@neup/components/ui/avatar';
 import { ensureAccount } from '@neup/shared/account/self';
 
+export const dynamic = 'force-dynamic';
+
 // Show the real signed-in account details available from NeupID.
 export default async function ManageAccountPage() {
   const account = await ensureAccount();

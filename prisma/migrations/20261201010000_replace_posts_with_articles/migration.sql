@@ -75,7 +75,11 @@ CREATE UNIQUE INDEX "tags_name_key" ON "tags"("name");
 INSERT INTO "articles" ("id", "account_id", "featured_image", "original_language", "status", "last_updated")
 SELECT
     mapping."article_id",
-    post."ownedBy",
+    CASE
+        WHEN EXISTS (SELECT 1 FROM "accounts" WHERE "id" = post."ownedBy") THEN post."ownedBy"
+        WHEN EXISTS (SELECT 1 FROM "accounts" WHERE "id" = post."draftedBy") THEN post."draftedBy"
+        ELSE post."ownedBy"
+    END,
     post."coverImage",
     'en',
     CASE WHEN post."publishedOn" IS NULL THEN 'draft' ELSE 'published' END,
@@ -105,7 +109,11 @@ INSERT INTO "articles_drafts" (
     "owner_id", "article_id", "variation_id", "slug", "title", "excerpt", "summary", "content", "status"
 )
 SELECT
-    post."draftedBy",
+    CASE
+        WHEN EXISTS (SELECT 1 FROM "accounts" WHERE "id" = post."draftedBy") THEN post."draftedBy"
+        WHEN EXISTS (SELECT 1 FROM "accounts" WHERE "id" = post."ownedBy") THEN post."ownedBy"
+        ELSE post."draftedBy"
+    END,
     mapping."article_id",
     mapping."variation_id",
     variation."slug",

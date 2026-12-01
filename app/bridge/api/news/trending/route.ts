@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import { listTrendingArticles } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
+import { ensureAccount } from '@neup/shared/account/self';
 
 export async function GET(request: Request) {
   try {
+    await ensureAccount();
     const { searchParams } = new URL(request.url);
     const userId = searchParams.get('userId');
     const vendorId = searchParams.get('vendorId');

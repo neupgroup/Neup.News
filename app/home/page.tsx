@@ -45,7 +45,7 @@ export default async function Home() {
                     <div className="flex-1">
                        <div className="flex items-center gap-2 mb-1">
                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2 2Z" /><path d="M15 2v20" /><path d="M15 7h-5" /></svg>
-                         <p className="text-xs text-muted-foreground">{article.accountId}</p>
+                       <p className="text-xs text-muted-foreground">{article.author?.name ?? 'Unknown Author'}</p>
                        </div>
                        <p className="font-semibold leading-snug group-hover:underline cursor-pointer">{article.title}</p>
                     </div>

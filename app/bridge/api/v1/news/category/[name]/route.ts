@@ -2,6 +2,7 @@
 import {NextResponse} from 'next/server';
 import { listArticlesByCategory } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
+import { ensureAccount } from '@neup/shared/account/self';
 
 
 export async function GET(
@@ -9,6 +10,7 @@ export async function GET(
   {params}: {params: Promise<{name: string}>}
 ) {
   try {
+    await ensureAccount();
     const {name} = await params;
 
     if (!name) {

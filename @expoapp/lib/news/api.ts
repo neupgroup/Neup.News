@@ -11,6 +11,7 @@ export type NewsArticle = {
   lastUpdated: string;
   featuredImage?: string;
   tags: string[];
+  author?: { id: string; name: string; avatarUrl: string };
 };
 
 type ApiEnvelope<T> = { success: boolean; result?: T; error?: { code: string; description: string } };

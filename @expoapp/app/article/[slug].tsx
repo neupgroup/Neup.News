@@ -84,9 +84,9 @@ export default function ArticleScreen() {
             <Text style={styles.headline}>{article.title}</Text>
             {article.excerpt ? <Text style={styles.dek}>{article.excerpt}</Text> : null}
             <View style={styles.bylineRow}>
-              <View style={styles.authorAvatar}><Text style={styles.authorInitial}>{(article.accountId || 'N').slice(0, 1).toUpperCase()}</Text></View>
+              <View style={styles.authorAvatar}><Text style={styles.authorInitial}>{(article.author?.name || 'Neup.News').slice(0, 1).toUpperCase()}</Text></View>
               <View style={styles.bylineCopy}>
-                <Text style={styles.authorName}>{article.accountId || 'Neup.News'}</Text>
+                <Text style={styles.authorName}>{article.author?.name || 'Unknown Author'}</Text>
                 <Text style={styles.dateText}>{formatArticleDate(article.publishedOn ?? article.lastUpdated)}</Text>
               </View>
             </View>

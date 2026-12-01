@@ -44,6 +44,7 @@ export default async function ManageNewsPage() {
                   <CardTitle className="hover:underline cursor-pointer">{post.title}</CardTitle>
                 </Link>
                 <CardDescription>{post.excerpt}</CardDescription>
+                <p className="text-sm text-muted-foreground">By {post.author?.name ?? 'Unknown Author'}</p>
               </div>
             </CardHeader>
             <CardFooter className="text-xs text-muted-foreground flex items-center gap-4">

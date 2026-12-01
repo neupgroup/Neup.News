@@ -18,7 +18,7 @@ export function ArticleCard({
         onClick={() => onSummarize(article)}
       >
         <div className="flex-1">
-          <p className="text-xs text-muted-foreground mb-1">{article.accountId}</p>
+          <p className="text-xs text-muted-foreground mb-1">{article.author?.name ?? 'Unknown Author'}</p>
           <p className="font-semibold leading-snug group-hover:text-primary transition-colors">{article.title}</p>
         </div>
         {article.featuredImage ? <div className="relative h-20 w-20 flex-shrink-0 rounded-lg overflow-hidden">

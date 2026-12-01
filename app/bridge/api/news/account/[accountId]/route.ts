@@ -1,12 +1,14 @@
 import { NextResponse } from 'next/server';
 import { listArticlesByAccount } from '@/lib/db';
 import { logError } from '@/lib/actions/log-error';
+import { ensureAccount } from '@neup/shared/account/self';
 
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ accountId: string }> }
 ) {
   try {
+    await ensureAccount();
     const { accountId } = await params;
     const { searchParams } = new URL(request.url);
     const category = searchParams.get('category');

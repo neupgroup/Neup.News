@@ -15,6 +15,8 @@ export type ArticleView = {
     id: string;
     name: string;
     avatarUrl: string;
+    accountType: string | null;
+    neupId: string | null;
   }
 };
 

@@ -1,4 +1,5 @@
 import { Prisma, prisma } from '@neup/core/database/prisma';
+import { getAccountBasics } from '@neup/logica/account/lookup';
 import type { ArticleView, Source } from '@/types';
 import { extractDescription } from '@/lib/news-content';
 
@@ -8,7 +9,7 @@ const articleInclude = Prisma.validator<Prisma.ArticleInclude>()({
 });
 
 type ArticleRecord = Prisma.ArticleGetPayload<{ include: typeof articleInclude }>;
-type AuthorRecord = { id: string; displayName: string | null; displayImage: string | null };
+type AuthorRecord = { id: string; type: string; neupId: string | null; displayName: string | null; displayImage: string | null };
 
 // Normalize tag names before saving them to the shared tag table.
 function normalizeTagName(tag: string) {
@@ -58,15 +59,68 @@ async function getAuthorsByIds(accountIds: string[]) {
   if (accountIds.length === 0) return new Map<string, AuthorRecord>();
   const accounts = await prisma.account.findMany({
     where: { id: { in: accountIds } },
-    select: { id: true, displayName: true, displayImage: true },
+    select: { id: true, type: true, neupId: true, displayName: true, displayImage: true },
   });
-  return new Map(accounts.map(account => [account.id, account]));
+
+  const authors = new Map(accounts.map(account => [account.id, account]));
+  const remoteAuthors = await Promise.all(accountIds.map(async accountId => {
+    try {
+      const response = await getAccountBasics({
+        accountId,
+        fields: ['accountType', 'displayName', 'displayImage', 'neupid'],
+      });
+      if (!response.ok || !response.body.success) return null;
+
+      const profile = response.body;
+      const existing = authors.get(accountId);
+      const accountType = profile.accountType?.trim() || existing?.type;
+      if (!accountType) return null;
+
+      const author = {
+        id: accountId,
+        type: accountType,
+        neupId: profile.neupid?.trim() || existing?.neupId || null,
+        displayName: profile.displayName?.trim() || existing?.displayName || null,
+        displayImage: profile.displayImage?.trim() || existing?.displayImage || null,
+      };
+      authors.set(accountId, author);
+
+      await prisma.account.upsert({
+        where: { id: accountId },
+        create: {
+          ...author,
+          status: 'active',
+        },
+        update: {
+          type: author.type,
+          neupId: author.neupId,
+          displayName: author.displayName,
+          displayImage: author.displayImage,
+        },
+      });
+
+      return author;
+    } catch {
+      return null;
+    }
+  }));
+
+  for (const author of remoteAuthors) {
+    if (author) authors.set(author.id, author);
+  }
+  return authors;
 }
 
 // Shape a stored account record for article views.
 function toAuthor(account: AuthorRecord | undefined, accountId: string | null | undefined) {
   if (!accountId) return undefined;
-  return { id: accountId, name: account?.displayName || 'Unknown Author', avatarUrl: account?.displayImage || '' };
+  return {
+    id: accountId,
+    name: account?.displayName || 'Unknown Author',
+    avatarUrl: account?.displayImage || '',
+    accountType: account?.type || null,
+    neupId: account?.neupId || null,
+  };
 }
 
 // Convert article records and optionally attach account profile details.
@@ -88,12 +142,12 @@ async function setArticleTags(tx: Prisma.TransactionClient, articleId: string, t
 
 // Load articles with their translations and tags.
 export async function listArticles() {
-  return mapArticles(await prisma.article.findMany({ where: { status: 'published' }, include: articleInclude, orderBy: { lastUpdated: 'desc' } }));
+  return mapArticles(await prisma.article.findMany({ where: { status: 'published' }, include: articleInclude, orderBy: { lastUpdated: 'desc' } }), true);
 }
 
 // Load the most recently updated articles.
 export async function listRecentArticles(limit = 10) {
-  return mapArticles(await prisma.article.findMany({ where: { status: 'published' }, include: articleInclude, orderBy: { lastUpdated: 'desc' }, take: limit }));
+  return mapArticles(await prisma.article.findMany({ where: { status: 'published' }, include: articleInclude, orderBy: { lastUpdated: 'desc' }, take: limit }), true);
 }
 
 // Return a bounded article management feed with optional publication-state filtering.
@@ -120,17 +174,17 @@ export async function getArticleBySlug(slugOrId: string, includeAuthor = false) 
 // Load an article by UUID or canonical slug and UUID.
 // Load an article without changing its data; view counts are not part of the new schema.
 export async function getArticleBySlugForView(slug: string) {
-  const article = await getArticleBySlug(slug);
+  const article = await getArticleBySlug(slug, true);
   return article?.status === 'published' ? article : null;
 }
 
 // Filter articles by the legacy category route; categories are no longer stored in this schema.
-export async function listArticlesByCategory(category: string, includeAuthors = false) {
+export async function listArticlesByCategory(category: string, includeAuthors = true) {
   return listArticlesByTag(category, includeAuthors);
 }
 
 // Filter articles by tag name.
-export async function listArticlesByTag(tag: string, includeAuthors = false) {
+export async function listArticlesByTag(tag: string, includeAuthors = true) {
   const name = normalizeTagName(tag);
   const records = await prisma.article.findMany({
     where: { status: 'published', tags: { some: { tag: { name: { equals: name, mode: 'insensitive' } } } } },
@@ -152,11 +206,11 @@ export async function listArticlesByAccount(accountId: string, filters?: { categ
     include: articleInclude,
     orderBy: { lastUpdated: 'desc' },
   });
-  return mapArticles(records);
+  return mapArticles(records, true);
 }
 
 // Filter articles owned by an account, retaining the legacy route signature.
-export async function listArticlesByUser(accountId: string, includeAuthors = false) {
+export async function listArticlesByUser(accountId: string, includeAuthors = true) {
   const records = await prisma.article.findMany({
     where: { accountId, status: 'published' },
     include: articleInclude,
@@ -178,7 +232,7 @@ export async function listTrendingArticles(filters?: { userId?: string | null; v
     orderBy: { lastUpdated: 'desc' },
     take: filters?.limit ?? 20,
   });
-  return mapArticles(records);
+  return mapArticles(records, true);
 }
 
 // Create an article, its original-language variation, tag links, and optional draft record.
@@ -322,7 +376,7 @@ export async function logMedia(input: { url: string; alt: string; articleSlug: s
 // Load the account display details used on article pages.
 export async function getAuthorDetails(accountId: string) {
   if (!accountId) return null;
-  const account = await prisma.account.findUnique({ where: { id: accountId }, select: { id: true, displayName: true, displayImage: true } });
+  const account = (await getAuthorsByIds([accountId])).get(accountId);
   return toAuthor(account ?? undefined, accountId);
 }
 

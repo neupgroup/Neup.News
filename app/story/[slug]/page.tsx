@@ -25,7 +25,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
       <main className="flex-1 w-full container mx-auto px-4 py-8">
         <article className="max-w-4xl mx-auto">
           <h1 className="text-4xl font-bold mb-4">{article.title}</h1>
-          <p className="text-muted-foreground text-lg mb-4">By {article.accountId}</p>
+          <p className="text-muted-foreground text-lg mb-4">By {article.author?.name ?? 'Unknown Author'}</p>
           {article.featuredImage && (
             <div className="relative h-96 rounded-lg overflow-hidden mb-8">
               <Image
