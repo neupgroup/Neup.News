@@ -1,6 +1,5 @@
 import { Newspaper, Search } from 'lucide-react';
 import { Button } from '@neup/components/ui/button';
-import { Input } from '@neup/components/ui/input';
 import Link from 'next/link';
 import { Userbar } from '@neup/components/elements/userbar';
 import { ensureAccount } from '@neup/shared/account/self';
@@ -17,15 +16,13 @@ export async function Header() {
             Neup.News
           </h1>
         </Link>
-        <div className="mx-2 min-w-0 max-w-2xl flex-1">
-           <div className="relative">
-             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-             <Input placeholder="Search for topics, locations & sources" className="pl-10 bg-secondary/50 focus:bg-background" />
-           </div>
-        </div>
-        <div className="flex shrink-0 items-center gap-1">
-           <Button type="ghost" variant="tertiary" className="font-medium tracking-tight">For you</Button>
-           <Button type="ghost" variant="tertiary" className="font-medium tracking-tight">Following</Button>
+        <nav aria-label="Main navigation" className="ml-auto flex shrink-0 items-center gap-2 whitespace-nowrap">
+           <Link href="/search" className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium hover:bg-accent hover:text-accent-foreground">
+             <Search className="h-4 w-4" />
+             Search
+           </Link>
+           <Button type="ghost" variant="tertiary" className="h-10 shrink-0 whitespace-nowrap px-4 font-medium tracking-tight">For you</Button>
+           <Button type="ghost" variant="tertiary" className="h-10 shrink-0 whitespace-nowrap px-4 font-medium tracking-tight">Following</Button>
             {account ? (
               <Link href="/profile" aria-label="Open profile">
                 <Userbar displayName={account.displayName || account.neupId || 'Account'} displayImage={account.displayImage} neupid={account.neupId || ''} />
@@ -33,7 +30,7 @@ export async function Header() {
             ) : (
               <Link href="/manage" className="text-sm font-medium hover:underline">Sign in</Link>
             )}
-        </div>
+        </nav>
     </div>
   );
 }

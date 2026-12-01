@@ -6,6 +6,7 @@ import { ForYouSection } from '@/components/for-you-section';
 import { Badge } from '@neup/components/ui/badge';
 import { CategorySection } from '@/components/category-section';
 import { listArticles } from '@/lib/db';
+import { Button } from '@neup/components/ui/button';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,6 +78,14 @@ export default async function Home() {
           </aside>
         </div>
       </main>
+      <footer className="border-t border-border/60">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-4 py-6 text-sm text-muted-foreground sm:px-6 md:px-8">
+          <span>© {new Date().getFullYear()} Neup.News</span>
+          <Button asChild type="ghost" variant="tertiary" size="sm">
+            <Link href="/manage">Management panel</Link>
+          </Button>
+        </div>
+      </footer>
     </div>
   );
 }
